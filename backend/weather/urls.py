@@ -1,6 +1,6 @@
 from django.urls import path
-from . import views
+from .views import WeatherView
 
 urlpatterns = [
-    # Add weather-related URLs here
+    path("weather/", WeatherView.as_view(), name="weather"),
 ]
