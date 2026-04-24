@@ -1,4 +1,5 @@
 import requests
+import logging
 from decimal import Decimal
 from typing import List
 import re
@@ -6,32 +7,23 @@ from .base import CatalogProvider, CatalogItem
 
 
 class WildberriesAdapter(CatalogProvider):
-    """Adapter for Wildberries catalog API."""
+    """Adapter for Wildberries catalog API (Real-time dataset)."""
     
-    BASE_URL = "https://catalog.wb.ru/catalog"
+    BASE_URL = "https://catalog.wb.ru/catalog/{shard}/v2/catalog"
     
-    # Category mapping: our categories -> WB shard IDs
-    CATEGORY_MAPPING = {
-        "top": "1001",  # Clothing tops
-        "bottom": "1002",  # Clothing bottoms
-        "shoes": "18",  # Shoes
-        "accessory": "3029",  # Accessories
+    # Расширенный маппинг для реального датасета
+    SHARD_MAPPING = {
+        ("top", "female"): ("zhenshchinam/odezhda/bluzy-i-tuniki", 1),
+        ("top", "male"): ("muzhchinam/odezhda/futbolki-i-polo", 2),
+        ("bottom", "female"): ("zhenshchinam/odezhda/bryuki", 3),
+        ("bottom", "male"): ("muzhchinam/odezhda/bryuki", 4),
+        ("shoes", "female"): ("zhenshchinam/obuv", 5),
+        ("shoes", "male"): ("muzhchinam/obuv", 6),
+        ("accessory", "female"): ("aksessuary", 7),
+        ("accessory", "male"): ("aksessuary", 7),
+        ("accessory", "unisex"): ("aksessuary", 7),
     }
-    
-    GENDER_MAPPING = {
-        "male": "m",
-        "female": "f",
-        "unisex": "",
-    }
-    
-    STYLE_TAGS_MAP = {
-        "casual": ["повседневный", "casual"],
-        "streetwear": ["street", "streetwear"],
-        "formal": ["деловой", "formal", "official"],
-        "sporty": ["спорт", "sport"],
-        "classic": ["классик", "classic"],
-    }
-    
+
     def get_items(
         self,
         gender: str,
@@ -41,116 +33,120 @@ class WildberriesAdapter(CatalogProvider):
         styles: List[str],
         season: str,
     ) -> List[CatalogItem]:
-        """Fetch items from Wildberries."""
         try:
-            shard = self.CATEGORY_MAPPING.get(category, "1001")
+            gender_key = gender if gender in ["male", "female"] else "female"
+            mapping = self.SHARD_MAPPING.get((category, gender_key))
+            if not mapping:
+                return []
             
-            # Build URL
-            url = f"{self.BASE_URL}/{shard}/v2/catalog"
+            shard, subject_id = mapping
+            url = self.BASE_URL.format(shard=shard)
+            
             params = {
+                "appType": 1,
+                "curr": "rub",
+                "dest": -1257786,
                 "sort": "popular",
-                "page": 1,
-                "limit": 50,
+                "limit": 100,
+                "subject": subject_id,
             }
             
-            if gender != "unisex":
-                params["gender"] = self.GENDER_MAPPING.get(gender, "")
+            headers = {
+                "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+                "Accept": "application/json",
+            }
             
-            response = requests.get(url, params=params, timeout=5)
+            response = requests.get(url, params=params, headers=headers, timeout=10)
             response.raise_for_status()
             
             data = response.json()
+            products = data.get("data", {}).get("products", [])
+            logging.getLogger(__name__).info(
+                "wildberries_response_received",
+                extra={
+                    "provider": "wildberries",
+                    "status_code": response.status_code,
+                    "products_count": len(products),
+                    "category": category,
+                },
+            )
             items = []
             
-            products = data.get("data", {}).get("products", [])
-            
-            for product in products[:50]:
+            for product in products:
                 try:
-                    price = Decimal(str(product.get("salePriceU", 0) / 100))
+                    sizes = product.get("sizes", [])
+                    if not sizes: continue
                     
-                    if price > max_price:
+                    price_val = sizes[0].get("price", {}).get("total", 0)
+                    price = Decimal(str(price_val)) / 100
+                    
+                    if price > max_price or price == 0:
                         continue
                     
-                    # Extract color from name or use default
-                    color_hex = self._extract_color_hex(product.get("name", ""))
+                    p_id = product["id"]
+                    vol = p_id // 100000
+                    part = p_id // 1000
+                    # Вычисление корзины для фото
+                    bn = self._get_basket(vol)
+                    img = f"https://basket-{bn:02d}.wbbasket.ru/vol{vol}/part{part}/images/big/1.webp"
                     
-                    item = CatalogItem(
-                        id=str(product.get("id", "")),
+                    items.append(CatalogItem(
+                        id=str(p_id),
                         name=product.get("name", "Unknown"),
                         category=category,
-                        color_hex=color_hex,
-                        style_tags=self._extract_styles(product.get("name", "")),
+                        color_hex=self._get_color(product),
+                        style_tags=self._get_styles(product),
                         price=price,
-                        image_url=f"https://images.weserv.nl/?url=https://basket-{product.get('id', 1) % 100:02d}.wbbasket.ru/vol{product.get('id', 1) // 100000}/part{product.get('id', 1) // 1000 % 100}/images/big/1.webp",
-                        formality_level=self._get_formality_level(product.get("name", "")),
-                        season_tags=self._get_season_tags(season),
+                        image_url=img,
+                        formality_level=self._get_formality(product),
+                        season_tags=["all"],
                         source="wildberries",
-                        brand=product.get("brand", "Unknown"),
-                    )
-                    items.append(item)
-                except Exception:
-                    continue
-            
+                        brand=product.get("brand", "Unknown")
+                    ))
+                except: continue
+                
             return items
-        except Exception:
+        except Exception as e:
+            print(f"WB Real Data Error: {e}")
             return []
-    
-    def _extract_color_hex(self, name: str) -> str:
-        """Extract color from product name heuristically."""
-        color_map = {
-            "черн": "#000000",
-            "белый": "#FFFFFF",
-            "серый": "#808080",
-            "красный": "#FF0000",
-            "синий": "#0000FF",
-            "зеленый": "#008000",
-            "желтый": "#FFFF00",
-            "коричнев": "#8B4513",
-            "оранж": "#FFA500",
-            "фиолет": "#800080",
-        }
-        
-        name_lower = name.lower()
-        for key, color in color_map.items():
-            if key in name_lower:
-                return color
-        
-        return "#808080"  # Default gray
-    
-    def _extract_styles(self, name: str) -> List[str]:
-        """Extract style tags from product name."""
-        styles = []
-        name_lower = name.lower()
-        
-        for style, keywords in self.STYLE_TAGS_MAP.items():
-            for keyword in keywords:
-                if keyword in name_lower:
-                    styles.append(style)
-                    break
-        
-        return styles or ["casual"]
-    
-    def _get_formality_level(self, name: str) -> int:
-        """Estimate formality level from product name."""
-        name_lower = name.lower()
-        
-        if any(keyword in name_lower for keyword in ["смокинг", "фрак", "деловой", "костюм"]):
-            return 5
-        elif any(keyword in name_lower for keyword in ["рубашка", "брюки", "жакет"]):
-            return 4
-        elif any(keyword in name_lower for keyword in ["футболка", "шорты"]):
-            return 2
-        elif any(keyword in name_lower for keyword in ["спорт", "трек"]):
-            return 1
-        
-        return 3  # Default to medium
-    
-    def _get_season_tags(self, season: str) -> List[str]:
-        """Return season tags."""
-        season_map = {
-            "spring": ["весна", "spring"],
-            "summer": ["лето", "summer"],
-            "fall": ["осень", "fall"],
-            "winter": ["зима", "winter"],
-        }
-        return season_map.get(season, ["all"])
+
+    def _get_basket(self, vol):
+        if vol <= 143: return 1
+        elif vol <= 287: return 2
+        elif vol <= 431: return 3
+        elif vol <= 719: return 4
+        elif vol <= 1007: return 5
+        elif vol <= 1061: return 6
+        elif vol <= 1115: return 7
+        elif vol <= 1169: return 8
+        elif vol <= 1313: return 9
+        elif vol <= 1601: return 10
+        elif vol <= 1655: return 11
+        elif vol <= 1919: return 12
+        elif vol <= 2045: return 13
+        elif vol <= 2189: return 14
+        elif vol <= 2405: return 15
+        elif vol <= 2621: return 16
+        elif vol <= 2837: return 17
+        return 18
+
+    def _get_color(self, p):
+        colors = p.get("colors", [])
+        if colors and colors[0].get("color"):
+            c = colors[0]["color"]
+            return c if c.startswith("#") else f"#{c}"
+        return "#808080"
+
+    def _get_styles(self, p):
+        name = (p.get("name", "") + p.get("brand", "")).lower()
+        res = []
+        if any(x in name for x in ["спорт", "adidas", "nike", "puma"]): res.append("sporty")
+        if any(x in name for x in ["офис", "деловой", "классич"]): res.append("formal")
+        if any(x in name for x in ["casual", "повседнев"]): res.append("casual")
+        return res or ["casual"]
+
+    def _get_formality(self, p):
+        name = p.get("name", "").lower()
+        if "костюм" in name or "пиджак" in name: return 5
+        if "футболка" in name: return 1
+        return 3

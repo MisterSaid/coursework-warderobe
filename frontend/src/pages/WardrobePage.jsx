@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react'
+import { useNavigate, useSearchParams } from 'react-router-dom'
 
 import { generateOutfits, getSavedOutfits, saveOutfit, likeOutfit } from '../api/outfits.js'
 import { getWeather } from '../api/weather.js'
 import LoadingSpinner from '../components/LoadingSpinner.jsx'
 import MannequinSVG from '../components/MannequinSVG.jsx'
 import { useProfile } from '../hooks/useProfile.js'
+import { useAuth } from '../hooks/useAuth.js'
 
 function formatCurrency(value) {
   return `${Number(value || 0)} ₽`
@@ -17,37 +19,69 @@ function getWeatherEmoji(weather) {
   return '☁️'
 }
 
-function OutfitCard({ outfit, isActive, onSelect, onSave, onLike }) {
+function OutfitCard({ outfit, isActive, onSelect, onSave, onLike, size = 'small' }) {
+  const navigate = useNavigate()
   const totalPrice = (outfit.top?.price || 0) + (outfit.bottom?.price || 0) + (outfit.shoes?.price || 0) + (outfit.accessory?.price || 0)
+
+  const handleBuy = (e) => {
+    e.stopPropagation()
+    navigate('/checkout', { state: { outfit, totalPrice } })
+  }
 
   return (
     <div
-      className={`rounded-2xl border-2 p-4 cursor-pointer transition-opacity duration-500 ${isActive ? 'border-black' : 'border-slate-200'}`}
+      className={`rounded-2xl border-2 p-4 cursor-pointer transition-all duration-300 ${isActive ? 'border-black' : 'border-slate-200'} hover:border-slate-400 flex flex-col`}
       onClick={onSelect}
     >
-      <div className="grid grid-cols-2 gap-2 mb-4">
-        <img src={outfit.top?.image_url} alt="top" className="w-full h-16 object-cover rounded" />
-        <img src={outfit.bottom?.image_url} alt="bottom" className="w-full h-16 object-cover rounded" />
-        <img src={outfit.shoes?.image_url} alt="shoes" className="w-full h-16 object-cover rounded" />
-        <img src={outfit.accessory?.image_url} alt="accessory" className="w-full h-16 object-cover rounded" />
+      <div className={`grid grid-cols-2 gap-2 mb-4 ${size === 'large' ? 'h-48' : 'h-32'}`}>
+        <img src={outfit.top?.image_url} alt="top" className="w-full h-full object-cover rounded" />
+        <img src={outfit.bottom?.image_url} alt="bottom" className="w-full h-full object-cover rounded" />
+        <img src={outfit.shoes?.image_url} alt="shoes" className="w-full h-full object-cover rounded" />
+        <img src={outfit.accessory?.image_url} alt="accessory" className="w-full h-full object-cover rounded" />
       </div>
       <div className="flex justify-between items-center mb-2">
         <span className="text-sm font-semibold">{formatCurrency(totalPrice)}</span>
         <span className="bg-black text-white px-2 py-1 rounded text-xs">{outfit.total_score}%</span>
       </div>
-      <div className="flex justify-between items-center">
+      <div className="flex justify-between items-center mb-4">
         <span className="text-xs text-slate-500">{outfit.occasion}</span>
-        <div>
-          <button onClick={(e) => { e.stopPropagation(); onSave(); }} className="mr-2 text-xs">💾</button>
-          <button onClick={(e) => { e.stopPropagation(); onLike(); }} className="text-xs">{outfit.liked ? '❤️' : '🤍'}</button>
+        <div className="flex items-center gap-2">
+          {onSave && (
+            <button
+              onClick={(e) => { e.stopPropagation(); onSave(); }}
+              className="p-1 hover:bg-slate-100 rounded transition-colors"
+              title="Save outfit"
+            >
+              💾
+            </button>
+          )}
+          <button
+            onClick={(e) => { e.stopPropagation(); onLike(); }}
+            className="p-1 hover:bg-slate-100 rounded transition-colors text-sm"
+            title="Like outfit"
+          >
+            {outfit.liked ? '❤️' : '🤍'}
+          </button>
         </div>
       </div>
+      
+      <button
+        onClick={handleBuy}
+        className="w-full border-2 border-black bg-white text-black py-2 rounded-xl text-xs font-bold hover:bg-black hover:text-white transition-all uppercase tracking-wider"
+      >
+        Buy this outfit
+      </button>
     </div>
   )
 }
 
 function WardrobePage() {
   const { profile } = useProfile()
+  const { user } = useAuth()
+  const navigate = useNavigate()
+  const [searchParams] = useSearchParams()
+  const activeTab = searchParams.get('tab') || 'wardrobe'
+
   const [currentOutfit, setCurrentOutfit] = useState(null)
   const [outfitList, setOutfitList] = useState([])
   const [lockedSlots, setLockedSlots] = useState({})
@@ -84,9 +118,10 @@ function WardrobePage() {
   }, [])
 
   useEffect(() => {
-    // Auto-generate on mount with casual
-    handleGenerate()
-  }, [])
+    if (activeTab === 'wardrobe') {
+      handleGenerate()
+    }
+  }, [activeTab])
 
   const handleSlotClick = (slotName) => {
     if (!lockedSlots[slotName]) {
@@ -121,6 +156,10 @@ function WardrobePage() {
 
   const handleOutfitSelect = (outfit) => {
     setCurrentOutfit(outfit)
+    if (activeTab === 'saved') {
+      // Potentially navigate back to wardrobe to view it on mannequin?
+      // For now just keep it selected
+    }
   }
 
   const handleSave = async (outfit) => {
@@ -137,7 +176,6 @@ function WardrobePage() {
     if (!outfitId) return
     try {
       await likeOutfit(outfitId)
-      // Update liked status
       setSavedOutfits(prev => {
         if (!Array.isArray(prev)) return prev
         return prev.map(o => o.id === outfitId ? { ...o, liked: !o.liked } : o)
@@ -154,91 +192,168 @@ function WardrobePage() {
   }
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-[1fr_2fr_1.5fr] gap-4 p-4">
-      {/* Left panel */}
-      <div className="hidden md:block">
-        <h2 className="text-lg font-semibold mb-4">Saved</h2>
-        <div className="grid grid-cols-2 gap-2">
-          {savedOutfits.slice(0, 4).map(outfit => (
-            <div key={outfit.id} className="grid grid-cols-2 gap-1 cursor-pointer" onClick={() => setCurrentOutfit(outfit)}>
-              <img src={outfit.top?.image_url} alt="top" className="w-full h-8 object-cover" />
-              <img src={outfit.bottom?.image_url} alt="bottom" className="w-full h-8 object-cover" />
-              <img src={outfit.shoes?.image_url} alt="shoes" className="w-full h-8 object-cover" />
-              <img src={outfit.accessory?.image_url} alt="accessory" className="w-full h-8 object-cover" />
+    <main className="pt-14 min-h-screen bg-white">
+      {activeTab === 'wardrobe' && (
+        <div className="grid grid-cols-1 md:grid-cols-[1fr_2fr_1.5fr] gap-4 p-4 max-w-[1440px] mx-auto">
+          {/* Left panel: Quick view of saved */}
+          <div className="hidden md:block">
+            <h2 className="text-lg font-semibold mb-4">Last Saved</h2>
+            <div className="grid grid-cols-2 gap-2">
+              {savedOutfits.slice(0, 4).map(outfit => (
+                <div key={outfit.id} className="grid grid-cols-2 gap-1 cursor-pointer border border-slate-100 p-1 rounded hover:border-slate-300" onClick={() => handleOutfitSelect(outfit)}>
+                  <img src={outfit.top?.image_url} alt="top" className="w-full h-8 object-cover" />
+                  <img src={outfit.bottom?.image_url} alt="bottom" className="w-full h-8 object-cover" />
+                  <img src={outfit.shoes?.image_url} alt="shoes" className="w-full h-8 object-cover" />
+                  <img src={outfit.accessory?.image_url} alt="accessory" className="w-full h-8 object-cover" />
+                </div>
+              ))}
             </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Center panel */}
-      <div className="space-y-4">
-        {/* Top bar */}
-        <div className="flex flex-wrap gap-2">
-          {occasions.map(occ => (
-            <button
-              key={occ}
-              className={`px-4 py-2 rounded ${selectedOccasion === occ ? 'bg-black text-white' : 'border border-slate-300 bg-white'}`}
-              onClick={() => setSelectedOccasion(occ)}
+            <button 
+              onClick={() => navigate('/app?tab=saved')}
+              className="w-full mt-4 text-sm text-slate-500 hover:text-black underline"
             >
-              {occ}
+              View all saved
             </button>
-          ))}
+          </div>
+
+          {/* Center panel: Generator */}
+          <div className="space-y-4">
+            <div className="flex flex-wrap gap-2">
+              {occasions.map(occ => (
+                <button
+                  key={occ}
+                  className={`px-4 py-2 rounded-full text-sm transition-colors ${selectedOccasion === occ ? 'bg-black text-white' : 'border border-slate-200 bg-white hover:bg-slate-50'}`}
+                  onClick={() => setSelectedOccasion(occ)}
+                >
+                  {occ}
+                </button>
+              ))}
+            </div>
+            
+            <div className="flex justify-between items-center text-sm text-slate-600 px-1">
+              {weather && (
+                <div className="flex items-center gap-2">
+                  {getWeatherEmoji(weather)} {weather.min_temp}° - {weather.max_temp}°
+                </div>
+              )}
+              <div>Budget: <span className="font-semibold text-black">{formatCurrency(profile.budget_max)}</span></div>
+            </div>
+
+            <div className="flex justify-center bg-slate-50 rounded-3xl py-8 relative overflow-hidden">
+              <MannequinSVG
+                gender={profile.gender || 'unisex'}
+                heightCm={profile.height_cm || 170}
+                weightKg={profile.weight_kg || 70}
+                lockedSlots={lockedSlots}
+                activeSlot={activeSlot}
+                onSlotClick={handleSlotClick}
+                onSlotHover={(slot) => { setActiveSlot(slot); setHoveredItem(slot ? currentOutfit?.[slot] || null : null) }}
+                outfit={currentOutfit || {}}
+              />
+            </div>
+
+            <div className="h-6 text-center text-sm font-medium">
+              {hoveredItem ? `${hoveredItem.name} • ${formatCurrency(hoveredItem.price)}` : ''}
+            </div>
+
+            <button
+              className="w-full bg-black text-white py-4 rounded-2xl font-semibold hover:bg-zinc-800 transition-colors disabled:opacity-50"
+              onClick={handleGenerate}
+              disabled={isGenerating}
+            >
+              {isGenerating ? 'Curating...' : 'Generate Outfit'}
+            </button>
+          </div>
+
+          {/* Right panel: Generation history */}
+          <div className="flex flex-col h-[calc(100vh-100px)]">
+            <h2 className="text-lg font-semibold mb-4">Results ({outfitList.length})</h2>
+            <div className="space-y-4 overflow-y-auto pr-2 flex-1">
+              {outfitList.map((outfit, idx) => (
+                <OutfitCard
+                  key={`outfit-${idx}`}
+                  outfit={outfit}
+                  isActive={currentOutfit === outfit}
+                  onSelect={() => handleOutfitSelect(outfit)}
+                  onSave={() => handleSave(outfit)}
+                  onLike={() => handleLike(outfit.id)}
+                />
+              ))}
+            </div>
+          </div>
         </div>
-        <div className="flex justify-between items-center">
-          {weather && (
-            <div className="bg-slate-100 px-4 py-2 rounded">
-              {weather.min_temp}° - {weather.max_temp}° {getWeatherEmoji(weather)}
+      )}
+
+      {activeTab === 'saved' && (
+        <div className="max-w-[1000px] mx-auto p-8">
+          <h2 className="text-2xl font-bold mb-8">Saved Outfits</h2>
+          {savedOutfits.length === 0 ? (
+            <div className="text-center py-20 bg-slate-50 rounded-3xl border-2 border-dashed border-slate-200">
+              <p className="text-slate-500">No outfits saved yet. Start generating!</p>
+              <button onClick={() => navigate('/app')} className="mt-4 bg-black text-white px-6 py-2 rounded-full">Go to Wardrobe</button>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              {savedOutfits.map(outfit => (
+                <OutfitCard
+                  key={outfit.id}
+                  outfit={outfit}
+                  size="large"
+                  onSelect={() => {
+                    setCurrentOutfit(outfit)
+                    navigate('/app')
+                  }}
+                  onLike={() => handleLike(outfit.id)}
+                />
+              ))}
             </div>
           )}
-          <div>Budget: {formatCurrency(profile.budget_max)}</div>
         </div>
+      )}
 
-        {/* Mannequin */}
-        <div className="flex justify-center">
-          <MannequinSVG
-            gender={profile.gender || 'unisex'}
-            heightCm={profile.height_cm || 170}
-            weightKg={profile.weight_kg || 70}
-            lockedSlots={lockedSlots}
-            activeSlot={activeSlot}
-            onSlotClick={handleSlotClick}
-            onSlotHover={(slot) => { setActiveSlot(slot); setHoveredItem(slot ? currentOutfit?.[slot] || null : null) }}
-            outfit={currentOutfit || {}}
-          />
+      {activeTab === 'profile' && (
+        <div className="max-w-[600px] mx-auto p-8">
+          <h2 className="text-2xl font-bold mb-8">My Profile</h2>
+          <div className="bg-white border border-[#E8E0D5] rounded-3xl p-8 shadow-sm">
+            <div className="flex items-center gap-6 mb-8">
+              <div className="w-20 h-20 rounded-full bg-black flex items-center justify-center text-white text-3xl font-bold">
+                {user?.username?.charAt(0).toUpperCase()}
+              </div>
+              <div>
+                <h3 className="text-xl font-bold">{user?.username}</h3>
+                <p className="text-slate-500">{user?.email}</p>
+              </div>
+            </div>
+            
+            <div className="grid grid-cols-2 gap-y-6 gap-x-4 border-t border-slate-100 pt-8">
+              <div>
+                <label className="text-xs text-slate-400 uppercase tracking-wider">Gender</label>
+                <p className="font-medium capitalize">{profile.gender}</p>
+              </div>
+              <div>
+                <label className="text-xs text-slate-400 uppercase tracking-wider">City</label>
+                <p className="font-medium">{profile.city}</p>
+              </div>
+              <div>
+                <label className="text-xs text-slate-400 uppercase tracking-wider">Height / Weight</label>
+                <p className="font-medium">{profile.height_cm} cm / {profile.weight_kg} kg</p>
+              </div>
+              <div>
+                <label className="text-xs text-slate-400 uppercase tracking-wider">Budget Max</label>
+                <p className="font-medium">{formatCurrency(profile.budget_max)}</p>
+              </div>
+            </div>
+
+            <button
+              onClick={() => navigate('/onboarding')}
+              className="w-full mt-10 border border-black text-black py-3 rounded-xl font-semibold hover:bg-slate-50 transition-colors"
+            >
+              Edit Profile
+            </button>
+          </div>
         </div>
-
-        {/* Hovered item */}
-        <div className="text-center">
-          {hoveredItem ? `${hoveredItem.name} - ${formatCurrency(hoveredItem.price)}` : ''}
-        </div>
-
-        {/* Generate button */}
-        <button
-          className="w-full bg-black text-white py-4 rounded"
-          onClick={handleGenerate}
-          disabled={isGenerating}
-        >
-          {isGenerating ? <LoadingSpinner /> : 'Generate'}
-        </button>
-      </div>
-
-      {/* Right panel */}
-      <div>
-        <h2 className="text-lg font-semibold mb-4">Outfits ({outfitList.length})</h2>
-        <div className="space-y-4 max-h-96 overflow-y-auto">
-          {outfitList.map((outfit, idx) => (
-            <OutfitCard
-              key={`outfit-${idx}-${outfit.top?.id}-${outfit.bottom?.id}-${outfit.shoes?.id}-${outfit.accessory?.id || 'none'}`}
-              outfit={outfit}
-              isActive={currentOutfit === outfit}
-              onSelect={() => handleOutfitSelect(outfit)}
-              onSave={() => handleSave(outfit)}
-              onLike={() => handleLike(outfit.id)}
-            />
-          ))}
-        </div>
-      </div>
-    </div>
+      )}
+    </main>
   )
 }
 

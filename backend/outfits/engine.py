@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import colorsys
+import logging
 import math
 import random
 from decimal import Decimal
@@ -14,6 +15,8 @@ from users.models import UserProfile
 
 
 OUTFIT_SLOTS = ("top", "bottom", "shoes", "accessory")
+REQUIRED_OUTFIT_SLOTS = ("top", "bottom", "shoes")
+OPTIONAL_OUTFIT_SLOTS = ("accessory",)
 MAX_ITEMS_PER_SLOT = 40
 MAX_CANDIDATE_OUTFITS = 200
 TOP_SCORED_POOL = 100
@@ -75,6 +78,7 @@ SEASON_TAG_ALIASES = {
     "all-season": "all-season",
 }
 RAIN_UNFRIENDLY_HINTS = ("suede", "замша")
+logger = logging.getLogger(__name__)
 
 
 class OutfitEngine:
@@ -93,13 +97,57 @@ class OutfitEngine:
         weather: dict[str, Any],
         locked_slots: dict[str, CatalogItem] | None = None,
     ) -> list[dict[str, Any]]:
+        self.last_generation_debug = {}
         locked_slots = locked_slots or {}
         normalized_occasion = self._normalize_occasion(occasion)
         candidates = self._fetch_candidates(user_profile, weather, locked_slots)
         filtered_candidates = self._apply_hard_filters(candidates, weather)
+        self.last_generation_debug["filtered_counts"] = {
+            slot: len(items) for slot, items in filtered_candidates.items()
+        }
 
-        if any(not filtered_candidates.get(slot) for slot in OUTFIT_SLOTS):
+        empty_required_slots = [
+            slot for slot in REQUIRED_OUTFIT_SLOTS if not filtered_candidates.get(slot)
+        ]
+        empty_optional_slots = [
+            slot for slot in OPTIONAL_OUTFIT_SLOTS if not filtered_candidates.get(slot)
+        ]
+        self.last_generation_debug["empty_required_slots"] = empty_required_slots
+        self.last_generation_debug["empty_optional_slots"] = empty_optional_slots
+
+        weather_relaxed_slots = []
+        for slot in empty_required_slots:
+            # If weather filtering removed the whole required slot, degrade gracefully
+            # to unfiltered candidates instead of returning zero outfits.
+            if candidates.get(slot):
+                filtered_candidates[slot] = candidates[slot]
+                weather_relaxed_slots.append(slot)
+
+        if weather_relaxed_slots:
+            self.last_generation_debug["weather_relaxed_slots"] = weather_relaxed_slots
+            self.last_generation_debug["filtered_counts_after_weather_relax"] = {
+                slot: len(items) for slot, items in filtered_candidates.items()
+            }
+            empty_required_slots = [
+                slot for slot in REQUIRED_OUTFIT_SLOTS if not filtered_candidates.get(slot)
+            ]
+            self.last_generation_debug["empty_required_slots"] = empty_required_slots
+
+        if empty_required_slots:
+            logger.info(
+                "outfit_generation_empty",
+                extra={
+                    "event": "outfit_generation_empty",
+                    "empty_slots": empty_required_slots,
+                    "optional_empty_slots": empty_optional_slots,
+                    "weather": weather,
+                },
+            )
             return []
+
+        for slot in OPTIONAL_OUTFIT_SLOTS:
+            if not filtered_candidates.get(slot):
+                filtered_candidates[slot] = [None]
 
         candidate_outfits = self._sample_candidate_outfits(filtered_candidates)
         scored_outfits = [
@@ -121,6 +169,50 @@ class OutfitEngine:
         season = self._catalog_service_season(weather.get("season_hint"))
         styles = list(user_profile.preferred_styles or [])
         max_price = Decimal(user_profile.budget_max)
+        self.last_generation_debug["requested_styles"] = styles
+        self.last_generation_debug["season"] = season
+        candidates = self._fetch_candidates_with_styles(
+            user_profile=user_profile,
+            season=season,
+            max_price=max_price,
+            locked_slots=locked_slots,
+            styles=styles,
+        )
+        self.last_generation_debug["strict_counts"] = {
+            slot: len(items) for slot, items in candidates.items()
+        }
+        empty_slots = [slot for slot in OUTFIT_SLOTS if not candidates.get(slot)]
+        if not empty_slots or not styles:
+            return candidates
+
+        relaxed_candidates = self._fetch_candidates_with_styles(
+            user_profile=user_profile,
+            season=season,
+            max_price=max_price,
+            locked_slots=locked_slots,
+            styles=[],
+        )
+        self.last_generation_debug["style_fallback_used"] = True
+        self.last_generation_debug["style_fallback_slots"] = empty_slots
+        self.last_generation_debug["relaxed_counts"] = {
+            slot: len(items) for slot, items in relaxed_candidates.items()
+        }
+
+        for slot in empty_slots:
+            if slot in locked_slots:
+                continue
+            candidates[slot] = relaxed_candidates.get(slot, [])
+
+        return candidates
+
+    def _fetch_candidates_with_styles(
+        self,
+        user_profile: UserProfile,
+        season: str,
+        max_price: Decimal,
+        locked_slots: dict[str, CatalogItem],
+        styles: list[str],
+    ) -> dict[str, list[CatalogItem]]:
         candidates: dict[str, list[CatalogItem]] = {}
 
         for slot in OUTFIT_SLOTS:
@@ -141,7 +233,6 @@ class OutfitEngine:
                 items = []
 
             candidates[slot] = items[:MAX_ITEMS_PER_SLOT]
-
         return candidates
 
     def _apply_hard_filters(
@@ -181,8 +272,8 @@ class OutfitEngine:
 
     def _sample_candidate_outfits(
         self,
-        candidates: dict[str, list[CatalogItem]],
-    ) -> list[dict[str, CatalogItem]]:
+        candidates: dict[str, list[CatalogItem | None]],
+    ) -> list[dict[str, CatalogItem | None]]:
         total_combinations = math.prod(len(candidates[slot]) for slot in OUTFIT_SLOTS)
         if total_combinations <= 0:
             return []
@@ -194,9 +285,9 @@ class OutfitEngine:
     def _decode_combination_index(
         self,
         index: int,
-        candidates: dict[str, list[CatalogItem]],
-    ) -> dict[str, CatalogItem]:
-        outfit: dict[str, CatalogItem] = {}
+        candidates: dict[str, list[CatalogItem | None]],
+    ) -> dict[str, CatalogItem | None]:
+        outfit: dict[str, CatalogItem | None] = {}
         remaining = index
 
         for slot in reversed(OUTFIT_SLOTS):
@@ -209,10 +300,10 @@ class OutfitEngine:
 
     def _score_outfit(
         self,
-        outfit: dict[str, CatalogItem],
+        outfit: dict[str, CatalogItem | None],
         occasion: str,
     ) -> dict[str, Any]:
-        items = [outfit[slot] for slot in OUTFIT_SLOTS]
+        items = [outfit[slot] for slot in OUTFIT_SLOTS if outfit.get(slot) is not None]
         color_value = self.color_score(items)
         style_value = self.style_score(items)
         formality_value = self.formality_score(items, occasion)
@@ -371,10 +462,12 @@ class OutfitEngine:
         return selected_outfits
 
     def _dominant_color_bucket(self, outfit: dict[str, Any]) -> str:
-        color_profiles = [
-            self._color_profile(outfit[slot].color_hex)
-            for slot in OUTFIT_SLOTS
-        ]
+        color_profiles = []
+        for slot in OUTFIT_SLOTS:
+            item = outfit.get(slot)
+            if item is None:
+                continue
+            color_profiles.append(self._color_profile(item.color_hex))
         saturated_profiles = [profile for profile in color_profiles if not profile["is_neutral"]]
 
         if not saturated_profiles:

@@ -1,4 +1,5 @@
 import requests
+import logging
 from decimal import Decimal
 from typing import List
 from decouple import config
@@ -12,16 +13,14 @@ class ASOSAdapter(CatalogProvider):
     
     # Category mapping: our categories -> ASOS categoryId
     CATEGORY_MAPPING = {
-        "top": "27",  # Tops/Shirts
-        "bottom": "29",  # Trousers/Shorts
-        "shoes": "1182",  # Shoes
-        "accessory": "1025",  # Accessories
-    }
-    
-    GENDER_MAPPING = {
-        "male": "1",
-        "female": "2",
-        "unisex": "3",
+        ("top", "female"): 2623,
+        ("top", "male"): 1914,
+        ("bottom", "female"): 2631,
+        ("bottom", "male"): 1915,
+        ("shoes", "female"): 4172,
+        ("shoes", "male"): 4209,
+        ("accessory", "female"): 1761,
+        ("accessory", "male"): 1762,
     }
     
     def get_items(
@@ -36,11 +35,17 @@ class ASOSAdapter(CatalogProvider):
         """Fetch items from ASOS."""
         try:
             api_key = config("ASOS_API_KEY", default="")
-            if not api_key:
+            if not api_key or api_key == "":
+                logging.getLogger(__name__).info(
+                    "asos_disabled_missing_api_key",
+                    extra={"provider": "asos"},
+                )
                 return []
             
-            category_id = self.CATEGORY_MAPPING.get(category, "27")
-            gender_id = self.GENDER_MAPPING.get(gender, "3")
+            gender_key = gender if gender in ["male", "female"] else "female"
+            category_id = self.CATEGORY_MAPPING.get((category, gender_key))
+            if not category_id:
+                return []
             
             headers = {
                 "x-rapidapi-key": api_key,
@@ -48,58 +53,70 @@ class ASOSAdapter(CatalogProvider):
             }
             
             params = {
-                "categoryId": category_id,
-                "lang": "en",
-                "country": "RU",
-                "store": "ASOS",
-                "limit": 50,
-                "offset": 0,
-                "rowLimit": 50,
+                "store": "US",
+                "offset": "0",
+                "categoryId": str(category_id),
+                "limit": "48",
+                "country": "US",
+                "sort": "freshness",
+                "currency": "USD",
+                "sizeSchema": "US",
+                "lang": "en-US",
             }
             
             response = requests.get(
                 self.BASE_URL,
                 headers=headers,
                 params=params,
-                timeout=5,
+                timeout=8,
             )
             response.raise_for_status()
             
             data = response.json()
+            products = data.get("products", [])
             items = []
             
-            products = data.get("products", [])
-            
-            for product in products[:50]:
+            for product in products:
                 try:
-                    price = Decimal(str(product.get("price", {}).get("current", 0)))
+                    price_val = product.get("price", {}).get("current", {}).get("value", 0)
+                    price = Decimal(str(price_val))
                     
                     if price > max_price:
                         continue
                     
+                    image_url = product.get("imageUrl", "")
+                    if image_url and not image_url.startswith("http"):
+                        image_url = "https://" + image_url
+                    
+                    brand = product.get("brandName", "ASOS")
+                    name = product.get("name", "Unknown")
+                    color = product.get("colour", "")
+                    
+                    style_tags = [brand.lower()] + self._extract_styles(name)
+                    
                     item = CatalogItem(
                         id=str(product.get("id", "")),
-                        name=product.get("name", "Unknown"),
+                        name=name,
                         category=category,
-                        color_hex=self._extract_color_hex(product.get("colour", "")),
-                        style_tags=product.get("baseColour", "").lower().split(","),
+                        color_hex=self._extract_color_hex(color),
+                        style_tags=style_tags,
                         price=price,
-                        image_url=product.get("imageUrl", "https://picsum.photos/300/400?random=1"),
-                        formality_level=3,
-                        season_tags=[season],
+                        image_url=image_url,
+                        formality_level=self._get_formality_level(name),
+                        season_tags=["all"],
                         source="asos",
-                        brand=product.get("brandName", "ASOS"),
+                        brand=brand,
                     )
                     items.append(item)
                 except Exception:
                     continue
             
             return items
-        except Exception:
+        except Exception as e:
+            print(f"[ASOSAdapter] Error: {e}")
             return []
     
     def _extract_color_hex(self, color_name: str) -> str:
-        """Convert color name to hex."""
         color_map = {
             "black": "#000000",
             "white": "#FFFFFF",
@@ -112,11 +129,35 @@ class ASOSAdapter(CatalogProvider):
             "brown": "#8B4513",
             "orange": "#FFA500",
             "purple": "#800080",
+            "navy": "#000080",
+            "beige": "#F5F5DC",
         }
-        
         color_lower = color_name.lower()
         for key, hex_color in color_map.items():
             if key in color_lower:
                 return hex_color
-        
-        return "#808080"  # Default gray
+        return "#808080"
+
+    def _extract_styles(self, name: str) -> List[str]:
+        styles = []
+        name_lower = name.lower()
+        mapping = {
+            "casual": ["casual", "basic", "jersey"],
+            "formal": ["shirt", "suit", "blazer", "trousers"],
+            "sporty": ["sport", "nike", "adidas", "gym", "track"],
+            "streetwear": ["oversized", "hoodie", "cargo"],
+        }
+        for style, keywords in mapping.items():
+            if any(kw in name_lower for kw in keywords):
+                styles.append(style)
+        return styles or ["casual"]
+
+    def _get_formality_level(self, name: str) -> int:
+        name_lower = name.lower()
+        if any(kw in name_lower for kw in ["suit", "formal", "tuxedo"]):
+            return 5
+        if any(kw in name_lower for kw in ["shirt", "blazer", "chino"]):
+            return 4
+        if any(kw in name_lower for kw in ["t-shirt", "hoodie", "shorts"]):
+            return 2
+        return 3

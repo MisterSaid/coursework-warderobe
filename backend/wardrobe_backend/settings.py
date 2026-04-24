@@ -7,7 +7,11 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 SECRET_KEY = config("SECRET_KEY")
 DEBUG = config("DEBUG", default=False, cast=bool)
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = config(
+    "ALLOWED_HOSTS",
+    default="localhost,127.0.0.1,testserver",
+    cast=lambda value: [host.strip() for host in value.split(",") if host.strip()],
+)
 
 INSTALLED_APPS = [
     "django.contrib.admin",
@@ -19,7 +23,7 @@ INSTALLED_APPS = [
     "rest_framework",
     "corsheaders",
     "rest_framework_simplejwt",
-    "users",
+    "users.apps.UsersConfig",
     "outfits",
     "catalog",
     "weather",
@@ -58,12 +62,14 @@ TEMPLATES = [
 WSGI_APPLICATION = "wardrobe_backend.wsgi.application"
 
 DATABASES = {
-    "ENGINE": "django.db.backends.postgresql",
+    "default": {
+        "ENGINE": "django.db.backends.postgresql",
         "NAME": config("DB_NAME"),
         "USER": config("DB_USER"),
         "PASSWORD": config("DB_PASSWORD"),
         "HOST": config("DB_HOST"),
         "PORT": config("DB_PORT", cast=int),
+    }
 }
 
 AUTH_PASSWORD_VALIDATORS = [

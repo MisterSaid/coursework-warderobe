@@ -1,4 +1,5 @@
 from decimal import Decimal, InvalidOperation
+import logging
 from rest_framework import status
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
@@ -10,6 +11,8 @@ from weather.service import WeatherService
 
 from .engine import OutfitEngine
 from .models import SavedOutfit
+
+logger = logging.getLogger(__name__)
 
 
 def _to_decimal(value, default: str = "0") -> Decimal:
@@ -171,7 +174,21 @@ class GenerateOutfitsView(APIView):
 
         try:
             weather = WeatherService().get_weather(profile.city)
-            outfits = OutfitEngine().generate(profile, occasion, weather, locked_slots)
+            logger.info(
+                "outfit_generation_request",
+                extra={
+                    "event": "outfit_generation_request",
+                    "user_id": request.user.id,
+                    "occasion": occasion,
+                    "city": profile.city,
+                    "gender": profile.gender,
+                    "budget_max": str(profile.budget_max),
+                    "preferred_styles": list(profile.preferred_styles or []),
+                    "locked_slots": list(locked_slots.keys()),
+                },
+            )
+            engine = OutfitEngine()
+            outfits = engine.generate(profile, occasion, weather, locked_slots)
         except ValueError as error:
             return Response(
                 {"data": None, "error": str(error)},
@@ -184,6 +201,23 @@ class GenerateOutfitsView(APIView):
             )
 
         serialized_outfits = [_serialize_generated_outfit(outfit) for outfit in outfits[:50]]
+        if not serialized_outfits:
+            logger.info(
+                "outfit_generation_empty",
+                extra={
+                    "event": "outfit_generation_empty",
+                    "user_id": request.user.id,
+                    "occasion": occasion,
+                    "city": profile.city,
+                    "gender": profile.gender,
+                    "budget_max": str(profile.budget_max),
+                    "preferred_styles": list(profile.preferred_styles or []),
+                    "season_hint": weather.get("season_hint"),
+                    "max_temp": weather.get("max_temp"),
+                    "is_rainy": weather.get("is_rainy"),
+                    "generation_debug": getattr(engine, "last_generation_debug", {}),
+                },
+            )
         return Response(
             {
                 "data": {
@@ -191,6 +225,11 @@ class GenerateOutfitsView(APIView):
                     "count": len(serialized_outfits),
                     "occasion": occasion,
                     "weather": weather,
+                    "debug": (
+                        getattr(engine, "last_generation_debug", {})
+                        if not serialized_outfits
+                        else {}
+                    ),
                 },
                 "error": None,
             },

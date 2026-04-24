@@ -1,15 +1,30 @@
 import hashlib
 import json
+import logging
+import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from decimal import Decimal
 from typing import List
 from django.core.cache import cache
-from decouple import config
 
 from .providers.base import CatalogItem
 from .providers.wildberries import WildberriesAdapter
 from .providers.asos import ASOSAdapter
 from .providers.mock import MockAdapter
+
+
+logger = logging.getLogger(__name__)
+STYLE_COMPATIBILITY = {
+    "classic": {"classic", "formal", "minimalist", "preppy"},
+    "minimalist": {"minimalist", "classic", "formal"},
+    "preppy": {"preppy", "classic", "formal"},
+    "boho": {"boho", "vintage", "casual"},
+    "vintage": {"vintage", "classic", "boho"},
+    "casual": {"casual", "streetwear", "sporty", "minimalist"},
+    "sporty": {"sporty", "casual", "streetwear"},
+    "streetwear": {"streetwear", "casual", "sporty"},
+    "formal": {"formal", "classic", "preppy", "minimalist"},
+}
 
 
 class CatalogService:
@@ -41,7 +56,8 @@ class CatalogService:
             return self._filter_items(items, max_price, styles)
         
         # Run providers in parallel
-        items = self._fetch_from_providers(gender, category, size, max_price, styles, season)
+        raw_items = self._fetch_from_providers(gender, category, size, max_price, styles, season)
+        items = self._filter_items(raw_items, max_price, styles)
         
         # Cache the result (TTL = 24 hours = 86400 seconds)
         if items:
@@ -60,23 +76,52 @@ class CatalogService:
     ) -> List[CatalogItem]:
         """Fetch from multiple providers in parallel."""
         items = []
+        provider_stats = {}
         
         # Try parallel fetch from WB and ASOS
         with ThreadPoolExecutor(max_workers=2) as executor:
             futures = {
                 executor.submit(
-                    self.wb.get_items, gender, category, size, max_price, styles, season
+                    self._provider_call,
+                    "wildberries",
+                    self.wb.get_items,
+                    gender,
+                    category,
+                    size,
+                    max_price,
+                    styles,
+                    season,
                 ): "wb",
                 executor.submit(
-                    self.asos.get_items, gender, category, size, max_price, styles, season
+                    self._provider_call,
+                    "asos",
+                    self.asos.get_items,
+                    gender,
+                    category,
+                    size,
+                    max_price,
+                    styles,
+                    season,
                 ): "asos",
             }
             
             for future in as_completed(futures):
+                provider_name = futures[future]
                 try:
-                    result = future.result(timeout=5)
-                    items.extend(result)
-                except Exception:
+                    result = future.result(timeout=12)
+                    provider_stats[result["provider"]] = result
+                    items.extend(result["items"])
+                except Exception as e:
+                    logger.warning(
+                        "catalog_provider_failed",
+                        extra={
+                            "provider": provider_name,
+                            "error": str(e),
+                            "category": category,
+                            "gender": gender,
+                            "size": size,
+                        },
+                    )
                     continue
         
         # Deduplicate by name similarity
@@ -84,9 +129,66 @@ class CatalogService:
         
         # If no items from real providers, fall back to mock
         if not items:
-            items = self.mock.get_items(gender, category, size, max_price, styles, season)
-        
+            logger.info(
+                "catalog_real_providers_empty",
+                extra={
+                    "category": category,
+                    "gender": gender,
+                    "size": size,
+                    "styles": styles,
+                    "season": season,
+                    "provider_stats": provider_stats,
+                },
+            )
+            try:
+                items = self.mock.get_items(gender, category, size, max_price, styles, season)
+            except Exception as e:
+                logger.exception(
+                    "catalog_mock_provider_failed",
+                    extra={"category": category, "gender": gender, "size": size},
+                )
+                items = []
+
         return items[:50]  # Limit to 50 items
+
+    def _provider_call(self, provider_name, provider_method, *args):
+        started = time.perf_counter()
+        try:
+            items = provider_method(*args)
+            latency_ms = round((time.perf_counter() - started) * 1000, 2)
+            logger.info(
+                "catalog_provider_result",
+                extra={
+                    "provider": provider_name,
+                    "items_count": len(items),
+                    "latency_ms": latency_ms,
+                },
+            )
+            return {
+                "provider": provider_name,
+                "items": items,
+                "items_count": len(items),
+                "latency_ms": latency_ms,
+                "status": "ok",
+            }
+        except Exception as error:
+            latency_ms = round((time.perf_counter() - started) * 1000, 2)
+            logger.warning(
+                "catalog_provider_error",
+                extra={
+                    "provider": provider_name,
+                    "latency_ms": latency_ms,
+                    "error": str(error),
+                },
+            )
+            return {
+                "provider": provider_name,
+                "items": [],
+                "items_count": 0,
+                "latency_ms": latency_ms,
+                "status": "error",
+                "error": str(error),
+            }
     
     def _deduplicate(self, items: List[CatalogItem]) -> List[CatalogItem]:
         """Deduplicate items by name similarity."""
@@ -114,12 +216,39 @@ class CatalogService:
                 continue
             
             if styles:
-                if not any(style in item.style_tags for style in styles):
+                if not self._matches_styles(item.style_tags, styles):
                     continue
             
             filtered.append(item)
         
         return filtered
+
+    def _matches_styles(self, item_styles: List[str], requested_styles: List[str]) -> bool:
+        normalized_item_styles = {self._normalize_style(style) for style in item_styles or []}
+        normalized_item_styles.discard("")
+
+        if not normalized_item_styles:
+            normalized_item_styles = {"casual"}
+
+        for requested_style in requested_styles:
+            normalized_requested = self._normalize_style(requested_style)
+            if not normalized_requested:
+                continue
+            allowed_styles = STYLE_COMPATIBILITY.get(normalized_requested, {normalized_requested})
+            if normalized_item_styles & allowed_styles:
+                return True
+
+        return False
+
+    def _normalize_style(self, style: str) -> str:
+        value = str(style or "").strip().lower()
+        aliases = {
+            "office": "formal",
+            "business": "formal",
+            "smart-casual": "classic",
+            "sport": "sporty",
+        }
+        return aliases.get(value, value)
     
     def _generate_cache_key(self, gender: str, category: str, size: str, season: str) -> str:
         """Generate a cache key from parameters."""
