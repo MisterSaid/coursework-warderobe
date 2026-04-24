@@ -1,6 +1,10 @@
 import { useState } from 'react'
 
-function MannequinSVG({ gender, heightCm, weightKg, lockedSlots, activeSlot, onSlotClick, onSlotHover, outfit }) {
+function MannequinSVG({ gender = 'unisex', heightCm = 170, weightKg = 70, lockedSlots, activeSlot, onSlotClick, onSlotHover, outfit }) {
+  // Validate inputs and provide defaults
+  const validHeightCm = typeof heightCm === 'number' && heightCm > 0 ? heightCm : 170
+  const validWeightKg = typeof weightKg === 'number' && weightKg > 0 ? weightKg : 70
+  const validGender = ['male', 'female', 'unisex'].includes(gender) ? gender : 'unisex'
 
   // Interpolate shoulder and waist width based on weightKg
   const slimWeight = 45
@@ -14,15 +18,15 @@ function MannequinSVG({ gender, heightCm, weightKg, lockedSlots, activeSlot, onS
   const fullWaist = 125
 
   let shoulderWidth, waistWidth
-  if (weightKg <= slimWeight) {
+  if (validWeightKg <= slimWeight) {
     shoulderWidth = slimShoulder
     waistWidth = slimWaist
-  } else if (weightKg <= averageWeight) {
-    const t = (weightKg - slimWeight) / (averageWeight - slimWeight)
+  } else if (validWeightKg <= averageWeight) {
+    const t = (validWeightKg - slimWeight) / (averageWeight - slimWeight)
     shoulderWidth = slimShoulder + t * (averageShoulder - slimShoulder)
     waistWidth = slimWaist + t * (averageWaist - slimWaist)
-  } else if (weightKg <= fullWeight) {
-    const t = (weightKg - averageWeight) / (fullWeight - averageWeight)
+  } else if (validWeightKg <= fullWeight) {
+    const t = (validWeightKg - averageWeight) / (fullWeight - averageWeight)
     shoulderWidth = averageShoulder + t * (fullShoulder - averageShoulder)
     waistWidth = averageWaist + t * (fullWaist - averageWaist)
   } else {
@@ -30,9 +34,9 @@ function MannequinSVG({ gender, heightCm, weightKg, lockedSlots, activeSlot, onS
     waistWidth = fullWaist
   }
 
-  const scaleY = heightCm / 170
+  const scaleY = validHeightCm / 170
 
-  const torsoPath = gender === 'female'
+  const torsoPath = validGender === 'female'
     ? `M ${100 - shoulderWidth/2} 78 L ${100 - waistWidth/2} 260 Q ${100 - waistWidth/2 + 10} 320 ${100} 320 Q ${100 + waistWidth/2 - 10} 320 ${100 + waistWidth/2} 260 L ${100 + shoulderWidth/2} 78 Z`
     : `M ${100 - shoulderWidth/2} 78 L ${100 - waistWidth/2} 320 L ${100 + waistWidth/2} 320 L ${100 + shoulderWidth/2} 78 Z`
 

@@ -75,7 +75,7 @@ function WardrobePage() {
     async function loadSaved() {
       try {
         const data = await getSavedOutfits()
-        setSavedOutfits(data)
+        setSavedOutfits(Array.isArray(data) ? data : (data.outfits || []))
       } catch (error) {
         console.error('Failed to load saved outfits:', error)
       }
@@ -127,7 +127,7 @@ function WardrobePage() {
     try {
       await saveOutfit({ outfit, occasion: selectedOccasion, totalScore: outfit.total_score })
       const data = await getSavedOutfits()
-      setSavedOutfits(data)
+      setSavedOutfits(Array.isArray(data) ? data : (data.outfits || []))
     } catch (error) {
       console.error('Failed to save outfit:', error)
     }
@@ -138,7 +138,10 @@ function WardrobePage() {
     try {
       await likeOutfit(outfitId)
       // Update liked status
-      setSavedOutfits(prev => prev.map(o => o.id === outfitId ? { ...o, liked: !o.liked } : o))
+      setSavedOutfits(prev => {
+        if (!Array.isArray(prev)) return prev
+        return prev.map(o => o.id === outfitId ? { ...o, liked: !o.liked } : o)
+      })
     } catch (error) {
       console.error('Failed to like outfit:', error)
     }
@@ -193,9 +196,9 @@ function WardrobePage() {
         {/* Mannequin */}
         <div className="flex justify-center">
           <MannequinSVG
-            gender={profile.gender}
-            heightCm={profile.heightCm}
-            weightKg={profile.weightKg}
+            gender={profile.gender || 'unisex'}
+            heightCm={profile.height_cm || 170}
+            weightKg={profile.weight_kg || 70}
             lockedSlots={lockedSlots}
             activeSlot={activeSlot}
             onSlotClick={handleSlotClick}
@@ -223,9 +226,9 @@ function WardrobePage() {
       <div>
         <h2 className="text-lg font-semibold mb-4">Outfits ({outfitList.length})</h2>
         <div className="space-y-4 max-h-96 overflow-y-auto">
-          {outfitList.map(outfit => (
+          {outfitList.map((outfit, idx) => (
             <OutfitCard
-              key={outfit.id || `${outfit.top?.id}-${outfit.bottom?.id}`}
+              key={`outfit-${idx}-${outfit.top?.id}-${outfit.bottom?.id}-${outfit.shoes?.id}-${outfit.accessory?.id || 'none'}`}
               outfit={outfit}
               isActive={currentOutfit === outfit}
               onSelect={() => handleOutfitSelect(outfit)}
