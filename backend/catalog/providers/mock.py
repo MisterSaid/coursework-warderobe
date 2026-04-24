@@ -37,7 +37,7 @@ class MockAdapter(CatalogProvider):
                     formality_level=item_data["formality_level"],
                     season_tags=item_data["season_tags"],
                     source="mock",
-                    brand=item_data["brand"],
+                    brand=item_data.get("brand", "Mock"),
                 )
                 items.append(item)
             
