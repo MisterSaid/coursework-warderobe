@@ -1,6 +1,8 @@
 from django.urls import path
-from . import views
+from .views import RegisterView, ProfileView, OnboardingCompleteView
 
 urlpatterns = [
-    # Add user-related URLs here
+    path("auth/register/", RegisterView.as_view(), name="register"),
+    path("profile/", ProfileView.as_view(), name="profile"),
+    path("profile/complete/", OnboardingCompleteView.as_view(), name="onboarding_complete"),
 ]
