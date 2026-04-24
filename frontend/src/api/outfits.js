@@ -1,7 +1,7 @@
 import api from './axios.js'
 
 export async function generateOutfits({ occasion, lockedSlots = {} }) {
-  const response = await api.post('/api/outfits/generate/', {
+  const response = await api.post('outfits/generate/', {
     occasion,
     locked_slots: lockedSlots,
   })
@@ -10,7 +10,7 @@ export async function generateOutfits({ occasion, lockedSlots = {} }) {
 }
 
 export async function saveOutfit({ outfit, occasion, totalScore }) {
-  const response = await api.post('/api/outfits/save/', {
+  const response = await api.post('outfits/save/', {
     outfit,
     occasion,
     total_score: totalScore,
@@ -20,11 +20,11 @@ export async function saveOutfit({ outfit, occasion, totalScore }) {
 }
 
 export async function getSavedOutfits() {
-  const response = await api.get('/api/outfits/saved/')
+  const response = await api.get('outfits/saved/')
   return response.data.data
 }
 
 export async function likeOutfit(outfitId) {
-  const response = await api.post(`/api/outfits/${outfitId}/like/`)
+  const response = await api.post(`outfits/${outfitId}/like/`)
   return response.data.data
 }
