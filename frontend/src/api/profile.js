@@ -9,3 +9,8 @@ export async function updateProfile(payload) {
   const response = await api.put('/api/profile/', payload)
   return response.data.data
 }
+
+export async function completeProfile() {
+  const response = await api.post('/api/profile/complete/')
+  return response.data.data
+}
