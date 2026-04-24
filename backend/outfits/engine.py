@@ -3,8 +3,6 @@ from __future__ import annotations
 import colorsys
 import math
 import random
-from collections import Counter, defaultdict
-from dataclasses import dataclass
 from decimal import Decimal
 from itertools import combinations
 from statistics import mean
@@ -15,370 +13,68 @@ from catalog.service import CatalogService
 from users.models import UserProfile
 
 
-@dataclass
-class Outfit:
-    top: CatalogItem
-    bottom: CatalogItem
-    shoes: CatalogItem
-    accessory: CatalogItem
-    total_score: float
-    color_score: float
-    style_score: float
-    formality_score: float
-    trend_score: float
-    total_price: Decimal
-
-
-STYLE_MATRIX: dict[str, dict[str, float]] = {
-    "casual": {
-        "casual": 1.0,
-        "classic": 0.5,
-        "streetwear": 0.8,
-        "sporty": 0.7,
-        "minimalist": 0.8,
-        "boho": 0.7,
-        "preppy": 0.7,
-        "vintage": 0.6,
-    },
-    "classic": {
-        "casual": 0.5,
-        "classic": 1.0,
-        "streetwear": 0.3,
-        "sporty": 0.2,
-        "minimalist": 0.8,
-        "boho": 0.3,
-        "preppy": 0.9,
-        "vintage": 0.6,
-    },
-    "streetwear": {
-        "casual": 0.8,
-        "classic": 0.3,
-        "streetwear": 1.0,
-        "sporty": 0.8,
-        "minimalist": 0.5,
-        "boho": 0.4,
-        "preppy": 0.4,
-        "vintage": 0.5,
-    },
-    "sporty": {
-        "casual": 0.7,
-        "classic": 0.2,
-        "streetwear": 0.8,
-        "sporty": 1.0,
-        "minimalist": 0.6,
-        "boho": 0.2,
-        "preppy": 0.4,
-        "vintage": 0.3,
-    },
-    "minimalist": {
-        "casual": 0.8,
-        "classic": 0.8,
-        "streetwear": 0.5,
-        "sporty": 0.6,
-        "minimalist": 1.0,
-        "boho": 0.3,
-        "preppy": 0.6,
-        "vintage": 0.4,
-    },
-    "boho": {
-        "casual": 0.7,
-        "classic": 0.3,
-        "streetwear": 0.4,
-        "sporty": 0.2,
-        "minimalist": 0.3,
-        "boho": 1.0,
-        "preppy": 0.3,
-        "vintage": 0.8,
-    },
-    "preppy": {
-        "casual": 0.7,
-        "classic": 0.9,
-        "streetwear": 0.4,
-        "sporty": 0.4,
-        "minimalist": 0.6,
-        "boho": 0.3,
-        "preppy": 1.0,
-        "vintage": 0.5,
-    },
-    "vintage": {
-        "casual": 0.6,
-        "classic": 0.6,
-        "streetwear": 0.5,
-        "sporty": 0.3,
-        "minimalist": 0.4,
-        "boho": 0.8,
-        "preppy": 0.5,
-        "vintage": 1.0,
-    },
+OUTFIT_SLOTS = ("top", "bottom", "shoes", "accessory")
+MAX_ITEMS_PER_SLOT = 40
+MAX_CANDIDATE_OUTFITS = 200
+TOP_SCORED_POOL = 100
+MAX_OUTFITS_PER_CLUSTER = 4
+MAX_RESULTS = 50
+DEFAULT_OCCASION = "casual"
+DEFAULT_STYLE = "casual"
+NEUTRAL_HEXES = {
+    "#000000",
+    "#FFFFFF",
+    "#808080",
+    "#C8B89A",
+    "#F5F5DC",
+    "#2F4F4F",
 }
-
-OCCASION_FORMALITY: dict[str, float] = {
+STYLE_ORDER = [
+    "casual",
+    "classic",
+    "streetwear",
+    "sporty",
+    "minimalist",
+    "boho",
+    "preppy",
+    "vintage",
+]
+STYLE_INDEX = {style: index for index, style in enumerate(STYLE_ORDER)}
+STYLE_MATRIX = [
+    [1.0, 0.5, 0.8, 0.7, 0.8, 0.7, 0.7, 0.6],
+    [0.5, 1.0, 0.3, 0.2, 0.8, 0.3, 0.9, 0.6],
+    [0.8, 0.3, 1.0, 0.8, 0.5, 0.4, 0.4, 0.5],
+    [0.7, 0.2, 0.8, 1.0, 0.6, 0.2, 0.4, 0.3],
+    [0.8, 0.8, 0.5, 0.6, 1.0, 0.3, 0.6, 0.4],
+    [0.7, 0.3, 0.4, 0.2, 0.3, 1.0, 0.3, 0.8],
+    [0.7, 0.9, 0.4, 0.4, 0.6, 0.3, 1.0, 0.5],
+    [0.6, 0.6, 0.5, 0.3, 0.4, 0.8, 0.5, 1.0],
+]
+OCCASION_FORMALITY = {
     "casual": 2.0,
+    "home": 1.5,
+    "sport": 1.0,
     "work": 3.5,
     "date": 3.0,
     "party": 4.0,
-    "sport": 1.0,
     "formal": 4.5,
-    "home": 1.5,
 }
-
-SEASON_ALLOWED: dict[str, list[str]] = {
-    "summer": ["summer", "all-season"],
-    "spring": ["spring", "all-season"],
-    "autumn": ["autumn", "spring", "all-season"],
-    "winter": ["winter", "all-season"],
+OCCASION_ALLOWED_STYLES = {
+    "casual": ["casual", "minimalist", "streetwear", "boho", "vintage", "preppy"],
+    "work": ["classic", "minimalist", "preppy"],
+    "date": ["classic", "minimalist", "boho", "casual", "vintage"],
+    "party": ["streetwear", "vintage", "boho", "preppy", "classic"],
+    "sport": ["sporty"],
+    "formal": ["classic", "preppy"],
+    "home": ["casual", "sporty", "minimalist"],
 }
-
-
-OUTFIT_SLOTS = ("top", "bottom", "shoes", "accessory")
-DEFAULT_STYLE = "casual"
-DEFAULT_OCCASION = "casual"
-MAX_CANDIDATES_PER_SLOT = 60
-RANDOM_OUTFIT_SAMPLE_SIZE = 500
-TOP_OUTFIT_POOL_SIZE = 150
-MAX_OUTFITS_PER_CLUSTER = 5
-NEUTRAL_COLOR_NAMES = {"black", "white", "grey", "beige", "navy", "khaki"}
 SEASON_TAG_ALIASES = {
     "fall": "autumn",
     "autumn": "autumn",
     "all": "all-season",
     "all-season": "all-season",
 }
-
-
-def _clamp(value: float, lower: float = 0.0, upper: float = 1.0) -> float:
-    return max(lower, min(upper, value))
-
-
-def _normalized_hex(hex_color: str) -> str:
-    color = (hex_color or "").strip().lstrip("#")
-    if len(color) == 3:
-        color = "".join(channel * 2 for channel in color)
-
-    try:
-        if len(color) != 6:
-            raise ValueError("Invalid hex color length.")
-        int(color, 16)
-    except (TypeError, ValueError):
-        return "808080"
-
-    return color.lower()
-
-
-def hex_to_hsv(hex_color: str) -> tuple[float, float, float]:
-    normalized = _normalized_hex(hex_color)
-    red = int(normalized[0:2], 16) / 255.0
-    green = int(normalized[2:4], 16) / 255.0
-    blue = int(normalized[4:6], 16) / 255.0
-    hue, saturation, value = colorsys.rgb_to_hsv(red, green, blue)
-    return hue * 360.0, saturation, value
-
-
-def _infer_color_name(hex_color: str) -> str:
-    hue, saturation, value = hex_to_hsv(hex_color)
-
-    if saturation < 0.15:
-        if value <= 0.20:
-            return "black"
-        if value >= 0.92:
-            return "white"
-        return "grey"
-
-    if 35 <= hue <= 65 and value >= 0.72 and saturation <= 0.35:
-        return "beige"
-    if 55 <= hue <= 85 and value <= 0.55:
-        return "khaki"
-    if 200 <= hue <= 255 and value <= 0.45:
-        return "navy"
-
-    return "other"
-
-
-def _is_neutral_color(hex_color: str) -> bool:
-    _, saturation, _ = hex_to_hsv(hex_color)
-    if saturation < 0.15:
-        return True
-    return _infer_color_name(hex_color) in NEUTRAL_COLOR_NAMES
-
-
-def _hue_difference(hue_a: float, hue_b: float) -> float:
-    diff = abs(hue_a - hue_b) % 360.0
-    return min(diff, 360.0 - diff)
-
-
-def _normalized_style(style_tag: str | None) -> str:
-    style = (style_tag or DEFAULT_STYLE).strip().lower()
-    if style not in STYLE_MATRIX:
-        return DEFAULT_STYLE
-    return style
-
-
-def _primary_style(item: CatalogItem) -> str:
-    if not item.style_tags:
-        return DEFAULT_STYLE
-    return _normalized_style(item.style_tags[0])
-
-
-def _normalized_season_hint(season_hint: str | None) -> str:
-    season = (season_hint or "spring").strip().lower()
-    return SEASON_TAG_ALIASES.get(season, season if season in SEASON_ALLOWED else "spring")
-
-
-def _catalog_service_season(season_hint: str) -> str:
-    normalized = _normalized_season_hint(season_hint)
-    if normalized == "autumn":
-        return "fall"
-    return normalized
-
-
-def _normalized_season_tags(tags: list[str]) -> set[str]:
-    normalized_tags: set[str] = set()
-    for tag in tags or []:
-        lowered = str(tag).strip().lower()
-        normalized_tags.add(SEASON_TAG_ALIASES.get(lowered, lowered))
-    return normalized_tags
-
-
-def _matches_season(item: CatalogItem, season_hint: str) -> bool:
-    season = _normalized_season_hint(season_hint)
-    allowed_tags = set(SEASON_ALLOWED.get(season, SEASON_ALLOWED["spring"]))
-    return bool(_normalized_season_tags(item.season_tags) & allowed_tags)
-
-
-def season_bonus(items: list[CatalogItem], season_hint: str) -> float:
-    if items and all(_matches_season(item, season_hint) for item in items):
-        return 1.0
-    return 0.5
-
-
-def outfit_items(outfit: Outfit) -> list[CatalogItem]:
-    return [outfit.top, outfit.bottom, outfit.shoes, outfit.accessory]
-
-
-def color_score(items: list[CatalogItem]) -> float:
-    if len(items) < 2:
-        return 1.0
-
-    pair_scores: list[float] = []
-    non_neutral_count = 0
-    item_color_meta: dict[str, tuple[float, bool]] = {}
-
-    for item in items:
-        hue, _, _ = hex_to_hsv(item.color_hex)
-        is_neutral = _is_neutral_color(item.color_hex)
-        item_color_meta[item.id] = (hue, is_neutral)
-        if not is_neutral:
-            non_neutral_count += 1
-
-    for left_item, right_item in combinations(items, 2):
-        left_hue, left_neutral = item_color_meta[left_item.id]
-        right_hue, right_neutral = item_color_meta[right_item.id]
-
-        if left_neutral or right_neutral:
-            pair_scores.append(1.0)
-            continue
-
-        hue_diff = _hue_difference(left_hue, right_hue)
-        if hue_diff <= 30:
-            pair_scores.append(0.85)
-        elif 150 <= hue_diff <= 180:
-            pair_scores.append(0.80)
-        elif 100 <= hue_diff <= 140:
-            pair_scores.append(0.70)
-        else:
-            pair_scores.append(0.40)
-
-    average_score = mean(pair_scores) if pair_scores else 1.0
-    if non_neutral_count >= 3:
-        average_score -= 0.15
-
-    return _clamp(average_score)
-
-
-def style_score(items: list[CatalogItem]) -> float:
-    if len(items) < 2:
-        return 1.0
-
-    primary_styles = [_primary_style(item) for item in items]
-    compatibility_scores = [
-        STYLE_MATRIX[left_style][right_style]
-        for left_style, right_style in combinations(primary_styles, 2)
-    ]
-
-    if not compatibility_scores:
-        return 1.0
-
-    return _clamp(min(compatibility_scores))
-
-
-def formality_score(items: list[CatalogItem], occasion: str) -> float:
-    if not items:
-        return 0.0
-
-    occasion_key = (occasion or DEFAULT_OCCASION).strip().lower()
-    target = OCCASION_FORMALITY.get(occasion_key, OCCASION_FORMALITY[DEFAULT_OCCASION])
-    formality_levels = [float(item.formality_level) for item in items]
-    spread = max(formality_levels) - min(formality_levels)
-    average_level = mean(formality_levels)
-    distance_penalty = abs(average_level - target) * 0.2
-    spread_penalty = max(0.0, (spread - 1.0) * 0.3)
-    return max(0.0, 1.0 - distance_penalty - spread_penalty)
-
-
-def _coerce_int(value: Any, default: int) -> int:
-    try:
-        return int(value)
-    except (TypeError, ValueError):
-        return default
-
-
-def _item_trend_score(item: CatalogItem) -> float:
-    # Catalog items in the current project do not always provide trend metadata,
-    # so we fall back to mid-range defaults to keep scoring usable.
-    days_since_added = max(0, _coerce_int(getattr(item, "days_since_added", 15), 15))
-    popularity_rank = _coerce_int(getattr(item, "popularity_rank", 500), 500)
-    popularity_rank = max(1, min(1000, popularity_rank))
-    has_bestseller_badge = bool(getattr(item, "has_bestseller_badge", False))
-
-    score = (
-        0.35 * max(0.0, (30 - days_since_added) / 30)
-        + 0.35 * max(0.0, (1000 - popularity_rank) / 1000)
-        + 0.30 * (1.0 if has_bestseller_badge else 0.0)
-    )
-    return _clamp(score)
-
-
-def trend_score(items: list[CatalogItem]) -> float:
-    if not items:
-        return 0.0
-    return _clamp(mean(_item_trend_score(item) for item in items))
-
-
-def _weighted_total(
-    color_value: float,
-    style_value: float,
-    formality_value: float,
-    trend_value: float,
-    season_bonus_value: float,
-) -> float:
-    return _clamp(
-        0.30 * color_value
-        + 0.25 * style_value
-        + 0.20 * formality_value
-        + 0.15 * trend_value
-        + 0.10 * season_bonus_value
-    )
-
-
-def total_score(outfit: Outfit, occasion: str) -> float:
-    items = outfit_items(outfit)
-    return _weighted_total(
-        color_value=color_score(items),
-        style_value=style_score(items),
-        formality_value=formality_score(items, occasion),
-        trend_value=trend_score(items),
-        season_bonus_value=1.0,
-    )
+RAIN_UNFRIENDLY_HINTS = ("suede", "замша")
 
 
 class OutfitEngine:
@@ -392,44 +88,39 @@ class OutfitEngine:
 
     def generate(
         self,
-        profile: UserProfile,
+        user_profile: UserProfile,
         occasion: str,
-        weather: dict,
+        weather: dict[str, Any],
         locked_slots: dict[str, CatalogItem] | None = None,
-        n_results: int = 40,
-    ) -> list[Outfit]:
-        if n_results <= 0:
-            return []
-
+    ) -> list[dict[str, Any]]:
         locked_slots = locked_slots or {}
-        season_hint = _normalized_season_hint(weather.get("season_hint", "spring"))
+        normalized_occasion = self._normalize_occasion(occasion)
+        candidates = self._fetch_candidates(user_profile, weather, locked_slots)
+        filtered_candidates = self._apply_hard_filters(candidates, weather)
 
-        candidates = self._fetch_candidates(profile, season_hint, locked_slots)
-        season_filtered_candidates = self._apply_hard_season_filter(candidates, season_hint)
-
-        if any(not season_filtered_candidates.get(slot) for slot in OUTFIT_SLOTS):
+        if any(not filtered_candidates.get(slot) for slot in OUTFIT_SLOTS):
             return []
 
-        candidate_outfits = self._sample_candidate_outfits(season_filtered_candidates, locked_slots)
+        candidate_outfits = self._sample_candidate_outfits(filtered_candidates)
+        scored_outfits = [
+            self._score_outfit(candidate_outfit, normalized_occasion)
+            for candidate_outfit in candidate_outfits
+        ]
+        scored_outfits.sort(key=lambda outfit: outfit["total_score"], reverse=True)
 
-        scored_outfits: list[Outfit] = []
-        for outfit_candidate in candidate_outfits:
-            outfit = self._score_candidate(outfit_candidate, occasion, season_hint)
-            if outfit.total_score >= 0.45:
-                scored_outfits.append(outfit)
-
-        scored_outfits.sort(key=lambda outfit: outfit.total_score, reverse=True)
-        top_outfits = scored_outfits[:TOP_OUTFIT_POOL_SIZE]
-        return self._select_diverse_outfits(top_outfits, n_results)
+        diverse_outfits = self._apply_diversity_filter(scored_outfits[:TOP_SCORED_POOL])
+        diverse_outfits.sort(key=lambda outfit: outfit["total_score"], reverse=True)
+        return diverse_outfits[:MAX_RESULTS]
 
     def _fetch_candidates(
         self,
-        profile: UserProfile,
-        season_hint: str,
+        user_profile: UserProfile,
+        weather: dict[str, Any],
         locked_slots: dict[str, CatalogItem],
     ) -> dict[str, list[CatalogItem]]:
-        slot_budget = Decimal(profile.budget_max) / Decimal("4")
-        excluded_colors = self._normalized_excluded_colors(profile)
+        season = self._catalog_service_season(weather.get("season_hint"))
+        styles = list(user_profile.preferred_styles or [])
+        max_price = Decimal(user_profile.budget_max)
         candidates: dict[str, list[CatalogItem]] = {}
 
         for slot in OUTFIT_SLOTS:
@@ -437,190 +128,345 @@ class OutfitEngine:
                 candidates[slot] = [locked_slots[slot]]
                 continue
 
-            size = self._slot_size(profile, slot)
-
             try:
                 items = self.catalog_service.get_items(
-                    gender=profile.gender,
+                    gender=user_profile.gender,
                     category=slot,
-                    size=size,
-                    max_price=slot_budget,
-                    styles=[],
-                    season=_catalog_service_season(season_hint),
+                    size=self._size_for_slot(user_profile, slot),
+                    max_price=max_price,
+                    styles=styles,
+                    season=season,
                 )
             except Exception:
                 items = []
 
-            filtered_items = [
-                item for item in items if not self._is_excluded_item_color(item, excluded_colors)
-            ]
-            candidates[slot] = filtered_items[:MAX_CANDIDATES_PER_SLOT]
+            candidates[slot] = items[:MAX_ITEMS_PER_SLOT]
 
         return candidates
 
-    def _apply_hard_season_filter(
+    def _apply_hard_filters(
         self,
         candidates: dict[str, list[CatalogItem]],
-        season_hint: str,
+        weather: dict[str, Any],
     ) -> dict[str, list[CatalogItem]]:
+        max_temp = self._coerce_float(weather.get("max_temp"), 20.0)
+        is_rainy = bool(weather.get("is_rainy"))
         filtered_candidates: dict[str, list[CatalogItem]] = {}
 
         for slot, items in candidates.items():
             filtered_candidates[slot] = [
-                item for item in items if _matches_season(item, season_hint)
+                item for item in items if self._passes_weather_filters(item, max_temp, is_rainy)
             ]
 
         return filtered_candidates
 
+    def _passes_weather_filters(
+        self,
+        item: CatalogItem,
+        max_temp: float,
+        is_rainy: bool,
+    ) -> bool:
+        season_tags = self._normalized_season_tags(item.season_tags)
+
+        if max_temp > 20 and season_tags == {"winter"}:
+            return False
+
+        if max_temp < 5 and season_tags == {"summer"}:
+            return False
+
+        if is_rainy and any(hint in item.name.lower() for hint in RAIN_UNFRIENDLY_HINTS):
+            return False
+
+        return True
+
     def _sample_candidate_outfits(
         self,
         candidates: dict[str, list[CatalogItem]],
-        locked_slots: dict[str, CatalogItem],
     ) -> list[dict[str, CatalogItem]]:
         total_combinations = math.prod(len(candidates[slot]) for slot in OUTFIT_SLOTS)
-        target_samples = min(RANDOM_OUTFIT_SAMPLE_SIZE, total_combinations)
+        if total_combinations <= 0:
+            return []
 
-        sampled_outfits: list[dict[str, CatalogItem]] = []
-        seen_combinations: set[tuple[str, str, str, str]] = set()
-        max_attempts = max(100, target_samples * 12)
-        attempts = 0
+        sample_size = min(MAX_CANDIDATE_OUTFITS, total_combinations)
+        sampled_indexes = self.rng.sample(range(total_combinations), sample_size)
+        return [self._decode_combination_index(index, candidates) for index in sampled_indexes]
 
-        while len(sampled_outfits) < target_samples and attempts < max_attempts:
-            attempts += 1
-            sampled_outfit = {
-                slot: locked_slots.get(slot) or self.rng.choice(candidates[slot])
-                for slot in OUTFIT_SLOTS
-            }
-            outfit_key = tuple(sampled_outfit[slot].id for slot in OUTFIT_SLOTS)
-            if outfit_key in seen_combinations:
-                continue
-
-            seen_combinations.add(outfit_key)
-            sampled_outfits.append(sampled_outfit)
-
-        return sampled_outfits
-
-    def _score_candidate(
+    def _decode_combination_index(
         self,
-        outfit_candidate: dict[str, CatalogItem],
+        index: int,
+        candidates: dict[str, list[CatalogItem]],
+    ) -> dict[str, CatalogItem]:
+        outfit: dict[str, CatalogItem] = {}
+        remaining = index
+
+        for slot in reversed(OUTFIT_SLOTS):
+            slot_candidates = candidates[slot]
+            slot_index = remaining % len(slot_candidates)
+            remaining //= len(slot_candidates)
+            outfit[slot] = slot_candidates[slot_index]
+
+        return {slot: outfit[slot] for slot in OUTFIT_SLOTS}
+
+    def _score_outfit(
+        self,
+        outfit: dict[str, CatalogItem],
         occasion: str,
-        season_hint: str,
-    ) -> Outfit:
-        items = [outfit_candidate[slot] for slot in OUTFIT_SLOTS]
-        color_value = color_score(items)
-        style_value = style_score(items)
-        formality_value = formality_score(items, occasion)
-        trend_value = trend_score(items)
-        season_value = season_bonus(items, season_hint)
-        total_value = _weighted_total(
-            color_value=color_value,
-            style_value=style_value,
-            formality_value=formality_value,
-            trend_value=trend_value,
-            season_bonus_value=season_value,
-        )
-        total_price = sum((item.price for item in items), Decimal("0"))
-
-        return Outfit(
-            top=outfit_candidate["top"],
-            bottom=outfit_candidate["bottom"],
-            shoes=outfit_candidate["shoes"],
-            accessory=outfit_candidate["accessory"],
-            total_score=total_value,
-            color_score=color_value,
-            style_score=style_value,
-            formality_score=formality_value,
-            trend_score=trend_value,
-            total_price=total_price,
+    ) -> dict[str, Any]:
+        items = [outfit[slot] for slot in OUTFIT_SLOTS]
+        color_value = self.color_score(items)
+        style_value = self.style_score(items)
+        formality_value = self.formality_score(items, occasion)
+        trend_value = self.trend_score(items)
+        occasion_value = self.occasion_score(items, occasion)
+        total_value = (
+            0.30 * color_value
+            + 0.25 * style_value
+            + 0.20 * formality_value
+            + 0.15 * trend_value
+            + 0.10 * occasion_value
         )
 
-    def _select_diverse_outfits(
+        return {
+            "top": outfit["top"],
+            "bottom": outfit["bottom"],
+            "shoes": outfit["shoes"],
+            "accessory": outfit["accessory"],
+            "color_score": round(color_value, 4),
+            "style_score": round(style_value, 4),
+            "formality_score": round(formality_value, 4),
+            "trend_score": round(trend_value, 4),
+            "occasion_score": round(occasion_value, 4),
+            "total_score": round(total_value, 4),
+            "total_price": sum((item.price for item in items), Decimal("0")),
+        }
+
+    def color_score(self, items: list[CatalogItem]) -> float:
+        color_data = [self._color_profile(item.color_hex) for item in items]
+        saturated_colors = [color for color in color_data if not color["is_neutral"]]
+
+        if not saturated_colors:
+            return 1.0
+
+        if len(saturated_colors) == 1:
+            return 1.0
+
+        normalized_diffs = []
+        raw_diffs = []
+        hues = [color["hue"] for color in saturated_colors]
+
+        for left_hue, right_hue in combinations(hues, 2):
+            raw_diff = abs(left_hue - right_hue)
+            normalized_diffs.append(min(raw_diff, 360.0 - raw_diff))
+            raw_diffs.append(raw_diff)
+
+        max_diff = max(normalized_diffs)
+
+        if max_diff < 15:
+            score = 0.95
+        elif max_diff < 30:
+            score = 0.85
+        elif any(165 <= diff <= 195 for diff in raw_diffs) or any(
+            165 <= diff <= 180 for diff in normalized_diffs
+        ):
+            score = 0.80
+        elif any(140 <= diff <= 160 for diff in normalized_diffs) or any(
+            200 <= diff <= 220 for diff in raw_diffs
+        ):
+            score = 0.75
+        elif all(105 <= diff <= 135 for diff in normalized_diffs):
+            score = 0.70
+        else:
+            score = 0.40
+
+        if len(saturated_colors) > 2:
+            score *= 0.7
+
+        return round(self._clamp(score), 4)
+
+    def style_score(self, items: list[CatalogItem]) -> float:
+        pair_scores = []
+
+        for left_item, right_item in combinations(items, 2):
+            left_style = self._primary_style(left_item)
+            right_style = self._primary_style(right_item)
+            left_index = STYLE_INDEX[left_style]
+            right_index = STYLE_INDEX[right_style]
+            pair_scores.append(STYLE_MATRIX[left_index][right_index])
+
+        if not pair_scores:
+            return 1.0
+
+        return min(pair_scores)
+
+    def formality_score(self, items: list[CatalogItem], occasion: str) -> float:
+        formality_levels = [float(item.formality_level) for item in items]
+        average_formality = mean(formality_levels)
+        spread = max(formality_levels) - min(formality_levels)
+        target = OCCASION_FORMALITY[self._normalize_occasion(occasion)]
+        target_diff = abs(average_formality - target)
+
+        if spread <= 1:
+            spread_score = 1.0
+        elif spread <= 1.5:
+            spread_score = 0.8
+        elif spread <= 2:
+            spread_score = 0.5
+        else:
+            spread_score = 0.2
+
+        if target_diff <= 0.5:
+            target_score = 1.0
+        elif target_diff <= 1:
+            target_score = 0.8
+        elif target_diff <= 2:
+            target_score = 0.5
+        else:
+            target_score = 0.2
+
+        return round((spread_score + target_score) / 2, 4)
+
+    def trend_score(self, items: list[CatalogItem]) -> float:
+        source_scores = {
+            "asos": 0.75,
+            "wildberries": 0.65,
+            "mock": 0.50,
+        }
+        return round(
+            mean(source_scores.get(item.source.lower(), 0.50) for item in items),
+            4,
+        )
+
+    def occasion_score(self, items: list[CatalogItem], occasion: str) -> float:
+        allowed_styles = set(OCCASION_ALLOWED_STYLES[self._normalize_occasion(occasion)])
+        item_scores = []
+
+        for item in items:
+            style_tags = [style.lower() for style in (item.style_tags or [DEFAULT_STYLE])]
+            item_scores.append(1.0 if any(style in allowed_styles for style in style_tags) else 0.3)
+
+        return round(mean(item_scores), 4)
+
+    def _apply_diversity_filter(
         self,
-        outfits: list[Outfit],
-        n_results: int,
-    ) -> list[Outfit]:
-        selected_outfits: list[Outfit] = []
-        cluster_sizes: dict[tuple[str, str], int] = defaultdict(int)
+        outfits: list[dict[str, Any]],
+    ) -> list[dict[str, Any]]:
+        selected_outfits: list[dict[str, Any]] = []
+        cluster_counts: dict[tuple[str, str], int] = {}
 
         for outfit in outfits:
             cluster_key = (
-                self._dominant_color_group(outfit),
-                self._primary_outfit_style(outfit),
+                self._dominant_color_bucket(outfit),
+                self._primary_style(outfit["top"]),
             )
-            if cluster_sizes[cluster_key] >= MAX_OUTFITS_PER_CLUSTER:
+
+            if cluster_counts.get(cluster_key, 0) >= MAX_OUTFITS_PER_CLUSTER:
                 continue
 
+            cluster_counts[cluster_key] = cluster_counts.get(cluster_key, 0) + 1
             selected_outfits.append(outfit)
-            cluster_sizes[cluster_key] += 1
 
-            if len(selected_outfits) >= n_results:
+            if len(selected_outfits) >= MAX_RESULTS:
                 break
 
-        selected_outfits.sort(key=lambda outfit: outfit.total_score, reverse=True)
-        return selected_outfits[:n_results]
+        return selected_outfits
 
-    def _slot_size(self, profile: UserProfile, slot: str) -> str:
-        if slot == "top":
-            return profile.clothing_size_top
-        if slot == "bottom":
-            return profile.clothing_size_bottom
-        if slot == "shoes":
-            return str(profile.shoe_size_eu)
-        return profile.clothing_size_top
+    def _dominant_color_bucket(self, outfit: dict[str, Any]) -> str:
+        color_profiles = [
+            self._color_profile(outfit[slot].color_hex)
+            for slot in OUTFIT_SLOTS
+        ]
+        saturated_profiles = [profile for profile in color_profiles if not profile["is_neutral"]]
 
-    def _normalized_excluded_colors(self, profile: UserProfile) -> set[str]:
-        normalized: set[str] = set()
-        for color in profile.excluded_colors or []:
-            value = str(color).strip().lower()
-            if not value:
-                continue
-
-            normalized.add(value)
-            normalized.add(value.lstrip("#"))
-
-        return normalized
-
-    def _is_excluded_item_color(self, item: CatalogItem, excluded_colors: set[str]) -> bool:
-        if not excluded_colors:
-            return False
-
-        normalized_hex = _normalized_hex(item.color_hex)
-        inferred_name = _infer_color_name(item.color_hex)
-        return bool(
-            {
-                normalized_hex,
-                f"#{normalized_hex}",
-                inferred_name,
-            }
-            & excluded_colors
-        )
-
-    def _dominant_color_group(self, outfit: Outfit) -> str:
-        color_candidates: list[tuple[float, float, float]] = []
-
-        for item in outfit_items(outfit):
-            hue, saturation, value = hex_to_hsv(item.color_hex)
-            if _is_neutral_color(item.color_hex):
-                continue
-            color_candidates.append((saturation, value, hue))
-
-        if not color_candidates:
+        if not saturated_profiles:
             return "neutral"
 
-        _, _, dominant_hue = max(color_candidates, key=lambda item: (item[0], item[1]))
-        if dominant_hue < 90 or dominant_hue >= 330:
-            return "warm"
-        return "cool"
+        dominant_color = max(
+            saturated_profiles,
+            key=lambda profile: (profile["saturation"], profile["value"]),
+        )
+        hue = dominant_color["hue"]
 
-    def _primary_outfit_style(self, outfit: Outfit) -> str:
-        style_counter: Counter[str] = Counter()
+        if hue < 15 or hue >= 345:
+            return "red"
+        if hue < 45:
+            return "orange"
+        if hue < 75:
+            return "yellow"
+        if hue < 150:
+            return "green"
+        if hue < 195:
+            return "cyan"
+        if hue < 255:
+            return "blue"
+        return "purple"
 
-        for item in outfit_items(outfit):
-            style_tags = item.style_tags or [DEFAULT_STYLE]
-            for style_tag in style_tags:
-                style_counter[_normalized_style(style_tag)] += 1
+    def _color_profile(self, color_hex: str) -> dict[str, float | bool]:
+        normalized_hex = self._normalize_hex(color_hex)
+        red = int(normalized_hex[1:3], 16) / 255.0
+        green = int(normalized_hex[3:5], 16) / 255.0
+        blue = int(normalized_hex[5:7], 16) / 255.0
+        hue, saturation, value = colorsys.rgb_to_hsv(red, green, blue)
 
-        if not style_counter:
+        return {
+            "hex": normalized_hex,
+            "hue": hue * 360.0,
+            "saturation": saturation,
+            "value": value,
+            "is_neutral": saturation < 0.15 or normalized_hex.upper() in NEUTRAL_HEXES,
+        }
+
+    def _primary_style(self, item: CatalogItem) -> str:
+        if not item.style_tags:
             return DEFAULT_STYLE
 
-        return style_counter.most_common(1)[0][0]
+        primary_style = item.style_tags[0].strip().lower()
+        return primary_style if primary_style in STYLE_INDEX else DEFAULT_STYLE
+
+    def _normalize_occasion(self, occasion: str) -> str:
+        normalized = (occasion or DEFAULT_OCCASION).strip().lower()
+        return normalized if normalized in OCCASION_FORMALITY else DEFAULT_OCCASION
+
+    def _size_for_slot(self, user_profile: UserProfile, slot: str) -> str:
+        if slot == "top":
+            return user_profile.clothing_size_top
+        if slot == "bottom":
+            return user_profile.clothing_size_bottom
+        if slot == "shoes":
+            return str(user_profile.shoe_size_eu)
+        return user_profile.clothing_size_top
+
+    def _catalog_service_season(self, season_hint: Any) -> str:
+        season = str(season_hint or "spring").strip().lower()
+        return "fall" if season in {"fall", "autumn"} else season or "spring"
+
+    def _normalized_season_tags(self, season_tags: list[str]) -> set[str]:
+        normalized_tags = set()
+
+        for tag in season_tags or []:
+            lowered_tag = str(tag).strip().lower()
+            normalized_tags.add(SEASON_TAG_ALIASES.get(lowered_tag, lowered_tag))
+
+        return normalized_tags
+
+    def _normalize_hex(self, color_hex: str) -> str:
+        value = (color_hex or "").strip().lstrip("#")
+        if len(value) == 3:
+            value = "".join(character * 2 for character in value)
+
+        try:
+            if len(value) != 6:
+                raise ValueError("Invalid color.")
+            int(value, 16)
+        except (TypeError, ValueError):
+            value = "808080"
+
+        return f"#{value.upper()}"
+
+    def _coerce_float(self, value: Any, default: float) -> float:
+        try:
+            return float(value)
+        except (TypeError, ValueError):
+            return default
+
+    def _clamp(self, value: float) -> float:
+        return max(0.0, min(1.0, value))
