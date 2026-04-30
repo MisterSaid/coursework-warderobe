@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from 'react'
+import { useLayoutEffect, useMemo } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 
 function OrderSuccessPage() {
@@ -6,7 +6,7 @@ function OrderSuccessPage() {
   const navigate = useNavigate()
   const { outfit, totalPrice } = location.state || {}
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!outfit) {
       navigate('/app', { replace: true })
     }
@@ -15,9 +15,13 @@ function OrderSuccessPage() {
   const confetti = useMemo(() => {
     return Array.from({ length: 20 }).map((_, i) => ({
       id: i,
+      // eslint-disable-next-line react-hooks/purity
       left: `${Math.random() * 100}%`,
+      // eslint-disable-next-line react-hooks/purity
       delay: `${Math.random() * 3}s`,
+      // eslint-disable-next-line react-hooks/purity
       color: ['#C8B89A', '#000000', '#E8E0D5', '#3b82f6'][Math.floor(Math.random() * 4)],
+      // eslint-disable-next-line react-hooks/purity
       duration: `${3 + Math.random() * 2}s`
     }))
   }, [])

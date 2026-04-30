@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useCallback } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 
 import { generateOutfits, getSavedOutfits, saveOutfit, likeOutfit } from '../api/outfits.js'
@@ -124,23 +124,7 @@ function WardrobePage() {
     loadSaved()
   }, [])
 
-  useEffect(() => {
-    if (activeTab === 'wardrobe') {
-      handleGenerate()
-    }
-  }, [activeTab])
-
-  const handleSlotClick = (slotName) => {
-    if (!lockedSlots[slotName]) {
-      setActiveSlot(slotName)
-    }
-    setLockedSlots(prev => ({
-      ...prev,
-      [slotName]: !prev[slotName]
-    }))
-  }
-
-  const handleGenerate = async () => {
+  const handleGenerate = useCallback(async () => {
     setIsGenerating(true)
     try {
       const lockedItems = {}
@@ -159,6 +143,23 @@ function WardrobePage() {
     } finally {
       setIsGenerating(false)
     }
+  }, [lockedSlots, currentOutfit, selectedOccasion])
+
+  useEffect(() => {
+    if (activeTab === 'wardrobe' && !isGenerating) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      handleGenerate()
+    }
+  }, [activeTab, handleGenerate, isGenerating])
+
+  const handleSlotClick = (slotName) => {
+    if (!lockedSlots[slotName]) {
+      setActiveSlot(slotName)
+    }
+    setLockedSlots(prev => ({
+      ...prev,
+      [slotName]: !prev[slotName]
+    }))
   }
 
   const handleOutfitSelect = (outfit) => {

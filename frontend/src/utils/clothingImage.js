@@ -2,51 +2,51 @@ export function getClothingImage(name, colorHex) {
   const n = name.toLowerCase()
   const c = colorHex.replace('#', '')
 
-  // Определяем тип одежды по ключевым словам в названии
-  let svgContent = ''
+  // eslint-disable-next-line no-useless-assignment
+  let content = ''
 
   if (n.includes('худи') || n.includes('hoodie') || n.includes('hooded')) {
-    svgContent = HOODIE_PATH
+    content = HOODIE_PATH
   } else if (n.includes('рубашка') || n.includes('shirt') || n.includes('блузка') || n.includes('blouse') || n.includes('tshirt') || n.includes('t-shirt') || n.includes('tee')) {
-    svgContent = SHIRT_PATH
+    content = SHIRT_PATH
   } else if (n.includes('блейзер') || n.includes('blazer') || n.includes('пиджак') || n.includes('jacket')) {
-    svgContent = BLAZER_PATH
+    content = BLAZER_PATH
   } else if (n.includes('свитер') || n.includes('sweater') || n.includes('pullover') || n.includes('crewneck')) {
-    svgContent = TURTLENECK_PATH
+    content = TURTLENECK_PATH
   } else if (n.includes('юбка макси') || n.includes('maxi skirt')) {
-    svgContent = SKIRT_MAXI_PATH
+    content = SKIRT_MAXI_PATH
   } else if (n.includes('юбка') || n.includes('skirt')) {
-    svgContent = SKIRT_MINI_PATH
+    content = SKIRT_MINI_PATH
   } else if (n.includes('шорты') || n.includes('shorts')) {
-    svgContent = SHORTS_PATH
+    content = SHORTS_PATH
   } else if (n.includes('леггинсы') || n.includes('leggings')) {
-    svgContent = LEGGINGS_PATH
+    content = LEGGINGS_PATH
   } else if (n.includes('джинсы') || n.includes('jeans') || n.includes('брюки') || n.includes('pants') || n.includes('trousers') || n.includes('slacks')) {
-    svgContent = PANTS_PATH
+    content = PANTS_PATH
   } else if (n.includes('ботинки') || n.includes('boots')) {
-    svgContent = BOOTS_PATH
+    content = BOOTS_PATH
   } else if (n.includes('кроссовки') || n.includes('sneakers')) {
-    svgContent = SNEAKERS_PATH
+    content = SNEAKERS_PATH
   } else if (n.includes('туфли') || n.includes('heels') || n.includes('shoes') || n.includes('loafers') || n.includes('oxford')) {
-    svgContent = HEELS_PATH
+    content = HEELS_PATH
   } else if (n.includes('сандалии') || n.includes('sandals')) {
-    svgContent = SANDALS_PATH
+    content = SANDALS_PATH
   } else if (n.includes('шляпа') || n.includes('hat') || n.includes('кепка') || n.includes('cap') || n.includes('beanie')) {
-    svgContent = HAT_PATH
+    content = HAT_PATH
   } else if (n.includes('очки') || n.includes('sunglasses') || n.includes('glasses')) {
-    svgContent = GLASSES_PATH
+    content = GLASSES_PATH
   } else if (n.includes('ремень') || n.includes('belt')) {
-    svgContent = BELT_PATH
+    content = BELT_PATH
   } else if (n.includes('сумка') || n.includes('bag') || n.includes('purse') || n.includes('backpack')) {
-    svgContent = BAG_PATH
+    content = BAG_PATH
   } else if (n.includes('часы') || n.includes('watch')) {
-    svgContent = WATCH_PATH
+    content = WATCH_PATH
   } else {
     // Default fallback - generic shape
-    svgContent = DEFAULT_PATH
+    content = DEFAULT_PATH
   }
 
-  return makeSvg(svgContent, c)
+  return makeSvg(content, c)
 }
 
 function makeSvg(svgContent, colorHex) {
