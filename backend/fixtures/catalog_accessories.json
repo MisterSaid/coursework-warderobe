@@ -1,0 +1,941 @@
+[
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 121,
+    "fields": {
+      "external_id": "acc-001",
+      "gender": "male",
+      "name": "Чёрный кожаный ремень классика",
+      "category": "accessory",
+      "color_hex": "#000000",
+      "style_tags": [
+        "classic",
+        "preppy"
+      ],
+      "price": "2990.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%2085%27%3E%3Crect%20x%3D%2730%27%20y%3D%270%27%20width%3D%2740%27%20height%3D%2710%27%20rx%3D%273%27%20fill%3D%27%2523000000%27/%3E%3Crect%20x%3D%2722%27%20y%3D%278%27%20width%3D%2756%27%20height%3D%2750%27%20rx%3D%277%27%20fill%3D%27%2523000000%27/%3E%3Crect%20x%3D%2730%27%20y%3D%2757%27%20width%3D%2740%27%20height%3D%2710%27%20rx%3D%273%27%20fill%3D%27%2523000000%27/%3E%3C/svg%3E",
+      "formality_level": 4,
+      "season_tags": [
+        "all-season"
+      ],
+      "source": "mock",
+      "brand": "Hugo Boss"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 122,
+    "fields": {
+      "external_id": "acc-002",
+      "gender": "male",
+      "name": "Коричневый плетёный ремень",
+      "category": "accessory",
+      "color_hex": "#8B6914",
+      "style_tags": [
+        "casual",
+        "vintage"
+      ],
+      "price": "1990.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%2085%27%3E%3Crect%20x%3D%2730%27%20y%3D%270%27%20width%3D%2740%27%20height%3D%2710%27%20rx%3D%273%27%20fill%3D%27%25238B6914%27/%3E%3Crect%20x%3D%2722%27%20y%3D%278%27%20width%3D%2756%27%20height%3D%2750%27%20rx%3D%277%27%20fill%3D%27%25238B6914%27/%3E%3Crect%20x%3D%2730%27%20y%3D%2757%27%20width%3D%2740%27%20height%3D%2710%27%20rx%3D%273%27%20fill%3D%27%25238B6914%27/%3E%3C/svg%3E",
+      "formality_level": 2,
+      "season_tags": [
+        "all-season"
+      ],
+      "source": "mock",
+      "brand": "Levi's"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 123,
+    "fields": {
+      "external_id": "acc-003",
+      "gender": "male",
+      "name": "Серая шерстяная шапка",
+      "category": "accessory",
+      "color_hex": "#808080",
+      "style_tags": [
+        "casual",
+        "minimalist"
+      ],
+      "price": "990.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%2085%27%3E%3Crect%20x%3D%2730%27%20y%3D%270%27%20width%3D%2740%27%20height%3D%2710%27%20rx%3D%273%27%20fill%3D%27%2523808080%27/%3E%3Crect%20x%3D%2722%27%20y%3D%278%27%20width%3D%2756%27%20height%3D%2750%27%20rx%3D%277%27%20fill%3D%27%2523808080%27/%3E%3Crect%20x%3D%2730%27%20y%3D%2757%27%20width%3D%2740%27%20height%3D%2710%27%20rx%3D%273%27%20fill%3D%27%2523808080%27/%3E%3C/svg%3E",
+      "formality_level": 1,
+      "season_tags": [
+        "autumn",
+        "winter"
+      ],
+      "source": "mock",
+      "brand": "Uniqlo"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 124,
+    "fields": {
+      "external_id": "acc-004",
+      "gender": "male",
+      "name": "Чёрный шерстяной шарф",
+      "category": "accessory",
+      "color_hex": "#000000",
+      "style_tags": [
+        "classic",
+        "minimalist"
+      ],
+      "price": "1490.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%2085%27%3E%3Crect%20x%3D%2730%27%20y%3D%270%27%20width%3D%2740%27%20height%3D%2710%27%20rx%3D%273%27%20fill%3D%27%2523000000%27/%3E%3Crect%20x%3D%2722%27%20y%3D%278%27%20width%3D%2756%27%20height%3D%2750%27%20rx%3D%277%27%20fill%3D%27%2523000000%27/%3E%3Crect%20x%3D%2730%27%20y%3D%2757%27%20width%3D%2740%27%20height%3D%2710%27%20rx%3D%273%27%20fill%3D%27%2523000000%27/%3E%3C/svg%3E",
+      "formality_level": 3,
+      "season_tags": [
+        "autumn",
+        "winter"
+      ],
+      "source": "mock",
+      "brand": "COS"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 125,
+    "fields": {
+      "external_id": "acc-005",
+      "gender": "male",
+      "name": "Синяя бейсболка стрит",
+      "category": "accessory",
+      "color_hex": "#1C3F6E",
+      "style_tags": [
+        "streetwear",
+        "casual"
+      ],
+      "price": "1290.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%2085%27%3E%3Crect%20x%3D%2730%27%20y%3D%270%27%20width%3D%2740%27%20height%3D%2710%27%20rx%3D%273%27%20fill%3D%27%25231C3F6E%27/%3E%3Crect%20x%3D%2722%27%20y%3D%278%27%20width%3D%2756%27%20height%3D%2750%27%20rx%3D%277%27%20fill%3D%27%25231C3F6E%27/%3E%3Crect%20x%3D%2730%27%20y%3D%2757%27%20width%3D%2740%27%20height%3D%2710%27%20rx%3D%273%27%20fill%3D%27%25231C3F6E%27/%3E%3C/svg%3E",
+      "formality_level": 1,
+      "season_tags": [
+        "spring",
+        "summer"
+      ],
+      "source": "mock",
+      "brand": "New Era"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 126,
+    "fields": {
+      "external_id": "acc-006",
+      "gender": "male",
+      "name": "Серебряные часы minimalist",
+      "category": "accessory",
+      "color_hex": "#C0C0C0",
+      "style_tags": [
+        "minimalist",
+        "classic"
+      ],
+      "price": "8990.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%2085%27%3E%3Crect%20x%3D%2730%27%20y%3D%270%27%20width%3D%2740%27%20height%3D%2710%27%20rx%3D%273%27%20fill%3D%27%2523C0C0C0%27/%3E%3Crect%20x%3D%2722%27%20y%3D%278%27%20width%3D%2756%27%20height%3D%2750%27%20rx%3D%277%27%20fill%3D%27%2523C0C0C0%27/%3E%3Crect%20x%3D%2730%27%20y%3D%2757%27%20width%3D%2740%27%20height%3D%2710%27%20rx%3D%273%27%20fill%3D%27%2523C0C0C0%27/%3E%3C/svg%3E",
+      "formality_level": 4,
+      "season_tags": [
+        "all-season"
+      ],
+      "source": "mock",
+      "brand": "Skagen"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 127,
+    "fields": {
+      "external_id": "acc-007",
+      "gender": "male",
+      "name": "Тёмные солнцезащитные очки авиаторы",
+      "category": "accessory",
+      "color_hex": "#2F4F4F",
+      "style_tags": [
+        "classic",
+        "vintage"
+      ],
+      "price": "3490.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%2085%27%3E%3Crect%20x%3D%2730%27%20y%3D%270%27%20width%3D%2740%27%20height%3D%2710%27%20rx%3D%273%27%20fill%3D%27%25232F4F4F%27/%3E%3Crect%20x%3D%2722%27%20y%3D%278%27%20width%3D%2756%27%20height%3D%2750%27%20rx%3D%277%27%20fill%3D%27%25232F4F4F%27/%3E%3Crect%20x%3D%2730%27%20y%3D%2757%27%20width%3D%2740%27%20height%3D%2710%27%20rx%3D%273%27%20fill%3D%27%25232F4F4F%27/%3E%3C/svg%3E",
+      "formality_level": 2,
+      "season_tags": [
+        "spring",
+        "summer"
+      ],
+      "source": "mock",
+      "brand": "Ray-Ban"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 128,
+    "fields": {
+      "external_id": "acc-008",
+      "gender": "male",
+      "name": "Оливковая панама бохо",
+      "category": "accessory",
+      "color_hex": "#4A5240",
+      "style_tags": [
+        "boho",
+        "casual"
+      ],
+      "price": "1590.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%2085%27%3E%3Crect%20x%3D%2730%27%20y%3D%270%27%20width%3D%2740%27%20height%3D%2710%27%20rx%3D%273%27%20fill%3D%27%25234A5240%27/%3E%3Crect%20x%3D%2722%27%20y%3D%278%27%20width%3D%2756%27%20height%3D%2750%27%20rx%3D%277%27%20fill%3D%27%25234A5240%27/%3E%3Crect%20x%3D%2730%27%20y%3D%2757%27%20width%3D%2740%27%20height%3D%2710%27%20rx%3D%273%27%20fill%3D%27%25234A5240%27/%3E%3C/svg%3E",
+      "formality_level": 1,
+      "season_tags": [
+        "spring",
+        "summer"
+      ],
+      "source": "mock",
+      "brand": "Kangol"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 129,
+    "fields": {
+      "external_id": "acc-009",
+      "gender": "male",
+      "name": "Бежевый хлопковый платок",
+      "category": "accessory",
+      "color_hex": "#C8B89A",
+      "style_tags": [
+        "vintage",
+        "boho"
+      ],
+      "price": "790.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%2085%27%3E%3Crect%20x%3D%2730%27%20y%3D%270%27%20width%3D%2740%27%20height%3D%2710%27%20rx%3D%273%27%20fill%3D%27%2523C8B89A%27/%3E%3Crect%20x%3D%2722%27%20y%3D%278%27%20width%3D%2756%27%20height%3D%2750%27%20rx%3D%277%27%20fill%3D%27%2523C8B89A%27/%3E%3Crect%20x%3D%2730%27%20y%3D%2757%27%20width%3D%2740%27%20height%3D%2710%27%20rx%3D%273%27%20fill%3D%27%2523C8B89A%27/%3E%3C/svg%3E",
+      "formality_level": 2,
+      "season_tags": [
+        "all-season"
+      ],
+      "source": "mock",
+      "brand": "Unknown"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 130,
+    "fields": {
+      "external_id": "acc-010",
+      "gender": "male",
+      "name": "Чёрный рюкзак streetwear",
+      "category": "accessory",
+      "color_hex": "#000000",
+      "style_tags": [
+        "streetwear",
+        "casual"
+      ],
+      "price": "4990.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%2085%27%3E%3Crect%20x%3D%2730%27%20y%3D%270%27%20width%3D%2740%27%20height%3D%2710%27%20rx%3D%273%27%20fill%3D%27%2523000000%27/%3E%3Crect%20x%3D%2722%27%20y%3D%278%27%20width%3D%2756%27%20height%3D%2750%27%20rx%3D%277%27%20fill%3D%27%2523000000%27/%3E%3Crect%20x%3D%2730%27%20y%3D%2757%27%20width%3D%2740%27%20height%3D%2710%27%20rx%3D%273%27%20fill%3D%27%2523000000%27/%3E%3C/svg%3E",
+      "formality_level": 1,
+      "season_tags": [
+        "all-season"
+      ],
+      "source": "mock",
+      "brand": "Herschel"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 131,
+    "fields": {
+      "external_id": "acc-011",
+      "gender": "male",
+      "name": "Тёмно-синий галстук формальный",
+      "category": "accessory",
+      "color_hex": "#1C3F6E",
+      "style_tags": [
+        "classic",
+        "preppy"
+      ],
+      "price": "2490.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%2085%27%3E%3Crect%20x%3D%2730%27%20y%3D%270%27%20width%3D%2740%27%20height%3D%2710%27%20rx%3D%273%27%20fill%3D%27%25231C3F6E%27/%3E%3Crect%20x%3D%2722%27%20y%3D%278%27%20width%3D%2756%27%20height%3D%2750%27%20rx%3D%277%27%20fill%3D%27%25231C3F6E%27/%3E%3Crect%20x%3D%2730%27%20y%3D%2757%27%20width%3D%2740%27%20height%3D%2710%27%20rx%3D%273%27%20fill%3D%27%25231C3F6E%27/%3E%3C/svg%3E",
+      "formality_level": 5,
+      "season_tags": [
+        "all-season"
+      ],
+      "source": "mock",
+      "brand": "Hugo Boss"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 132,
+    "fields": {
+      "external_id": "acc-012",
+      "gender": "male",
+      "name": "Коричневый кожаный браслет",
+      "category": "accessory",
+      "color_hex": "#8B6914",
+      "style_tags": [
+        "casual",
+        "vintage"
+      ],
+      "price": "1290.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%2085%27%3E%3Crect%20x%3D%2730%27%20y%3D%270%27%20width%3D%2740%27%20height%3D%2710%27%20rx%3D%273%27%20fill%3D%27%25238B6914%27/%3E%3Crect%20x%3D%2722%27%20y%3D%278%27%20width%3D%2756%27%20height%3D%2750%27%20rx%3D%277%27%20fill%3D%27%25238B6914%27/%3E%3Crect%20x%3D%2730%27%20y%3D%2757%27%20width%3D%2740%27%20height%3D%2710%27%20rx%3D%273%27%20fill%3D%27%25238B6914%27/%3E%3C/svg%3E",
+      "formality_level": 1,
+      "season_tags": [
+        "all-season"
+      ],
+      "source": "mock",
+      "brand": "Unknown"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 133,
+    "fields": {
+      "external_id": "acc-013",
+      "gender": "male",
+      "name": "Белая кепка preppy",
+      "category": "accessory",
+      "color_hex": "#FFFFFF",
+      "style_tags": [
+        "preppy",
+        "casual"
+      ],
+      "price": "1990.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%2085%27%3E%3Crect%20x%3D%2730%27%20y%3D%270%27%20width%3D%2740%27%20height%3D%2710%27%20rx%3D%273%27%20fill%3D%27%2523FFFFFF%27/%3E%3Crect%20x%3D%2722%27%20y%3D%278%27%20width%3D%2756%27%20height%3D%2750%27%20rx%3D%277%27%20fill%3D%27%2523FFFFFF%27/%3E%3Crect%20x%3D%2730%27%20y%3D%2757%27%20width%3D%2740%27%20height%3D%2710%27%20rx%3D%273%27%20fill%3D%27%2523FFFFFF%27/%3E%3C/svg%3E",
+      "formality_level": 2,
+      "season_tags": [
+        "spring",
+        "summer"
+      ],
+      "source": "mock",
+      "brand": "Lacoste"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 134,
+    "fields": {
+      "external_id": "acc-014",
+      "gender": "male",
+      "name": "Чёрная шапка-бини спорт",
+      "category": "accessory",
+      "color_hex": "#000000",
+      "style_tags": [
+        "sporty",
+        "streetwear"
+      ],
+      "price": "890.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%2085%27%3E%3Crect%20x%3D%2730%27%20y%3D%270%27%20width%3D%2740%27%20height%3D%2710%27%20rx%3D%273%27%20fill%3D%27%2523000000%27/%3E%3Crect%20x%3D%2722%27%20y%3D%278%27%20width%3D%2756%27%20height%3D%2750%27%20rx%3D%277%27%20fill%3D%27%2523000000%27/%3E%3Crect%20x%3D%2730%27%20y%3D%2757%27%20width%3D%2740%27%20height%3D%2710%27%20rx%3D%273%27%20fill%3D%27%2523000000%27/%3E%3C/svg%3E",
+      "formality_level": 1,
+      "season_tags": [
+        "autumn",
+        "winter"
+      ],
+      "source": "mock",
+      "brand": "Nike"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 135,
+    "fields": {
+      "external_id": "acc-015",
+      "gender": "male",
+      "name": "Золотые часы классика",
+      "category": "accessory",
+      "color_hex": "#D4A853",
+      "style_tags": [
+        "classic",
+        "preppy"
+      ],
+      "price": "12990.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%2085%27%3E%3Crect%20x%3D%2730%27%20y%3D%270%27%20width%3D%2740%27%20height%3D%2710%27%20rx%3D%273%27%20fill%3D%27%2523D4A853%27/%3E%3Crect%20x%3D%2722%27%20y%3D%278%27%20width%3D%2756%27%20height%3D%2750%27%20rx%3D%277%27%20fill%3D%27%2523D4A853%27/%3E%3Crect%20x%3D%2730%27%20y%3D%2757%27%20width%3D%2740%27%20height%3D%2710%27%20rx%3D%273%27%20fill%3D%27%2523D4A853%27/%3E%3C/svg%3E",
+      "formality_level": 5,
+      "season_tags": [
+        "all-season"
+      ],
+      "source": "mock",
+      "brand": "Tissot"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 136,
+    "fields": {
+      "external_id": "acc-016",
+      "gender": "female",
+      "name": "Золотая цепочка тонкая",
+      "category": "accessory",
+      "color_hex": "#D4A853",
+      "style_tags": [
+        "minimalist",
+        "classic"
+      ],
+      "price": "2990.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%2085%27%3E%3Crect%20x%3D%2730%27%20y%3D%270%27%20width%3D%2740%27%20height%3D%2710%27%20rx%3D%273%27%20fill%3D%27%2523D4A853%27/%3E%3Crect%20x%3D%2722%27%20y%3D%278%27%20width%3D%2756%27%20height%3D%2750%27%20rx%3D%277%27%20fill%3D%27%2523D4A853%27/%3E%3Crect%20x%3D%2730%27%20y%3D%2757%27%20width%3D%2740%27%20height%3D%2710%27%20rx%3D%273%27%20fill%3D%27%2523D4A853%27/%3E%3C/svg%3E",
+      "formality_level": 3,
+      "season_tags": [
+        "all-season"
+      ],
+      "source": "mock",
+      "brand": "Mango"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 137,
+    "fields": {
+      "external_id": "acc-017",
+      "gender": "female",
+      "name": "Шёлковый платок с принтом",
+      "category": "accessory",
+      "color_hex": "#7B5EA7",
+      "style_tags": [
+        "vintage",
+        "classic"
+      ],
+      "price": "3490.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%2085%27%3E%3Crect%20x%3D%2730%27%20y%3D%270%27%20width%3D%2740%27%20height%3D%2710%27%20rx%3D%273%27%20fill%3D%27%25237B5EA7%27/%3E%3Crect%20x%3D%2722%27%20y%3D%278%27%20width%3D%2756%27%20height%3D%2750%27%20rx%3D%277%27%20fill%3D%27%25237B5EA7%27/%3E%3Crect%20x%3D%2730%27%20y%3D%2757%27%20width%3D%2740%27%20height%3D%2710%27%20rx%3D%273%27%20fill%3D%27%25237B5EA7%27/%3E%3C/svg%3E",
+      "formality_level": 3,
+      "season_tags": [
+        "spring",
+        "summer",
+        "autumn"
+      ],
+      "source": "mock",
+      "brand": "Rouje"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 138,
+    "fields": {
+      "external_id": "acc-018",
+      "gender": "female",
+      "name": "Соломенная сумка бохо",
+      "category": "accessory",
+      "color_hex": "#C8B89A",
+      "style_tags": [
+        "boho",
+        "casual"
+      ],
+      "price": "2790.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%2085%27%3E%3Crect%20x%3D%2730%27%20y%3D%270%27%20width%3D%2740%27%20height%3D%2710%27%20rx%3D%273%27%20fill%3D%27%2523C8B89A%27/%3E%3Crect%20x%3D%2722%27%20y%3D%278%27%20width%3D%2756%27%20height%3D%2750%27%20rx%3D%277%27%20fill%3D%27%2523C8B89A%27/%3E%3Crect%20x%3D%2730%27%20y%3D%2757%27%20width%3D%2740%27%20height%3D%2710%27%20rx%3D%273%27%20fill%3D%27%2523C8B89A%27/%3E%3C/svg%3E",
+      "formality_level": 1,
+      "season_tags": [
+        "spring",
+        "summer"
+      ],
+      "source": "mock",
+      "brand": "Free People"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 139,
+    "fields": {
+      "external_id": "acc-019",
+      "gender": "female",
+      "name": "Чёрные серьги-кольца",
+      "category": "accessory",
+      "color_hex": "#000000",
+      "style_tags": [
+        "minimalist",
+        "streetwear"
+      ],
+      "price": "990.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%2085%27%3E%3Crect%20x%3D%2730%27%20y%3D%270%27%20width%3D%2740%27%20height%3D%2710%27%20rx%3D%273%27%20fill%3D%27%2523000000%27/%3E%3Crect%20x%3D%2722%27%20y%3D%278%27%20width%3D%2756%27%20height%3D%2750%27%20rx%3D%277%27%20fill%3D%27%2523000000%27/%3E%3Crect%20x%3D%2730%27%20y%3D%2757%27%20width%3D%2740%27%20height%3D%2710%27%20rx%3D%273%27%20fill%3D%27%2523000000%27/%3E%3C/svg%3E",
+      "formality_level": 2,
+      "season_tags": [
+        "all-season"
+      ],
+      "source": "mock",
+      "brand": "& Other Stories"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 140,
+    "fields": {
+      "external_id": "acc-020",
+      "gender": "female",
+      "name": "Розовая шапка оверсайз",
+      "category": "accessory",
+      "color_hex": "#E8B4B8",
+      "style_tags": [
+        "casual",
+        "preppy"
+      ],
+      "price": "1290.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%2085%27%3E%3Crect%20x%3D%2730%27%20y%3D%270%27%20width%3D%2740%27%20height%3D%2710%27%20rx%3D%273%27%20fill%3D%27%2523E8B4B8%27/%3E%3Crect%20x%3D%2722%27%20y%3D%278%27%20width%3D%2756%27%20height%3D%2750%27%20rx%3D%277%27%20fill%3D%27%2523E8B4B8%27/%3E%3Crect%20x%3D%2730%27%20y%3D%2757%27%20width%3D%2740%27%20height%3D%2710%27%20rx%3D%273%27%20fill%3D%27%2523E8B4B8%27/%3E%3C/svg%3E",
+      "formality_level": 1,
+      "season_tags": [
+        "autumn",
+        "winter"
+      ],
+      "source": "mock",
+      "brand": "Weekday"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 141,
+    "fields": {
+      "external_id": "acc-021",
+      "gender": "female",
+      "name": "Бежевая кожаная сумка тоут",
+      "category": "accessory",
+      "color_hex": "#C8B89A",
+      "style_tags": [
+        "classic",
+        "minimalist"
+      ],
+      "price": "7990.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%2085%27%3E%3Crect%20x%3D%2730%27%20y%3D%270%27%20width%3D%2740%27%20height%3D%2710%27%20rx%3D%273%27%20fill%3D%27%2523C8B89A%27/%3E%3Crect%20x%3D%2722%27%20y%3D%278%27%20width%3D%2756%27%20height%3D%2750%27%20rx%3D%277%27%20fill%3D%27%2523C8B89A%27/%3E%3Crect%20x%3D%2730%27%20y%3D%2757%27%20width%3D%2740%27%20height%3D%2710%27%20rx%3D%273%27%20fill%3D%27%2523C8B89A%27/%3E%3C/svg%3E",
+      "formality_level": 3,
+      "season_tags": [
+        "all-season"
+      ],
+      "source": "mock",
+      "brand": "Massimo Dutti"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 142,
+    "fields": {
+      "external_id": "acc-022",
+      "gender": "female",
+      "name": "Серебряный браслет минималист",
+      "category": "accessory",
+      "color_hex": "#C0C0C0",
+      "style_tags": [
+        "minimalist",
+        "classic"
+      ],
+      "price": "2490.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%2085%27%3E%3Crect%20x%3D%2730%27%20y%3D%270%27%20width%3D%2740%27%20height%3D%2710%27%20rx%3D%273%27%20fill%3D%27%2523C0C0C0%27/%3E%3Crect%20x%3D%2722%27%20y%3D%278%27%20width%3D%2756%27%20height%3D%2750%27%20rx%3D%277%27%20fill%3D%27%2523C0C0C0%27/%3E%3Crect%20x%3D%2730%27%20y%3D%2757%27%20width%3D%2740%27%20height%3D%2710%27%20rx%3D%273%27%20fill%3D%27%2523C0C0C0%27/%3E%3C/svg%3E",
+      "formality_level": 3,
+      "season_tags": [
+        "all-season"
+      ],
+      "source": "mock",
+      "brand": "COS"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 143,
+    "fields": {
+      "external_id": "acc-023",
+      "gender": "female",
+      "name": "Тёмные очки кошачий глаз",
+      "category": "accessory",
+      "color_hex": "#000000",
+      "style_tags": [
+        "vintage",
+        "classic"
+      ],
+      "price": "2990.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%2085%27%3E%3Crect%20x%3D%2730%27%20y%3D%270%27%20width%3D%2740%27%20height%3D%2710%27%20rx%3D%273%27%20fill%3D%27%2523000000%27/%3E%3Crect%20x%3D%2722%27%20y%3D%278%27%20width%3D%2756%27%20height%3D%2750%27%20rx%3D%277%27%20fill%3D%27%2523000000%27/%3E%3Crect%20x%3D%2730%27%20y%3D%2757%27%20width%3D%2740%27%20height%3D%2710%27%20rx%3D%273%27%20fill%3D%27%2523000000%27/%3E%3C/svg%3E",
+      "formality_level": 2,
+      "season_tags": [
+        "spring",
+        "summer"
+      ],
+      "source": "mock",
+      "brand": "Ray-Ban"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 144,
+    "fields": {
+      "external_id": "acc-024",
+      "gender": "female",
+      "name": "Терракотовый берет винтаж",
+      "category": "accessory",
+      "color_hex": "#C0533A",
+      "style_tags": [
+        "vintage",
+        "boho"
+      ],
+      "price": "1490.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%2085%27%3E%3Crect%20x%3D%2730%27%20y%3D%270%27%20width%3D%2740%27%20height%3D%2710%27%20rx%3D%273%27%20fill%3D%27%2523C0533A%27/%3E%3Crect%20x%3D%2722%27%20y%3D%278%27%20width%3D%2756%27%20height%3D%2750%27%20rx%3D%277%27%20fill%3D%27%2523C0533A%27/%3E%3Crect%20x%3D%2730%27%20y%3D%2757%27%20width%3D%2740%27%20height%3D%2710%27%20rx%3D%273%27%20fill%3D%27%2523C0533A%27/%3E%3C/svg%3E",
+      "formality_level": 2,
+      "season_tags": [
+        "autumn",
+        "spring"
+      ],
+      "source": "mock",
+      "brand": "Rouje"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 145,
+    "fields": {
+      "external_id": "acc-025",
+      "gender": "female",
+      "name": "Белая панама летняя",
+      "category": "accessory",
+      "color_hex": "#FFFFFF",
+      "style_tags": [
+        "casual",
+        "minimalist"
+      ],
+      "price": "1290.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%2085%27%3E%3Crect%20x%3D%2730%27%20y%3D%270%27%20width%3D%2740%27%20height%3D%2710%27%20rx%3D%273%27%20fill%3D%27%2523FFFFFF%27/%3E%3Crect%20x%3D%2722%27%20y%3D%278%27%20width%3D%2756%27%20height%3D%2750%27%20rx%3D%277%27%20fill%3D%27%2523FFFFFF%27/%3E%3Crect%20x%3D%2730%27%20y%3D%2757%27%20width%3D%2740%27%20height%3D%2710%27%20rx%3D%273%27%20fill%3D%27%2523FFFFFF%27/%3E%3C/svg%3E",
+      "formality_level": 1,
+      "season_tags": [
+        "summer"
+      ],
+      "source": "mock",
+      "brand": "H&M"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 146,
+    "fields": {
+      "external_id": "acc-026",
+      "gender": "female",
+      "name": "Чёрный ремень с золотой пряжкой",
+      "category": "accessory",
+      "color_hex": "#000000",
+      "style_tags": [
+        "classic",
+        "preppy"
+      ],
+      "price": "2490.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%2085%27%3E%3Crect%20x%3D%2730%27%20y%3D%270%27%20width%3D%2740%27%20height%3D%2710%27%20rx%3D%273%27%20fill%3D%27%2523000000%27/%3E%3Crect%20x%3D%2722%27%20y%3D%278%27%20width%3D%2756%27%20height%3D%2750%27%20rx%3D%277%27%20fill%3D%27%2523000000%27/%3E%3Crect%20x%3D%2730%27%20y%3D%2757%27%20width%3D%2740%27%20height%3D%2710%27%20rx%3D%273%27%20fill%3D%27%2523000000%27/%3E%3C/svg%3E",
+      "formality_level": 4,
+      "season_tags": [
+        "all-season"
+      ],
+      "source": "mock",
+      "brand": "Zara"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 147,
+    "fields": {
+      "external_id": "acc-027",
+      "gender": "female",
+      "name": "Мятный шарф лёгкий",
+      "category": "accessory",
+      "color_hex": "#98D8C8",
+      "style_tags": [
+        "boho",
+        "casual"
+      ],
+      "price": "890.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%2085%27%3E%3Crect%20x%3D%2730%27%20y%3D%270%27%20width%3D%2740%27%20height%3D%2710%27%20rx%3D%273%27%20fill%3D%27%252398D8C8%27/%3E%3Crect%20x%3D%2722%27%20y%3D%278%27%20width%3D%2756%27%20height%3D%2750%27%20rx%3D%277%27%20fill%3D%27%252398D8C8%27/%3E%3Crect%20x%3D%2730%27%20y%3D%2757%27%20width%3D%2740%27%20height%3D%2710%27%20rx%3D%273%27%20fill%3D%27%252398D8C8%27/%3E%3C/svg%3E",
+      "formality_level": 1,
+      "season_tags": [
+        "spring",
+        "autumn"
+      ],
+      "source": "mock",
+      "brand": "Uniqlo"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 148,
+    "fields": {
+      "external_id": "acc-028",
+      "gender": "female",
+      "name": "Золотые серьги-гвоздики",
+      "category": "accessory",
+      "color_hex": "#D4A853",
+      "style_tags": [
+        "classic",
+        "preppy"
+      ],
+      "price": "1990.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%2085%27%3E%3Crect%20x%3D%2730%27%20y%3D%270%27%20width%3D%2740%27%20height%3D%2710%27%20rx%3D%273%27%20fill%3D%27%2523D4A853%27/%3E%3Crect%20x%3D%2722%27%20y%3D%278%27%20width%3D%2756%27%20height%3D%2750%27%20rx%3D%277%27%20fill%3D%27%2523D4A853%27/%3E%3Crect%20x%3D%2730%27%20y%3D%2757%27%20width%3D%2740%27%20height%3D%2710%27%20rx%3D%273%27%20fill%3D%27%2523D4A853%27/%3E%3C/svg%3E",
+      "formality_level": 3,
+      "season_tags": [
+        "all-season"
+      ],
+      "source": "mock",
+      "brand": "Mango"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 149,
+    "fields": {
+      "external_id": "acc-029",
+      "gender": "female",
+      "name": "Чёрный клатч вечерний",
+      "category": "accessory",
+      "color_hex": "#000000",
+      "style_tags": [
+        "classic",
+        "preppy"
+      ],
+      "price": "3990.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%2085%27%3E%3Crect%20x%3D%2730%27%20y%3D%270%27%20width%3D%2740%27%20height%3D%2710%27%20rx%3D%273%27%20fill%3D%27%2523000000%27/%3E%3Crect%20x%3D%2722%27%20y%3D%278%27%20width%3D%2756%27%20height%3D%2750%27%20rx%3D%277%27%20fill%3D%27%2523000000%27/%3E%3Crect%20x%3D%2730%27%20y%3D%2757%27%20width%3D%2740%27%20height%3D%2710%27%20rx%3D%273%27%20fill%3D%27%2523000000%27/%3E%3C/svg%3E",
+      "formality_level": 5,
+      "season_tags": [
+        "all-season"
+      ],
+      "source": "mock",
+      "brand": "Zara"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 150,
+    "fields": {
+      "external_id": "acc-030",
+      "gender": "female",
+      "name": "Красная сумка кросс-боди",
+      "category": "accessory",
+      "color_hex": "#C0392B",
+      "style_tags": [
+        "classic",
+        "streetwear"
+      ],
+      "price": "4990.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%2085%27%3E%3Crect%20x%3D%2730%27%20y%3D%270%27%20width%3D%2740%27%20height%3D%2710%27%20rx%3D%273%27%20fill%3D%27%2523C0392B%27/%3E%3Crect%20x%3D%2722%27%20y%3D%278%27%20width%3D%2756%27%20height%3D%2750%27%20rx%3D%277%27%20fill%3D%27%2523C0392B%27/%3E%3Crect%20x%3D%2730%27%20y%3D%2757%27%20width%3D%2740%27%20height%3D%2710%27%20rx%3D%273%27%20fill%3D%27%2523C0392B%27/%3E%3C/svg%3E",
+      "formality_level": 2,
+      "season_tags": [
+        "all-season"
+      ],
+      "source": "mock",
+      "brand": "Mango"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 151,
+    "fields": {
+      "external_id": "acc-031",
+      "gender": "unisex",
+      "name": "Чёрная базовая шапка",
+      "category": "accessory",
+      "color_hex": "#000000",
+      "style_tags": [
+        "casual",
+        "minimalist"
+      ],
+      "price": "790.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%2085%27%3E%3Crect%20x%3D%2730%27%20y%3D%270%27%20width%3D%2740%27%20height%3D%2710%27%20rx%3D%273%27%20fill%3D%27%2523000000%27/%3E%3Crect%20x%3D%2722%27%20y%3D%278%27%20width%3D%2756%27%20height%3D%2750%27%20rx%3D%277%27%20fill%3D%27%2523000000%27/%3E%3Crect%20x%3D%2730%27%20y%3D%2757%27%20width%3D%2740%27%20height%3D%2710%27%20rx%3D%273%27%20fill%3D%27%2523000000%27/%3E%3C/svg%3E",
+      "formality_level": 1,
+      "season_tags": [
+        "autumn",
+        "winter"
+      ],
+      "source": "mock",
+      "brand": "Uniqlo"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 152,
+    "fields": {
+      "external_id": "acc-032",
+      "gender": "unisex",
+      "name": "Серый шерстяной шарф базовый",
+      "category": "accessory",
+      "color_hex": "#808080",
+      "style_tags": [
+        "casual",
+        "minimalist"
+      ],
+      "price": "1190.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%2085%27%3E%3Crect%20x%3D%2730%27%20y%3D%270%27%20width%3D%2740%27%20height%3D%2710%27%20rx%3D%273%27%20fill%3D%27%2523808080%27/%3E%3Crect%20x%3D%2722%27%20y%3D%278%27%20width%3D%2756%27%20height%3D%2750%27%20rx%3D%277%27%20fill%3D%27%2523808080%27/%3E%3Crect%20x%3D%2730%27%20y%3D%2757%27%20width%3D%2740%27%20height%3D%2710%27%20rx%3D%273%27%20fill%3D%27%2523808080%27/%3E%3C/svg%3E",
+      "formality_level": 2,
+      "season_tags": [
+        "autumn",
+        "winter"
+      ],
+      "source": "mock",
+      "brand": "Uniqlo"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 153,
+    "fields": {
+      "external_id": "acc-033",
+      "gender": "unisex",
+      "name": "Чёрные солнцезащитные очки вейфарер",
+      "category": "accessory",
+      "color_hex": "#000000",
+      "style_tags": [
+        "casual",
+        "streetwear"
+      ],
+      "price": "1990.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%2085%27%3E%3Crect%20x%3D%2730%27%20y%3D%270%27%20width%3D%2740%27%20height%3D%2710%27%20rx%3D%273%27%20fill%3D%27%2523000000%27/%3E%3Crect%20x%3D%2722%27%20y%3D%278%27%20width%3D%2756%27%20height%3D%2750%27%20rx%3D%277%27%20fill%3D%27%2523000000%27/%3E%3Crect%20x%3D%2730%27%20y%3D%2757%27%20width%3D%2740%27%20height%3D%2710%27%20rx%3D%273%27%20fill%3D%27%2523000000%27/%3E%3C/svg%3E",
+      "formality_level": 2,
+      "season_tags": [
+        "spring",
+        "summer"
+      ],
+      "source": "mock",
+      "brand": "Ray-Ban"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 154,
+    "fields": {
+      "external_id": "acc-034",
+      "gender": "unisex",
+      "name": "Бежевая тканевая сумка-шопер",
+      "category": "accessory",
+      "color_hex": "#C8B89A",
+      "style_tags": [
+        "casual",
+        "minimalist"
+      ],
+      "price": "990.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%2085%27%3E%3Crect%20x%3D%2730%27%20y%3D%270%27%20width%3D%2740%27%20height%3D%2710%27%20rx%3D%273%27%20fill%3D%27%2523C8B89A%27/%3E%3Crect%20x%3D%2722%27%20y%3D%278%27%20width%3D%2756%27%20height%3D%2750%27%20rx%3D%277%27%20fill%3D%27%2523C8B89A%27/%3E%3Crect%20x%3D%2730%27%20y%3D%2757%27%20width%3D%2740%27%20height%3D%2710%27%20rx%3D%273%27%20fill%3D%27%2523C8B89A%27/%3E%3C/svg%3E",
+      "formality_level": 1,
+      "season_tags": [
+        "all-season"
+      ],
+      "source": "mock",
+      "brand": "H&M"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 155,
+    "fields": {
+      "external_id": "acc-035",
+      "gender": "unisex",
+      "name": "Синяя панама базовая",
+      "category": "accessory",
+      "color_hex": "#1B4F72",
+      "style_tags": [
+        "casual",
+        "sporty"
+      ],
+      "price": "1190.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%2085%27%3E%3Crect%20x%3D%2730%27%20y%3D%270%27%20width%3D%2740%27%20height%3D%2710%27%20rx%3D%273%27%20fill%3D%27%25231B4F72%27/%3E%3Crect%20x%3D%2722%27%20y%3D%278%27%20width%3D%2756%27%20height%3D%2750%27%20rx%3D%277%27%20fill%3D%27%25231B4F72%27/%3E%3Crect%20x%3D%2730%27%20y%3D%2757%27%20width%3D%2740%27%20height%3D%2710%27%20rx%3D%273%27%20fill%3D%27%25231B4F72%27/%3E%3C/svg%3E",
+      "formality_level": 1,
+      "season_tags": [
+        "summer"
+      ],
+      "source": "mock",
+      "brand": "Columbia"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 156,
+    "fields": {
+      "external_id": "acc-036",
+      "gender": "unisex",
+      "name": "Чёрный рюкзак минималист",
+      "category": "accessory",
+      "color_hex": "#2F4F4F",
+      "style_tags": [
+        "minimalist",
+        "casual"
+      ],
+      "price": "3490.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%2085%27%3E%3Crect%20x%3D%2730%27%20y%3D%270%27%20width%3D%2740%27%20height%3D%2710%27%20rx%3D%273%27%20fill%3D%27%25232F4F4F%27/%3E%3Crect%20x%3D%2722%27%20y%3D%278%27%20width%3D%2756%27%20height%3D%2750%27%20rx%3D%277%27%20fill%3D%27%25232F4F4F%27/%3E%3Crect%20x%3D%2730%27%20y%3D%2757%27%20width%3D%2740%27%20height%3D%2710%27%20rx%3D%273%27%20fill%3D%27%25232F4F4F%27/%3E%3C/svg%3E",
+      "formality_level": 2,
+      "season_tags": [
+        "all-season"
+      ],
+      "source": "mock",
+      "brand": "Fjallraven"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 157,
+    "fields": {
+      "external_id": "acc-037",
+      "gender": "unisex",
+      "name": "Белая кепка базовая",
+      "category": "accessory",
+      "color_hex": "#FFFFFF",
+      "style_tags": [
+        "casual",
+        "sporty"
+      ],
+      "price": "890.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%2085%27%3E%3Crect%20x%3D%2730%27%20y%3D%270%27%20width%3D%2740%27%20height%3D%2710%27%20rx%3D%273%27%20fill%3D%27%2523FFFFFF%27/%3E%3Crect%20x%3D%2722%27%20y%3D%278%27%20width%3D%2756%27%20height%3D%2750%27%20rx%3D%277%27%20fill%3D%27%2523FFFFFF%27/%3E%3Crect%20x%3D%2730%27%20y%3D%2757%27%20width%3D%2740%27%20height%3D%2710%27%20rx%3D%273%27%20fill%3D%27%2523FFFFFF%27/%3E%3C/svg%3E",
+      "formality_level": 1,
+      "season_tags": [
+        "spring",
+        "summer"
+      ],
+      "source": "mock",
+      "brand": "Nike"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 158,
+    "fields": {
+      "external_id": "acc-038",
+      "gender": "unisex",
+      "name": "Оливковый шарф бохо",
+      "category": "accessory",
+      "color_hex": "#4A5240",
+      "style_tags": [
+        "boho",
+        "vintage"
+      ],
+      "price": "1490.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%2085%27%3E%3Crect%20x%3D%2730%27%20y%3D%270%27%20width%3D%2740%27%20height%3D%2710%27%20rx%3D%273%27%20fill%3D%27%25234A5240%27/%3E%3Crect%20x%3D%2722%27%20y%3D%278%27%20width%3D%2756%27%20height%3D%2750%27%20rx%3D%277%27%20fill%3D%27%25234A5240%27/%3E%3Crect%20x%3D%2730%27%20y%3D%2757%27%20width%3D%2740%27%20height%3D%2710%27%20rx%3D%273%27%20fill%3D%27%25234A5240%27/%3E%3C/svg%3E",
+      "formality_level": 1,
+      "season_tags": [
+        "autumn",
+        "spring"
+      ],
+      "source": "mock",
+      "brand": "Unknown"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 159,
+    "fields": {
+      "external_id": "acc-039",
+      "gender": "unisex",
+      "name": "Спортивная сумка через плечо",
+      "category": "accessory",
+      "color_hex": "#1A1A2E",
+      "style_tags": [
+        "sporty",
+        "streetwear"
+      ],
+      "price": "2490.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%2085%27%3E%3Crect%20x%3D%2730%27%20y%3D%270%27%20width%3D%2740%27%20height%3D%2710%27%20rx%3D%273%27%20fill%3D%27%25231A1A2E%27/%3E%3Crect%20x%3D%2722%27%20y%3D%278%27%20width%3D%2756%27%20height%3D%2750%27%20rx%3D%277%27%20fill%3D%27%25231A1A2E%27/%3E%3Crect%20x%3D%2730%27%20y%3D%2757%27%20width%3D%2740%27%20height%3D%2710%27%20rx%3D%273%27%20fill%3D%27%25231A1A2E%27/%3E%3C/svg%3E",
+      "formality_level": 1,
+      "season_tags": [
+        "all-season"
+      ],
+      "source": "mock",
+      "brand": "Adidas"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 160,
+    "fields": {
+      "external_id": "acc-040",
+      "gender": "unisex",
+      "name": "Тёмно-синий галстук-бабочка",
+      "category": "accessory",
+      "color_hex": "#1C3F6E",
+      "style_tags": [
+        "classic",
+        "preppy"
+      ],
+      "price": "1990.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%2085%27%3E%3Crect%20x%3D%2730%27%20y%3D%270%27%20width%3D%2740%27%20height%3D%2710%27%20rx%3D%273%27%20fill%3D%27%25231C3F6E%27/%3E%3Crect%20x%3D%2722%27%20y%3D%278%27%20width%3D%2756%27%20height%3D%2750%27%20rx%3D%277%27%20fill%3D%27%25231C3F6E%27/%3E%3Crect%20x%3D%2730%27%20y%3D%2757%27%20width%3D%2740%27%20height%3D%2710%27%20rx%3D%273%27%20fill%3D%27%25231C3F6E%27/%3E%3C/svg%3E",
+      "formality_level": 5,
+      "season_tags": [
+        "all-season"
+      ],
+      "source": "mock",
+      "brand": "Hugo Boss"
+    }
+  }
+]

@@ -1,0 +1,235 @@
+[
+  {
+    "model": "auth.user",
+    "pk": 1,
+    "fields": {
+      "username": "alex_m",
+      "email": "alex@example.com",
+      "first_name": "Алексей",
+      "last_name": "Морозов",
+      "password": "pbkdf2_sha256$720000$kExf4dkaWMQL$pRmT8RVpbX5L3IdTdeq2D6JBg8aK7GmkIbYcrmobBec=",
+      "is_staff": false,
+      "is_active": true,
+      "is_superuser": false,
+      "date_joined": "2024-09-01T10:00:00Z",
+      "last_login": null,
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "auth.user",
+    "pk": 2,
+    "fields": {
+      "username": "maria_k",
+      "email": "maria@example.com",
+      "first_name": "Мария",
+      "last_name": "Козлова",
+      "password": "pbkdf2_sha256$720000$CpQxIPiafB6u$WfA/lGoEuaFpJFHIhBGsWFSmfGm5JddN3zo5vkJ2hF4=",
+      "is_staff": false,
+      "is_active": true,
+      "is_superuser": false,
+      "date_joined": "2024-09-01T10:00:00Z",
+      "last_login": null,
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "auth.user",
+    "pk": 3,
+    "fields": {
+      "username": "dmitry_v",
+      "email": "dmitry@example.com",
+      "first_name": "Дмитрий",
+      "last_name": "Волков",
+      "password": "pbkdf2_sha256$720000$y6WklxqpveH1$m/mwbL1+bQsUKN5L1GKoy4xk3JXRIjzQyg0tpNU5EBc=",
+      "is_staff": false,
+      "is_active": true,
+      "is_superuser": false,
+      "date_joined": "2024-09-01T10:00:00Z",
+      "last_login": null,
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "auth.user",
+    "pk": 4,
+    "fields": {
+      "username": "sofia_n",
+      "email": "sofia@example.com",
+      "first_name": "София",
+      "last_name": "Новикова",
+      "password": "pbkdf2_sha256$720000$dukhctIRdyWG$xsm7DhwGXbv/Am83ejXsGZN4gmqnrrICuRkVA/+i6q0=",
+      "is_staff": false,
+      "is_active": true,
+      "is_superuser": false,
+      "date_joined": "2024-09-01T10:00:00Z",
+      "last_login": null,
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "auth.user",
+    "pk": 5,
+    "fields": {
+      "username": "ivan_p",
+      "email": "ivan@example.com",
+      "first_name": "Иван",
+      "last_name": "Петров",
+      "password": "pbkdf2_sha256$720000$o71EFSeMX5uI$tgejHKlS0zaSesuaMIHroRYnF1gRIBMexzmPx5HTXOs=",
+      "is_staff": false,
+      "is_active": true,
+      "is_superuser": false,
+      "date_joined": "2024-09-01T10:00:00Z",
+      "last_login": null,
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "users.userprofile",
+    "pk": 1,
+    "fields": {
+      "user": 1,
+      "gender": "male",
+      "height_cm": 182,
+      "weight_kg": 78,
+      "clothing_size_top": "L",
+      "clothing_size_bottom": "L",
+      "shoe_size_eu": 43,
+      "preferred_styles": [
+        "classic",
+        "minimalist"
+      ],
+      "preferred_colors": [
+        "#000000",
+        "#FFFFFF",
+        "#1C3F6E"
+      ],
+      "excluded_colors": [],
+      "budget_max": "15000.00",
+      "city": "Moscow",
+      "onboarding_complete": true,
+      "created_at": "2024-09-01T10:00:00Z",
+      "updated_at": "2024-09-01T10:00:00Z"
+    }
+  },
+  {
+    "model": "users.userprofile",
+    "pk": 2,
+    "fields": {
+      "user": 2,
+      "gender": "female",
+      "height_cm": 167,
+      "weight_kg": 58,
+      "clothing_size_top": "S",
+      "clothing_size_bottom": "S",
+      "shoe_size_eu": 37,
+      "preferred_styles": [
+        "boho",
+        "vintage"
+      ],
+      "preferred_colors": [
+        "#C0533A",
+        "#7B5EA7",
+        "#C8B89A"
+      ],
+      "excluded_colors": [
+        "#000000"
+      ],
+      "budget_max": "12000.00",
+      "city": "Saint Petersburg",
+      "onboarding_complete": true,
+      "created_at": "2024-09-01T10:00:00Z",
+      "updated_at": "2024-09-01T10:00:00Z"
+    }
+  },
+  {
+    "model": "users.userprofile",
+    "pk": 3,
+    "fields": {
+      "user": 3,
+      "gender": "male",
+      "height_cm": 176,
+      "weight_kg": 85,
+      "clothing_size_top": "XL",
+      "clothing_size_bottom": "XL",
+      "shoe_size_eu": 44,
+      "preferred_styles": [
+        "streetwear",
+        "sporty"
+      ],
+      "preferred_colors": [
+        "#000000",
+        "#808080",
+        "#1A1A2E"
+      ],
+      "excluded_colors": [],
+      "budget_max": "8000.00",
+      "city": "Kazan",
+      "onboarding_complete": true,
+      "created_at": "2024-09-01T10:00:00Z",
+      "updated_at": "2024-09-01T10:00:00Z"
+    }
+  },
+  {
+    "model": "users.userprofile",
+    "pk": 4,
+    "fields": {
+      "user": 4,
+      "gender": "female",
+      "height_cm": 172,
+      "weight_kg": 62,
+      "clothing_size_top": "M",
+      "clothing_size_bottom": "M",
+      "shoe_size_eu": 38,
+      "preferred_styles": [
+        "classic",
+        "preppy",
+        "minimalist"
+      ],
+      "preferred_colors": [
+        "#FFFFFF",
+        "#F5F5DC",
+        "#D4C5A9"
+      ],
+      "excluded_colors": [],
+      "budget_max": "20000.00",
+      "city": "Moscow",
+      "onboarding_complete": true,
+      "created_at": "2024-09-01T10:00:00Z",
+      "updated_at": "2024-09-01T10:00:00Z"
+    }
+  },
+  {
+    "model": "users.userprofile",
+    "pk": 5,
+    "fields": {
+      "user": 5,
+      "gender": "unisex",
+      "height_cm": 175,
+      "weight_kg": 70,
+      "clothing_size_top": "M",
+      "clothing_size_bottom": "M",
+      "shoe_size_eu": 42,
+      "preferred_styles": [
+        "casual",
+        "minimalist"
+      ],
+      "preferred_colors": [
+        "#808080",
+        "#C8B89A",
+        "#FFFFFF"
+      ],
+      "excluded_colors": [],
+      "budget_max": "10000.00",
+      "city": "Novosibirsk",
+      "onboarding_complete": false,
+      "created_at": "2024-09-01T10:00:00Z",
+      "updated_at": "2024-09-01T10:00:00Z"
+    }
+  }
+]

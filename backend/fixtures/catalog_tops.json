@@ -1,0 +1,959 @@
+[
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 1,
+    "fields": {
+      "external_id": "top-001",
+      "gender": "male",
+      "name": "Белая оксфордская рубашка",
+      "category": "top",
+      "color_hex": "#FFFFFF",
+      "style_tags": [
+        "classic",
+        "preppy"
+      ],
+      "price": "2990.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20120%20140%27%3E%3Cpath%20d%3D%27M30%2C30L10%2C55L28%2C62L28%2C130L92%2C130L92%2C62L110%2C55L90%2C30L75%2C18Q60%2C8%2045%2C18ZM45%2C18Q60%2C28%2075%2C18L75%2C45Q60%2C52%2045%2C45Z%27%20fill%3D%27%2523FFFFFF%27/%3E%3C/svg%3E",
+      "formality_level": 4,
+      "season_tags": [
+        "spring",
+        "summer",
+        "autumn"
+      ],
+      "source": "mock",
+      "brand": "Henderson"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 2,
+    "fields": {
+      "external_id": "top-002",
+      "gender": "male",
+      "name": "Серая футболка оверсайз",
+      "category": "top",
+      "color_hex": "#808080",
+      "style_tags": [
+        "casual",
+        "streetwear"
+      ],
+      "price": "1290.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20120%20140%27%3E%3Cpath%20d%3D%27M30%2C30L10%2C55L28%2C62L28%2C130L92%2C130L92%2C62L110%2C55L90%2C30L75%2C18Q60%2C8%2045%2C18ZM45%2C18Q60%2C28%2075%2C18L75%2C45Q60%2C52%2045%2C45Z%27%20fill%3D%27%2523808080%27/%3E%3C/svg%3E",
+      "formality_level": 1,
+      "season_tags": [
+        "spring",
+        "summer"
+      ],
+      "source": "mock",
+      "brand": "Zara Man"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 3,
+    "fields": {
+      "external_id": "top-003",
+      "gender": "male",
+      "name": "Чёрный худи с капюшоном",
+      "category": "top",
+      "color_hex": "#000000",
+      "style_tags": [
+        "streetwear",
+        "casual"
+      ],
+      "price": "3490.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20120%20140%27%3E%3Cpath%20d%3D%27M30%2C30L10%2C55L28%2C62L28%2C130L92%2C130L92%2C62L110%2C55L90%2C30L75%2C18Q60%2C8%2045%2C18ZM45%2C18Q60%2C28%2075%2C18L75%2C45Q60%2C52%2045%2C45Z%27%20fill%3D%27%2523000000%27/%3E%3C/svg%3E",
+      "formality_level": 2,
+      "season_tags": [
+        "autumn",
+        "winter"
+      ],
+      "source": "mock",
+      "brand": "Pull&Bear"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 4,
+    "fields": {
+      "external_id": "top-004",
+      "gender": "male",
+      "name": "Синий свитер из мериноса",
+      "category": "top",
+      "color_hex": "#1C3F6E",
+      "style_tags": [
+        "classic",
+        "minimalist"
+      ],
+      "price": "5990.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20120%20140%27%3E%3Cpath%20d%3D%27M30%2C30L10%2C55L28%2C62L28%2C130L92%2C130L92%2C62L110%2C55L90%2C30L75%2C18Q60%2C8%2045%2C18ZM45%2C18Q60%2C28%2075%2C18L75%2C45Q60%2C52%2045%2C45Z%27%20fill%3D%27%25231C3F6E%27/%3E%3C/svg%3E",
+      "formality_level": 3,
+      "season_tags": [
+        "autumn",
+        "winter"
+      ],
+      "source": "mock",
+      "brand": "Henderson"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 5,
+    "fields": {
+      "external_id": "top-005",
+      "gender": "male",
+      "name": "Спортивная кофта с молнией",
+      "category": "top",
+      "color_hex": "#2E4057",
+      "style_tags": [
+        "sporty"
+      ],
+      "price": "2490.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20120%20140%27%3E%3Cpath%20d%3D%27M30%2C30L10%2C55L28%2C62L28%2C130L92%2C130L92%2C62L110%2C55L90%2C30L75%2C18Q60%2C8%2045%2C18ZM45%2C18Q60%2C28%2075%2C18L75%2C45Q60%2C52%2045%2C45Z%27%20fill%3D%27%25232E4057%27/%3E%3C/svg%3E",
+      "formality_level": 1,
+      "season_tags": [
+        "spring",
+        "autumn"
+      ],
+      "source": "mock",
+      "brand": "Nike"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 6,
+    "fields": {
+      "external_id": "top-006",
+      "gender": "male",
+      "name": "Льняная рубашка бежевая",
+      "category": "top",
+      "color_hex": "#C8B89A",
+      "style_tags": [
+        "casual",
+        "boho"
+      ],
+      "price": "3290.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20120%20140%27%3E%3Cpath%20d%3D%27M30%2C30L10%2C55L28%2C62L28%2C130L92%2C130L92%2C62L110%2C55L90%2C30L75%2C18Q60%2C8%2045%2C18ZM45%2C18Q60%2C28%2075%2C18L75%2C45Q60%2C52%2045%2C45Z%27%20fill%3D%27%2523C8B89A%27/%3E%3C/svg%3E",
+      "formality_level": 2,
+      "season_tags": [
+        "spring",
+        "summer"
+      ],
+      "source": "mock",
+      "brand": "Massimo Dutti"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 7,
+    "fields": {
+      "external_id": "top-007",
+      "gender": "male",
+      "name": "Поло пике тёмно-зелёное",
+      "category": "top",
+      "color_hex": "#2D5A27",
+      "style_tags": [
+        "preppy",
+        "classic"
+      ],
+      "price": "2790.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20120%20140%27%3E%3Cpath%20d%3D%27M30%2C30L10%2C55L28%2C62L28%2C130L92%2C130L92%2C62L110%2C55L90%2C30L75%2C18Q60%2C8%2045%2C18ZM45%2C18Q60%2C28%2075%2C18L75%2C45Q60%2C52%2045%2C45Z%27%20fill%3D%27%25232D5A27%27/%3E%3C/svg%3E",
+      "formality_level": 3,
+      "season_tags": [
+        "spring",
+        "summer"
+      ],
+      "source": "mock",
+      "brand": "Lacoste"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 8,
+    "fields": {
+      "external_id": "top-008",
+      "gender": "male",
+      "name": "Графитовый лонгслив",
+      "category": "top",
+      "color_hex": "#2F4F4F",
+      "style_tags": [
+        "minimalist"
+      ],
+      "price": "1890.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20120%20140%27%3E%3Cpath%20d%3D%27M30%2C30L10%2C55L28%2C62L28%2C130L92%2C130L92%2C62L110%2C55L90%2C30L75%2C18Q60%2C8%2045%2C18ZM45%2C18Q60%2C28%2075%2C18L75%2C45Q60%2C52%2045%2C45Z%27%20fill%3D%27%25232F4F4F%27/%3E%3C/svg%3E",
+      "formality_level": 2,
+      "season_tags": [
+        "autumn",
+        "winter",
+        "spring"
+      ],
+      "source": "mock",
+      "brand": "COS"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 9,
+    "fields": {
+      "external_id": "top-009",
+      "gender": "male",
+      "name": "Винтажная рубашка в клетку",
+      "category": "top",
+      "color_hex": "#8B3A3A",
+      "style_tags": [
+        "vintage",
+        "casual"
+      ],
+      "price": "2190.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20120%20140%27%3E%3Cpath%20d%3D%27M30%2C30L10%2C55L28%2C62L28%2C130L92%2C130L92%2C62L110%2C55L90%2C30L75%2C18Q60%2C8%2045%2C18ZM45%2C18Q60%2C28%2075%2C18L75%2C45Q60%2C52%2045%2C45Z%27%20fill%3D%27%25238B3A3A%27/%3E%3C/svg%3E",
+      "formality_level": 2,
+      "season_tags": [
+        "autumn",
+        "winter"
+      ],
+      "source": "mock",
+      "brand": "Levi's"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 10,
+    "fields": {
+      "external_id": "top-010",
+      "gender": "male",
+      "name": "Белая классическая сорочка под запонки",
+      "category": "top",
+      "color_hex": "#FFFFFF",
+      "style_tags": [
+        "classic",
+        "preppy"
+      ],
+      "price": "4990.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20120%20140%27%3E%3Cpath%20d%3D%27M30%2C30L10%2C55L28%2C62L28%2C130L92%2C130L92%2C62L110%2C55L90%2C30L75%2C18Q60%2C8%2045%2C18ZM45%2C18Q60%2C28%2075%2C18L75%2C45Q60%2C52%2045%2C45Z%27%20fill%3D%27%2523FFFFFF%27/%3E%3C/svg%3E",
+      "formality_level": 5,
+      "season_tags": [
+        "all-season"
+      ],
+      "source": "mock",
+      "brand": "Hugo Boss"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 11,
+    "fields": {
+      "external_id": "top-011",
+      "gender": "female",
+      "name": "Белая блуза с воротником-стойкой",
+      "category": "top",
+      "color_hex": "#FFFFFF",
+      "style_tags": [
+        "classic",
+        "minimalist"
+      ],
+      "price": "3290.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20120%20140%27%3E%3Cpath%20d%3D%27M30%2C30L10%2C55L28%2C62L28%2C130L92%2C130L92%2C62L110%2C55L90%2C30L75%2C18Q60%2C8%2045%2C18ZM45%2C18Q60%2C28%2075%2C18L75%2C45Q60%2C52%2045%2C45Z%27%20fill%3D%27%2523FFFFFF%27/%3E%3C/svg%3E",
+      "formality_level": 4,
+      "season_tags": [
+        "spring",
+        "summer",
+        "autumn"
+      ],
+      "source": "mock",
+      "brand": "Massimo Dutti"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 12,
+    "fields": {
+      "external_id": "top-012",
+      "gender": "female",
+      "name": "Чёрный кроп-топ рибана",
+      "category": "top",
+      "color_hex": "#000000",
+      "style_tags": [
+        "streetwear",
+        "casual"
+      ],
+      "price": "990.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20120%20140%27%3E%3Cpath%20d%3D%27M30%2C30L10%2C55L28%2C62L28%2C130L92%2C130L92%2C62L110%2C55L90%2C30L75%2C18Q60%2C8%2045%2C18ZM45%2C18Q60%2C28%2075%2C18L75%2C45Q60%2C52%2045%2C45Z%27%20fill%3D%27%2523000000%27/%3E%3C/svg%3E",
+      "formality_level": 1,
+      "season_tags": [
+        "spring",
+        "summer"
+      ],
+      "source": "mock",
+      "brand": "Zara"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 13,
+    "fields": {
+      "external_id": "top-013",
+      "gender": "female",
+      "name": "Бохо-топ с вышивкой терракота",
+      "category": "top",
+      "color_hex": "#C0533A",
+      "style_tags": [
+        "boho",
+        "vintage"
+      ],
+      "price": "2790.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20120%20140%27%3E%3Cpath%20d%3D%27M30%2C30L10%2C55L28%2C62L28%2C130L92%2C130L92%2C62L110%2C55L90%2C30L75%2C18Q60%2C8%2045%2C18ZM45%2C18Q60%2C28%2075%2C18L75%2C45Q60%2C52%2045%2C45Z%27%20fill%3D%27%2523C0533A%27/%3E%3C/svg%3E",
+      "formality_level": 2,
+      "season_tags": [
+        "spring",
+        "summer"
+      ],
+      "source": "mock",
+      "brand": "Free People"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 14,
+    "fields": {
+      "external_id": "top-014",
+      "gender": "female",
+      "name": "Кремовый шёлковый топ",
+      "category": "top",
+      "color_hex": "#F5F5DC",
+      "style_tags": [
+        "minimalist",
+        "classic"
+      ],
+      "price": "5490.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20120%20140%27%3E%3Cpath%20d%3D%27M30%2C30L10%2C55L28%2C62L28%2C130L92%2C130L92%2C62L110%2C55L90%2C30L75%2C18Q60%2C8%2045%2C18ZM45%2C18Q60%2C28%2075%2C18L75%2C45Q60%2C52%2045%2C45Z%27%20fill%3D%27%2523F5F5DC%27/%3E%3C/svg%3E",
+      "formality_level": 4,
+      "season_tags": [
+        "spring",
+        "summer"
+      ],
+      "source": "mock",
+      "brand": "& Other Stories"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 15,
+    "fields": {
+      "external_id": "top-015",
+      "gender": "female",
+      "name": "Пудровый свитер оверсайз",
+      "category": "top",
+      "color_hex": "#E8B4B8",
+      "style_tags": [
+        "casual",
+        "minimalist"
+      ],
+      "price": "3990.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20120%20140%27%3E%3Cpath%20d%3D%27M30%2C30L10%2C55L28%2C62L28%2C130L92%2C130L92%2C62L110%2C55L90%2C30L75%2C18Q60%2C8%2045%2C18ZM45%2C18Q60%2C28%2075%2C18L75%2C45Q60%2C52%2045%2C45Z%27%20fill%3D%27%2523E8B4B8%27/%3E%3C/svg%3E",
+      "formality_level": 2,
+      "season_tags": [
+        "autumn",
+        "winter"
+      ],
+      "source": "mock",
+      "brand": "Weekday"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 16,
+    "fields": {
+      "external_id": "top-016",
+      "gender": "female",
+      "name": "Спортивный топ с бретелями",
+      "category": "top",
+      "color_hex": "#1A1A2E",
+      "style_tags": [
+        "sporty"
+      ],
+      "price": "1590.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20120%20140%27%3E%3Cpath%20d%3D%27M30%2C30L10%2C55L28%2C62L28%2C130L92%2C130L92%2C62L110%2C55L90%2C30L75%2C18Q60%2C8%2045%2C18ZM45%2C18Q60%2C28%2075%2C18L75%2C45Q60%2C52%2045%2C45Z%27%20fill%3D%27%25231A1A2E%27/%3E%3C/svg%3E",
+      "formality_level": 1,
+      "season_tags": [
+        "spring",
+        "summer"
+      ],
+      "source": "mock",
+      "brand": "Nike"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 17,
+    "fields": {
+      "external_id": "top-017",
+      "gender": "female",
+      "name": "Винтажная блуза с цветочным принтом",
+      "category": "top",
+      "color_hex": "#7B5EA7",
+      "style_tags": [
+        "vintage",
+        "boho"
+      ],
+      "price": "2490.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20120%20140%27%3E%3Cpath%20d%3D%27M30%2C30L10%2C55L28%2C62L28%2C130L92%2C130L92%2C62L110%2C55L90%2C30L75%2C18Q60%2C8%2045%2C18ZM45%2C18Q60%2C28%2075%2C18L75%2C45Q60%2C52%2045%2C45Z%27%20fill%3D%27%25237B5EA7%27/%3E%3C/svg%3E",
+      "formality_level": 2,
+      "season_tags": [
+        "spring",
+        "summer"
+      ],
+      "source": "mock",
+      "brand": "Rouje"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 18,
+    "fields": {
+      "external_id": "top-018",
+      "gender": "female",
+      "name": "Серая водолазка тонкой вязки",
+      "category": "top",
+      "color_hex": "#808080",
+      "style_tags": [
+        "minimalist",
+        "classic"
+      ],
+      "price": "2990.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20120%20140%27%3E%3Cpath%20d%3D%27M30%2C30L10%2C55L28%2C62L28%2C130L92%2C130L92%2C62L110%2C55L90%2C30L75%2C18Q60%2C8%2045%2C18ZM45%2C18Q60%2C28%2075%2C18L75%2C45Q60%2C52%2045%2C45Z%27%20fill%3D%27%2523808080%27/%3E%3C/svg%3E",
+      "formality_level": 3,
+      "season_tags": [
+        "autumn",
+        "winter"
+      ],
+      "source": "mock",
+      "brand": "COS"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 19,
+    "fields": {
+      "external_id": "top-019",
+      "gender": "female",
+      "name": "Preppy-блейзер в клетку кремовый",
+      "category": "top",
+      "color_hex": "#D4C5A9",
+      "style_tags": [
+        "preppy",
+        "classic"
+      ],
+      "price": "6990.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20120%20140%27%3E%3Cpath%20d%3D%27M30%2C30L10%2C55L28%2C62L28%2C130L92%2C130L92%2C62L110%2C55L90%2C30L75%2C18Q60%2C8%2045%2C18ZM45%2C18Q60%2C28%2075%2C18L75%2C45Q60%2C52%2045%2C45Z%27%20fill%3D%27%2523D4C5A9%27/%3E%3C/svg%3E",
+      "formality_level": 4,
+      "season_tags": [
+        "autumn",
+        "spring"
+      ],
+      "source": "mock",
+      "brand": "Mango"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 20,
+    "fields": {
+      "external_id": "top-020",
+      "gender": "female",
+      "name": "Стритвир-худи с принтом оверсайз",
+      "category": "top",
+      "color_hex": "#3D3D3D",
+      "style_tags": [
+        "streetwear"
+      ],
+      "price": "3490.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20120%20140%27%3E%3Cpath%20d%3D%27M30%2C30L10%2C55L28%2C62L28%2C130L92%2C130L92%2C62L110%2C55L90%2C30L75%2C18Q60%2C8%2045%2C18ZM45%2C18Q60%2C28%2075%2C18L75%2C45Q60%2C52%2045%2C45Z%27%20fill%3D%27%25233D3D3D%27/%3E%3C/svg%3E",
+      "formality_level": 1,
+      "season_tags": [
+        "autumn",
+        "winter",
+        "spring"
+      ],
+      "source": "mock",
+      "brand": "Urban Outfitters"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 21,
+    "fields": {
+      "external_id": "top-021",
+      "gender": "unisex",
+      "name": "Белая футболка базовая",
+      "category": "top",
+      "color_hex": "#FFFFFF",
+      "style_tags": [
+        "casual",
+        "minimalist"
+      ],
+      "price": "890.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20120%20140%27%3E%3Cpath%20d%3D%27M30%2C30L10%2C55L28%2C62L28%2C130L92%2C130L92%2C62L110%2C55L90%2C30L75%2C18Q60%2C8%2045%2C18ZM45%2C18Q60%2C28%2075%2C18L75%2C45Q60%2C52%2045%2C45Z%27%20fill%3D%27%2523FFFFFF%27/%3E%3C/svg%3E",
+      "formality_level": 1,
+      "season_tags": [
+        "spring",
+        "summer"
+      ],
+      "source": "mock",
+      "brand": "Uniqlo"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 22,
+    "fields": {
+      "external_id": "top-022",
+      "gender": "unisex",
+      "name": "Чёрный свитшот оверсайз",
+      "category": "top",
+      "color_hex": "#000000",
+      "style_tags": [
+        "streetwear",
+        "casual"
+      ],
+      "price": "2490.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20120%20140%27%3E%3Cpath%20d%3D%27M30%2C30L10%2C55L28%2C62L28%2C130L92%2C130L92%2C62L110%2C55L90%2C30L75%2C18Q60%2C8%2045%2C18ZM45%2C18Q60%2C28%2075%2C18L75%2C45Q60%2C52%2045%2C45Z%27%20fill%3D%27%2523000000%27/%3E%3C/svg%3E",
+      "formality_level": 1,
+      "season_tags": [
+        "autumn",
+        "winter",
+        "spring"
+      ],
+      "source": "mock",
+      "brand": "Champion"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 23,
+    "fields": {
+      "external_id": "top-023",
+      "gender": "unisex",
+      "name": "Бежевый лонгслив базовый",
+      "category": "top",
+      "color_hex": "#C8B89A",
+      "style_tags": [
+        "minimalist",
+        "casual"
+      ],
+      "price": "1690.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20120%20140%27%3E%3Cpath%20d%3D%27M30%2C30L10%2C55L28%2C62L28%2C130L92%2C130L92%2C62L110%2C55L90%2C30L75%2C18Q60%2C8%2045%2C18ZM45%2C18Q60%2C28%2075%2C18L75%2C45Q60%2C52%2045%2C45Z%27%20fill%3D%27%2523C8B89A%27/%3E%3C/svg%3E",
+      "formality_level": 2,
+      "season_tags": [
+        "all-season"
+      ],
+      "source": "mock",
+      "brand": "Uniqlo"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 24,
+    "fields": {
+      "external_id": "top-024",
+      "gender": "unisex",
+      "name": "Спортивная олимпийка с лампасами",
+      "category": "top",
+      "color_hex": "#1B4F72",
+      "style_tags": [
+        "sporty",
+        "streetwear"
+      ],
+      "price": "3290.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20120%20140%27%3E%3Cpath%20d%3D%27M30%2C30L10%2C55L28%2C62L28%2C130L92%2C130L92%2C62L110%2C55L90%2C30L75%2C18Q60%2C8%2045%2C18ZM45%2C18Q60%2C28%2075%2C18L75%2C45Q60%2C52%2045%2C45Z%27%20fill%3D%27%25231B4F72%27/%3E%3C/svg%3E",
+      "formality_level": 1,
+      "season_tags": [
+        "spring",
+        "autumn"
+      ],
+      "source": "mock",
+      "brand": "Adidas"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 25,
+    "fields": {
+      "external_id": "top-025",
+      "gender": "unisex",
+      "name": "Тёмно-синий флисовый пуловер",
+      "category": "top",
+      "color_hex": "#1C3F6E",
+      "style_tags": [
+        "casual",
+        "sporty"
+      ],
+      "price": "2990.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20120%20140%27%3E%3Cpath%20d%3D%27M30%2C30L10%2C55L28%2C62L28%2C130L92%2C130L92%2C62L110%2C55L90%2C30L75%2C18Q60%2C8%2045%2C18ZM45%2C18Q60%2C28%2075%2C18L75%2C45Q60%2C52%2045%2C45Z%27%20fill%3D%27%25231C3F6E%27/%3E%3C/svg%3E",
+      "formality_level": 1,
+      "season_tags": [
+        "autumn",
+        "winter"
+      ],
+      "source": "mock",
+      "brand": "Columbia"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 26,
+    "fields": {
+      "external_id": "top-026",
+      "gender": "male",
+      "name": "Бомбер оливковый нейлоновый",
+      "category": "top",
+      "color_hex": "#4A5240",
+      "style_tags": [
+        "streetwear",
+        "vintage"
+      ],
+      "price": "6490.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20120%20140%27%3E%3Cpath%20d%3D%27M30%2C30L10%2C55L28%2C62L28%2C130L92%2C130L92%2C62L110%2C55L90%2C30L75%2C18Q60%2C8%2045%2C18ZM45%2C18Q60%2C28%2075%2C18L75%2C45Q60%2C52%2045%2C45Z%27%20fill%3D%27%25234A5240%27/%3E%3C/svg%3E",
+      "formality_level": 2,
+      "season_tags": [
+        "spring",
+        "autumn"
+      ],
+      "source": "mock",
+      "brand": "Alpha Industries"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 27,
+    "fields": {
+      "external_id": "top-027",
+      "gender": "male",
+      "name": "Полосатая рубашка slim fit",
+      "category": "top",
+      "color_hex": "#4169E1",
+      "style_tags": [
+        "classic",
+        "preppy"
+      ],
+      "price": "3490.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20120%20140%27%3E%3Cpath%20d%3D%27M30%2C30L10%2C55L28%2C62L28%2C130L92%2C130L92%2C62L110%2C55L90%2C30L75%2C18Q60%2C8%2045%2C18ZM45%2C18Q60%2C28%2075%2C18L75%2C45Q60%2C52%2045%2C45Z%27%20fill%3D%27%25234169E1%27/%3E%3C/svg%3E",
+      "formality_level": 3,
+      "season_tags": [
+        "spring",
+        "summer"
+      ],
+      "source": "mock",
+      "brand": "Tommy Hilfiger"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 28,
+    "fields": {
+      "external_id": "top-028",
+      "gender": "male",
+      "name": "Чёрная водолазка тонкая",
+      "category": "top",
+      "color_hex": "#000000",
+      "style_tags": [
+        "minimalist",
+        "classic"
+      ],
+      "price": "2790.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20120%20140%27%3E%3Cpath%20d%3D%27M30%2C30L10%2C55L28%2C62L28%2C130L92%2C130L92%2C62L110%2C55L90%2C30L75%2C18Q60%2C8%2045%2C18ZM45%2C18Q60%2C28%2075%2C18L75%2C45Q60%2C52%2045%2C45Z%27%20fill%3D%27%2523000000%27/%3E%3C/svg%3E",
+      "formality_level": 3,
+      "season_tags": [
+        "autumn",
+        "winter"
+      ],
+      "source": "mock",
+      "brand": "COS"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 29,
+    "fields": {
+      "external_id": "top-029",
+      "gender": "male",
+      "name": "Рашгард с длинным рукавом",
+      "category": "top",
+      "color_hex": "#1A1A2E",
+      "style_tags": [
+        "sporty"
+      ],
+      "price": "1990.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20120%20140%27%3E%3Cpath%20d%3D%27M30%2C30L10%2C55L28%2C62L28%2C130L92%2C130L92%2C62L110%2C55L90%2C30L75%2C18Q60%2C8%2045%2C18ZM45%2C18Q60%2C28%2075%2C18L75%2C45Q60%2C52%2045%2C45Z%27%20fill%3D%27%25231A1A2E%27/%3E%3C/svg%3E",
+      "formality_level": 1,
+      "season_tags": [
+        "all-season"
+      ],
+      "source": "mock",
+      "brand": "Under Armour"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 30,
+    "fields": {
+      "external_id": "top-030",
+      "gender": "male",
+      "name": "Бохо-рубашка из хлопка с принтом",
+      "category": "top",
+      "color_hex": "#D4A853",
+      "style_tags": [
+        "boho",
+        "casual"
+      ],
+      "price": "2990.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20120%20140%27%3E%3Cpath%20d%3D%27M30%2C30L10%2C55L28%2C62L28%2C130L92%2C130L92%2C62L110%2C55L90%2C30L75%2C18Q60%2C8%2045%2C18ZM45%2C18Q60%2C28%2075%2C18L75%2C45Q60%2C52%2045%2C45Z%27%20fill%3D%27%2523D4A853%27/%3E%3C/svg%3E",
+      "formality_level": 2,
+      "season_tags": [
+        "spring",
+        "summer"
+      ],
+      "source": "mock",
+      "brand": "Desigual"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 31,
+    "fields": {
+      "external_id": "top-031",
+      "gender": "female",
+      "name": "Красный приталенный блейзер",
+      "category": "top",
+      "color_hex": "#C0392B",
+      "style_tags": [
+        "classic",
+        "preppy"
+      ],
+      "price": "7990.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20120%20140%27%3E%3Cpath%20d%3D%27M30%2C30L10%2C55L28%2C62L28%2C130L92%2C130L92%2C62L110%2C55L90%2C30L75%2C18Q60%2C8%2045%2C18ZM45%2C18Q60%2C28%2075%2C18L75%2C45Q60%2C52%2045%2C45Z%27%20fill%3D%27%2523C0392B%27/%3E%3C/svg%3E",
+      "formality_level": 5,
+      "season_tags": [
+        "autumn",
+        "spring"
+      ],
+      "source": "mock",
+      "brand": "Mango"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 32,
+    "fields": {
+      "external_id": "top-032",
+      "gender": "female",
+      "name": "Мятный топ с открытыми плечами",
+      "category": "top",
+      "color_hex": "#98D8C8",
+      "style_tags": [
+        "boho",
+        "casual"
+      ],
+      "price": "1890.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20120%20140%27%3E%3Cpath%20d%3D%27M30%2C30L10%2C55L28%2C62L28%2C130L92%2C130L92%2C62L110%2C55L90%2C30L75%2C18Q60%2C8%2045%2C18ZM45%2C18Q60%2C28%2075%2C18L75%2C45Q60%2C52%2045%2C45Z%27%20fill%3D%27%252398D8C8%27/%3E%3C/svg%3E",
+      "formality_level": 2,
+      "season_tags": [
+        "spring",
+        "summer"
+      ],
+      "source": "mock",
+      "brand": "Zara"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 33,
+    "fields": {
+      "external_id": "top-033",
+      "gender": "female",
+      "name": "Чёрный стритвир-лонгслив с лого",
+      "category": "top",
+      "color_hex": "#000000",
+      "style_tags": [
+        "streetwear"
+      ],
+      "price": "2290.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20120%20140%27%3E%3Cpath%20d%3D%27M30%2C30L10%2C55L28%2C62L28%2C130L92%2C130L92%2C62L110%2C55L90%2C30L75%2C18Q60%2C8%2045%2C18ZM45%2C18Q60%2C28%2075%2C18L75%2C45Q60%2C52%2045%2C45Z%27%20fill%3D%27%2523000000%27/%3E%3C/svg%3E",
+      "formality_level": 1,
+      "season_tags": [
+        "all-season"
+      ],
+      "source": "mock",
+      "brand": "Stussy"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 34,
+    "fields": {
+      "external_id": "top-034",
+      "gender": "female",
+      "name": "Корсетный топ молочный",
+      "category": "top",
+      "color_hex": "#F5F5DC",
+      "style_tags": [
+        "vintage",
+        "classic"
+      ],
+      "price": "3490.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20120%20140%27%3E%3Cpath%20d%3D%27M30%2C30L10%2C55L28%2C62L28%2C130L92%2C130L92%2C62L110%2C55L90%2C30L75%2C18Q60%2C8%2045%2C18ZM45%2C18Q60%2C28%2075%2C18L75%2C45Q60%2C52%2045%2C45Z%27%20fill%3D%27%2523F5F5DC%27/%3E%3C/svg%3E",
+      "formality_level": 3,
+      "season_tags": [
+        "spring",
+        "summer"
+      ],
+      "source": "mock",
+      "brand": "& Other Stories"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 35,
+    "fields": {
+      "external_id": "top-035",
+      "gender": "female",
+      "name": "Спортивная толстовка zip розовая",
+      "category": "top",
+      "color_hex": "#F4A7B9",
+      "style_tags": [
+        "sporty",
+        "casual"
+      ],
+      "price": "2790.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20120%20140%27%3E%3Cpath%20d%3D%27M30%2C30L10%2C55L28%2C62L28%2C130L92%2C130L92%2C62L110%2C55L90%2C30L75%2C18Q60%2C8%2045%2C18ZM45%2C18Q60%2C28%2075%2C18L75%2C45Q60%2C52%2045%2C45Z%27%20fill%3D%27%2523F4A7B9%27/%3E%3C/svg%3E",
+      "formality_level": 1,
+      "season_tags": [
+        "spring",
+        "autumn"
+      ],
+      "source": "mock",
+      "brand": "Adidas"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 36,
+    "fields": {
+      "external_id": "top-036",
+      "gender": "unisex",
+      "name": "Серая толстовка с капюшоном базовая",
+      "category": "top",
+      "color_hex": "#808080",
+      "style_tags": [
+        "casual",
+        "minimalist"
+      ],
+      "price": "2190.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20120%20140%27%3E%3Cpath%20d%3D%27M30%2C30L10%2C55L28%2C62L28%2C130L92%2C130L92%2C62L110%2C55L90%2C30L75%2C18Q60%2C8%2045%2C18ZM45%2C18Q60%2C28%2075%2C18L75%2C45Q60%2C52%2045%2C45Z%27%20fill%3D%27%2523808080%27/%3E%3C/svg%3E",
+      "formality_level": 1,
+      "season_tags": [
+        "autumn",
+        "winter",
+        "spring"
+      ],
+      "source": "mock",
+      "brand": "H&M"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 37,
+    "fields": {
+      "external_id": "top-037",
+      "gender": "unisex",
+      "name": "Оверсайз-футболка с графическим принтом",
+      "category": "top",
+      "color_hex": "#2C2C54",
+      "style_tags": [
+        "streetwear",
+        "vintage"
+      ],
+      "price": "1990.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20120%20140%27%3E%3Cpath%20d%3D%27M30%2C30L10%2C55L28%2C62L28%2C130L92%2C130L92%2C62L110%2C55L90%2C30L75%2C18Q60%2C8%2045%2C18ZM45%2C18Q60%2C28%2075%2C18L75%2C45Q60%2C52%2045%2C45Z%27%20fill%3D%27%25232C2C54%27/%3E%3C/svg%3E",
+      "formality_level": 1,
+      "season_tags": [
+        "spring",
+        "summer"
+      ],
+      "source": "mock",
+      "brand": "Urban Outfitters"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 38,
+    "fields": {
+      "external_id": "top-038",
+      "gender": "unisex",
+      "name": "Бежевый вязаный джемпер",
+      "category": "top",
+      "color_hex": "#C8B89A",
+      "style_tags": [
+        "casual",
+        "boho"
+      ],
+      "price": "3790.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20120%20140%27%3E%3Cpath%20d%3D%27M30%2C30L10%2C55L28%2C62L28%2C130L92%2C130L92%2C62L110%2C55L90%2C30L75%2C18Q60%2C8%2045%2C18ZM45%2C18Q60%2C28%2075%2C18L75%2C45Q60%2C52%2045%2C45Z%27%20fill%3D%27%2523C8B89A%27/%3E%3C/svg%3E",
+      "formality_level": 2,
+      "season_tags": [
+        "autumn",
+        "winter"
+      ],
+      "source": "mock",
+      "brand": "Weekday"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 39,
+    "fields": {
+      "external_id": "top-039",
+      "gender": "unisex",
+      "name": "Термокофта базовая чёрная",
+      "category": "top",
+      "color_hex": "#000000",
+      "style_tags": [
+        "sporty",
+        "minimalist"
+      ],
+      "price": "1490.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20120%20140%27%3E%3Cpath%20d%3D%27M30%2C30L10%2C55L28%2C62L28%2C130L92%2C130L92%2C62L110%2C55L90%2C30L75%2C18Q60%2C8%2045%2C18ZM45%2C18Q60%2C28%2075%2C18L75%2C45Q60%2C52%2045%2C45Z%27%20fill%3D%27%2523000000%27/%3E%3C/svg%3E",
+      "formality_level": 1,
+      "season_tags": [
+        "winter",
+        "autumn"
+      ],
+      "source": "mock",
+      "brand": "Columbia"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 40,
+    "fields": {
+      "external_id": "top-040",
+      "gender": "unisex",
+      "name": "Полосатый лонгслив в морском стиле",
+      "category": "top",
+      "color_hex": "#1C3F6E",
+      "style_tags": [
+        "classic",
+        "casual"
+      ],
+      "price": "2290.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20120%20140%27%3E%3Cpath%20d%3D%27M30%2C30L10%2C55L28%2C62L28%2C130L92%2C130L92%2C62L110%2C55L90%2C30L75%2C18Q60%2C8%2045%2C18ZM45%2C18Q60%2C28%2075%2C18L75%2C45Q60%2C52%2045%2C45Z%27%20fill%3D%27%25231C3F6E%27/%3E%3C/svg%3E",
+      "formality_level": 2,
+      "season_tags": [
+        "spring",
+        "summer",
+        "autumn"
+      ],
+      "source": "mock",
+      "brand": "Saint James"
+    }
+  }
+]

@@ -11,6 +11,12 @@ class CachedCatalogItem(models.Model):
         ("accessory", "Accessory"),
     ]
     
+    GENDER_CHOICES = [
+        ("male", "Male"),
+        ("female", "Female"),
+        ("unisex", "Unisex"),
+    ]
+    
     SOURCE_CHOICES = [
         ("wildberries", "Wildberries"),
         ("asos", "ASOS"),
@@ -18,6 +24,7 @@ class CachedCatalogItem(models.Model):
     ]
     
     external_id = models.CharField(max_length=255, unique=True, db_index=True)
+    gender = models.CharField(max_length=10, choices=GENDER_CHOICES, default="unisex")
     name = models.CharField(max_length=255)
     category = models.CharField(max_length=20, choices=CATEGORY_CHOICES)
     color_hex = models.CharField(max_length=7, default="#808080")
@@ -28,8 +35,8 @@ class CachedCatalogItem(models.Model):
     season_tags = models.JSONField(default=list)
     source = models.CharField(max_length=20, choices=SOURCE_CHOICES)
     brand = models.CharField(max_length=255, default="Unknown")
-    created_at = models.DateTimeField(auto_now_add=True)
-    updated_at = models.DateTimeField(auto_now=True)
+    created_at = models.DateTimeField(auto_now_add=True, null=True, blank=True)
+    updated_at = models.DateTimeField(auto_now=True, null=True, blank=True)
     
     def __str__(self):
         return f"{self.name} ({self.source})"
@@ -37,6 +44,7 @@ class CachedCatalogItem(models.Model):
     class Meta:
         ordering = ["-created_at"]
         indexes = [
+            models.Index(fields=["category", "gender"]),
             models.Index(fields=["category", "source"]),
             models.Index(fields=["price"]),
         ]

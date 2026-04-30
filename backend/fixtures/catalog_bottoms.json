@@ -1,0 +1,949 @@
+[
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 41,
+    "fields": {
+      "external_id": "bottom-001",
+      "gender": "male",
+      "name": "Тёмно-синие джинсы slim fit",
+      "category": "bottom",
+      "color_hex": "#1C3F6E",
+      "style_tags": [
+        "casual",
+        "classic"
+      ],
+      "price": "3990.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20120%20150%27%3E%3Cpath%20d%3D%27M10%2C0L110%2C0L110%2C10Q85%2C20%2075%2C30L80%2C140L55%2C140L50%2C75L45%2C140L20%2C140L25%2C30Q15%2C20%2010%2C10Z%27%20fill%3D%27%25231C3F6E%27/%3E%3C/svg%3E",
+      "formality_level": 2,
+      "season_tags": [
+        "all-season"
+      ],
+      "source": "mock",
+      "brand": "Levi's"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 42,
+    "fields": {
+      "external_id": "bottom-002",
+      "gender": "male",
+      "name": "Чёрные брюки карго",
+      "category": "bottom",
+      "color_hex": "#000000",
+      "style_tags": [
+        "streetwear",
+        "casual"
+      ],
+      "price": "4490.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20120%20150%27%3E%3Cpath%20d%3D%27M10%2C0L110%2C0L110%2C10Q85%2C20%2075%2C30L80%2C140L55%2C140L50%2C75L45%2C140L20%2C140L25%2C30Q15%2C20%2010%2C10Z%27%20fill%3D%27%2523000000%27/%3E%3C/svg%3E",
+      "formality_level": 2,
+      "season_tags": [
+        "spring",
+        "autumn"
+      ],
+      "source": "mock",
+      "brand": "Dickies"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 43,
+    "fields": {
+      "external_id": "bottom-003",
+      "gender": "male",
+      "name": "Серые классические брюки",
+      "category": "bottom",
+      "color_hex": "#808080",
+      "style_tags": [
+        "classic",
+        "preppy"
+      ],
+      "price": "5990.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20120%20150%27%3E%3Cpath%20d%3D%27M10%2C0L110%2C0L110%2C10Q85%2C20%2075%2C30L80%2C140L55%2C140L50%2C75L45%2C140L20%2C140L25%2C30Q15%2C20%2010%2C10Z%27%20fill%3D%27%2523808080%27/%3E%3C/svg%3E",
+      "formality_level": 4,
+      "season_tags": [
+        "spring",
+        "autumn"
+      ],
+      "source": "mock",
+      "brand": "Hugo Boss"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 44,
+    "fields": {
+      "external_id": "bottom-004",
+      "gender": "male",
+      "name": "Спортивные штаны с лампасами",
+      "category": "bottom",
+      "color_hex": "#1A1A2E",
+      "style_tags": [
+        "sporty"
+      ],
+      "price": "2990.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20120%20150%27%3E%3Cpath%20d%3D%27M10%2C0L110%2C0L110%2C10Q85%2C20%2075%2C30L80%2C140L55%2C140L50%2C75L45%2C140L20%2C140L25%2C30Q15%2C20%2010%2C10Z%27%20fill%3D%27%25231A1A2E%27/%3E%3C/svg%3E",
+      "formality_level": 1,
+      "season_tags": [
+        "all-season"
+      ],
+      "source": "mock",
+      "brand": "Adidas"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 45,
+    "fields": {
+      "external_id": "bottom-005",
+      "gender": "male",
+      "name": "Бежевые чиносы",
+      "category": "bottom",
+      "color_hex": "#C8B89A",
+      "style_tags": [
+        "preppy",
+        "casual"
+      ],
+      "price": "3490.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20120%20150%27%3E%3Cpath%20d%3D%27M10%2C0L110%2C0L110%2C10Q85%2C20%2075%2C30L80%2C140L55%2C140L50%2C75L45%2C140L20%2C140L25%2C30Q15%2C20%2010%2C10Z%27%20fill%3D%27%2523C8B89A%27/%3E%3C/svg%3E",
+      "formality_level": 3,
+      "season_tags": [
+        "spring",
+        "summer",
+        "autumn"
+      ],
+      "source": "mock",
+      "brand": "Tommy Hilfiger"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 46,
+    "fields": {
+      "external_id": "bottom-006",
+      "gender": "male",
+      "name": "Шорты льняные светлые",
+      "category": "bottom",
+      "color_hex": "#F5F5DC",
+      "style_tags": [
+        "casual",
+        "boho"
+      ],
+      "price": "1990.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20120%20150%27%3E%3Cpath%20d%3D%27M10%2C0L110%2C0L110%2C10Q85%2C20%2075%2C30L80%2C140L55%2C140L50%2C75L45%2C140L20%2C140L25%2C30Q15%2C20%2010%2C10Z%27%20fill%3D%27%2523F5F5DC%27/%3E%3C/svg%3E",
+      "formality_level": 1,
+      "season_tags": [
+        "summer"
+      ],
+      "source": "mock",
+      "brand": "Massimo Dutti"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 47,
+    "fields": {
+      "external_id": "bottom-007",
+      "gender": "male",
+      "name": "Джинсы широкие винтаж вош",
+      "category": "bottom",
+      "color_hex": "#5B7FA6",
+      "style_tags": [
+        "vintage",
+        "streetwear"
+      ],
+      "price": "4990.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20120%20150%27%3E%3Cpath%20d%3D%27M10%2C0L110%2C0L110%2C10Q85%2C20%2075%2C30L80%2C140L55%2C140L50%2C75L45%2C140L20%2C140L25%2C30Q15%2C20%2010%2C10Z%27%20fill%3D%27%25235B7FA6%27/%3E%3C/svg%3E",
+      "formality_level": 1,
+      "season_tags": [
+        "spring",
+        "autumn"
+      ],
+      "source": "mock",
+      "brand": "Levi's"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 48,
+    "fields": {
+      "external_id": "bottom-008",
+      "gender": "male",
+      "name": "Тёмные брюки прямого кроя минималист",
+      "category": "bottom",
+      "color_hex": "#2F4F4F",
+      "style_tags": [
+        "minimalist"
+      ],
+      "price": "5490.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20120%20150%27%3E%3Cpath%20d%3D%27M10%2C0L110%2C0L110%2C10Q85%2C20%2075%2C30L80%2C140L55%2C140L50%2C75L45%2C140L20%2C140L25%2C30Q15%2C20%2010%2C10Z%27%20fill%3D%27%25232F4F4F%27/%3E%3C/svg%3E",
+      "formality_level": 3,
+      "season_tags": [
+        "spring",
+        "autumn",
+        "winter"
+      ],
+      "source": "mock",
+      "brand": "COS"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 49,
+    "fields": {
+      "external_id": "bottom-009",
+      "gender": "male",
+      "name": "Чёрные джинсы скинни",
+      "category": "bottom",
+      "color_hex": "#000000",
+      "style_tags": [
+        "classic",
+        "minimalist"
+      ],
+      "price": "3290.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20120%20150%27%3E%3Cpath%20d%3D%27M10%2C0L110%2C0L110%2C10Q85%2C20%2075%2C30L80%2C140L55%2C140L50%2C75L45%2C140L20%2C140L25%2C30Q15%2C20%2010%2C10Z%27%20fill%3D%27%2523000000%27/%3E%3C/svg%3E",
+      "formality_level": 2,
+      "season_tags": [
+        "all-season"
+      ],
+      "source": "mock",
+      "brand": "Zara Man"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 50,
+    "fields": {
+      "external_id": "bottom-010",
+      "gender": "male",
+      "name": "Formal брюки тёмно-синие",
+      "category": "bottom",
+      "color_hex": "#1C3F6E",
+      "style_tags": [
+        "classic",
+        "preppy"
+      ],
+      "price": "6990.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20120%20150%27%3E%3Cpath%20d%3D%27M10%2C0L110%2C0L110%2C10Q85%2C20%2075%2C30L80%2C140L55%2C140L50%2C75L45%2C140L20%2C140L25%2C30Q15%2C20%2010%2C10Z%27%20fill%3D%27%25231C3F6E%27/%3E%3C/svg%3E",
+      "formality_level": 5,
+      "season_tags": [
+        "all-season"
+      ],
+      "source": "mock",
+      "brand": "Hugo Boss"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 51,
+    "fields": {
+      "external_id": "bottom-011",
+      "gender": "female",
+      "name": "Чёрная мини-юбка",
+      "category": "bottom",
+      "color_hex": "#000000",
+      "style_tags": [
+        "classic",
+        "streetwear"
+      ],
+      "price": "2490.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20120%20150%27%3E%3Cpath%20d%3D%27M10%2C0L110%2C0L110%2C10Q85%2C20%2075%2C30L80%2C140L55%2C140L50%2C75L45%2C140L20%2C140L25%2C30Q15%2C20%2010%2C10Z%27%20fill%3D%27%2523000000%27/%3E%3C/svg%3E",
+      "formality_level": 3,
+      "season_tags": [
+        "spring",
+        "summer",
+        "autumn"
+      ],
+      "source": "mock",
+      "brand": "Zara"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 52,
+    "fields": {
+      "external_id": "bottom-012",
+      "gender": "female",
+      "name": "Бохо-юбка макси с принтом",
+      "category": "bottom",
+      "color_hex": "#C0533A",
+      "style_tags": [
+        "boho",
+        "vintage"
+      ],
+      "price": "3990.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20120%20150%27%3E%3Cpath%20d%3D%27M10%2C0L110%2C0L110%2C10Q85%2C20%2075%2C30L80%2C140L55%2C140L50%2C75L45%2C140L20%2C140L25%2C30Q15%2C20%2010%2C10Z%27%20fill%3D%27%2523C0533A%27/%3E%3C/svg%3E",
+      "formality_level": 2,
+      "season_tags": [
+        "spring",
+        "summer"
+      ],
+      "source": "mock",
+      "brand": "Free People"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 53,
+    "fields": {
+      "external_id": "bottom-013",
+      "gender": "female",
+      "name": "Белые прямые брюки",
+      "category": "bottom",
+      "color_hex": "#FFFFFF",
+      "style_tags": [
+        "minimalist",
+        "classic"
+      ],
+      "price": "4490.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20120%20150%27%3E%3Cpath%20d%3D%27M10%2C0L110%2C0L110%2C10Q85%2C20%2075%2C30L80%2C140L55%2C140L50%2C75L45%2C140L20%2C140L25%2C30Q15%2C20%2010%2C10Z%27%20fill%3D%27%2523FFFFFF%27/%3E%3C/svg%3E",
+      "formality_level": 3,
+      "season_tags": [
+        "spring",
+        "summer"
+      ],
+      "source": "mock",
+      "brand": "& Other Stories"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 54,
+    "fields": {
+      "external_id": "bottom-014",
+      "gender": "female",
+      "name": "Леггинсы спортивные чёрные",
+      "category": "bottom",
+      "color_hex": "#000000",
+      "style_tags": [
+        "sporty"
+      ],
+      "price": "1990.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20120%20150%27%3E%3Cpath%20d%3D%27M10%2C0L110%2C0L110%2C10Q85%2C20%2075%2C30L80%2C140L55%2C140L50%2C75L45%2C140L20%2C140L25%2C30Q15%2C20%2010%2C10Z%27%20fill%3D%27%2523000000%27/%3E%3C/svg%3E",
+      "formality_level": 1,
+      "season_tags": [
+        "all-season"
+      ],
+      "source": "mock",
+      "brand": "Nike"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 55,
+    "fields": {
+      "external_id": "bottom-015",
+      "gender": "female",
+      "name": "Твидовая юбка-карандаш бежевая",
+      "category": "bottom",
+      "color_hex": "#D4C5A9",
+      "style_tags": [
+        "preppy",
+        "classic"
+      ],
+      "price": "5990.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20120%20150%27%3E%3Cpath%20d%3D%27M10%2C0L110%2C0L110%2C10Q85%2C20%2075%2C30L80%2C140L55%2C140L50%2C75L45%2C140L20%2C140L25%2C30Q15%2C20%2010%2C10Z%27%20fill%3D%27%2523D4C5A9%27/%3E%3C/svg%3E",
+      "formality_level": 4,
+      "season_tags": [
+        "autumn",
+        "winter",
+        "spring"
+      ],
+      "source": "mock",
+      "brand": "Mango"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 56,
+    "fields": {
+      "external_id": "bottom-016",
+      "gender": "female",
+      "name": "Джинсы mom широкие голубые",
+      "category": "bottom",
+      "color_hex": "#7EB0D4",
+      "style_tags": [
+        "casual",
+        "vintage"
+      ],
+      "price": "3490.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20120%20150%27%3E%3Cpath%20d%3D%27M10%2C0L110%2C0L110%2C10Q85%2C20%2075%2C30L80%2C140L55%2C140L50%2C75L45%2C140L20%2C140L25%2C30Q15%2C20%2010%2C10Z%27%20fill%3D%27%25237EB0D4%27/%3E%3C/svg%3E",
+      "formality_level": 1,
+      "season_tags": [
+        "spring",
+        "autumn"
+      ],
+      "source": "mock",
+      "brand": "Levi's"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 57,
+    "fields": {
+      "external_id": "bottom-017",
+      "gender": "female",
+      "name": "Плиссированная юбка миди пудровая",
+      "category": "bottom",
+      "color_hex": "#E8B4B8",
+      "style_tags": [
+        "preppy",
+        "vintage"
+      ],
+      "price": "4290.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20120%20150%27%3E%3Cpath%20d%3D%27M10%2C0L110%2C0L110%2C10Q85%2C20%2075%2C30L80%2C140L55%2C140L50%2C75L45%2C140L20%2C140L25%2C30Q15%2C20%2010%2C10Z%27%20fill%3D%27%2523E8B4B8%27/%3E%3C/svg%3E",
+      "formality_level": 3,
+      "season_tags": [
+        "spring",
+        "summer"
+      ],
+      "source": "mock",
+      "brand": "Rouje"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 58,
+    "fields": {
+      "external_id": "bottom-018",
+      "gender": "female",
+      "name": "Чёрные широкие брюки палаццо",
+      "category": "bottom",
+      "color_hex": "#000000",
+      "style_tags": [
+        "minimalist",
+        "classic"
+      ],
+      "price": "4990.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20120%20150%27%3E%3Cpath%20d%3D%27M10%2C0L110%2C0L110%2C10Q85%2C20%2075%2C30L80%2C140L55%2C140L50%2C75L45%2C140L20%2C140L25%2C30Q15%2C20%2010%2C10Z%27%20fill%3D%27%2523000000%27/%3E%3C/svg%3E",
+      "formality_level": 3,
+      "season_tags": [
+        "all-season"
+      ],
+      "source": "mock",
+      "brand": "COS"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 59,
+    "fields": {
+      "external_id": "bottom-019",
+      "gender": "female",
+      "name": "Стритвир-шорты оверсайз серые",
+      "category": "bottom",
+      "color_hex": "#808080",
+      "style_tags": [
+        "streetwear",
+        "casual"
+      ],
+      "price": "1990.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20120%20150%27%3E%3Cpath%20d%3D%27M10%2C0L110%2C0L110%2C10Q85%2C20%2075%2C30L80%2C140L55%2C140L50%2C75L45%2C140L20%2C140L25%2C30Q15%2C20%2010%2C10Z%27%20fill%3D%27%2523808080%27/%3E%3C/svg%3E",
+      "formality_level": 1,
+      "season_tags": [
+        "spring",
+        "summer"
+      ],
+      "source": "mock",
+      "brand": "Urban Outfitters"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 60,
+    "fields": {
+      "external_id": "bottom-020",
+      "gender": "female",
+      "name": "Тёмно-зелёная юбка миди атлас",
+      "category": "bottom",
+      "color_hex": "#2D5A27",
+      "style_tags": [
+        "classic",
+        "minimalist"
+      ],
+      "price": "5490.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20120%20150%27%3E%3Cpath%20d%3D%27M10%2C0L110%2C0L110%2C10Q85%2C20%2075%2C30L80%2C140L55%2C140L50%2C75L45%2C140L20%2C140L25%2C30Q15%2C20%2010%2C10Z%27%20fill%3D%27%25232D5A27%27/%3E%3C/svg%3E",
+      "formality_level": 4,
+      "season_tags": [
+        "autumn",
+        "winter"
+      ],
+      "source": "mock",
+      "brand": "& Other Stories"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 61,
+    "fields": {
+      "external_id": "bottom-021",
+      "gender": "unisex",
+      "name": "Чёрные джоггеры базовые",
+      "category": "bottom",
+      "color_hex": "#000000",
+      "style_tags": [
+        "sporty",
+        "casual"
+      ],
+      "price": "2290.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20120%20150%27%3E%3Cpath%20d%3D%27M10%2C0L110%2C0L110%2C10Q85%2C20%2075%2C30L80%2C140L55%2C140L50%2C75L45%2C140L20%2C140L25%2C30Q15%2C20%2010%2C10Z%27%20fill%3D%27%2523000000%27/%3E%3C/svg%3E",
+      "formality_level": 1,
+      "season_tags": [
+        "all-season"
+      ],
+      "source": "mock",
+      "brand": "H&M"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 62,
+    "fields": {
+      "external_id": "bottom-022",
+      "gender": "unisex",
+      "name": "Серые трикотажные штаны",
+      "category": "bottom",
+      "color_hex": "#808080",
+      "style_tags": [
+        "casual",
+        "minimalist"
+      ],
+      "price": "1990.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20120%20150%27%3E%3Cpath%20d%3D%27M10%2C0L110%2C0L110%2C10Q85%2C20%2075%2C30L80%2C140L55%2C140L50%2C75L45%2C140L20%2C140L25%2C30Q15%2C20%2010%2C10Z%27%20fill%3D%27%2523808080%27/%3E%3C/svg%3E",
+      "formality_level": 1,
+      "season_tags": [
+        "autumn",
+        "winter",
+        "spring"
+      ],
+      "source": "mock",
+      "brand": "Uniqlo"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 63,
+    "fields": {
+      "external_id": "bottom-023",
+      "gender": "unisex",
+      "name": "Тёмно-синие джинсы прямые базовые",
+      "category": "bottom",
+      "color_hex": "#1C3F6E",
+      "style_tags": [
+        "casual",
+        "classic"
+      ],
+      "price": "3490.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20120%20150%27%3E%3Cpath%20d%3D%27M10%2C0L110%2C0L110%2C10Q85%2C20%2075%2C30L80%2C140L55%2C140L50%2C75L45%2C140L20%2C140L25%2C30Q15%2C20%2010%2C10Z%27%20fill%3D%27%25231C3F6E%27/%3E%3C/svg%3E",
+      "formality_level": 2,
+      "season_tags": [
+        "all-season"
+      ],
+      "source": "mock",
+      "brand": "Uniqlo"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 64,
+    "fields": {
+      "external_id": "bottom-024",
+      "gender": "unisex",
+      "name": "Шорты спортивные синие",
+      "category": "bottom",
+      "color_hex": "#1B4F72",
+      "style_tags": [
+        "sporty"
+      ],
+      "price": "1490.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20120%20150%27%3E%3Cpath%20d%3D%27M10%2C0L110%2C0L110%2C10Q85%2C20%2075%2C30L80%2C140L55%2C140L50%2C75L45%2C140L20%2C140L25%2C30Q15%2C20%2010%2C10Z%27%20fill%3D%27%25231B4F72%27/%3E%3C/svg%3E",
+      "formality_level": 1,
+      "season_tags": [
+        "summer"
+      ],
+      "source": "mock",
+      "brand": "Nike"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 65,
+    "fields": {
+      "external_id": "bottom-025",
+      "gender": "unisex",
+      "name": "Вельветовые брюки оливковые",
+      "category": "bottom",
+      "color_hex": "#4A5240",
+      "style_tags": [
+        "vintage",
+        "casual"
+      ],
+      "price": "3990.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20120%20150%27%3E%3Cpath%20d%3D%27M10%2C0L110%2C0L110%2C10Q85%2C20%2075%2C30L80%2C140L55%2C140L50%2C75L45%2C140L20%2C140L25%2C30Q15%2C20%2010%2C10Z%27%20fill%3D%27%25234A5240%27/%3E%3C/svg%3E",
+      "formality_level": 2,
+      "season_tags": [
+        "autumn",
+        "winter"
+      ],
+      "source": "mock",
+      "brand": "Weekday"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 66,
+    "fields": {
+      "external_id": "bottom-026",
+      "gender": "male",
+      "name": "Хлопковые шорты бермуды хаки",
+      "category": "bottom",
+      "color_hex": "#6B6B3A",
+      "style_tags": [
+        "casual",
+        "preppy"
+      ],
+      "price": "2490.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20120%20150%27%3E%3Cpath%20d%3D%27M10%2C0L110%2C0L110%2C10Q85%2C20%2075%2C30L80%2C140L55%2C140L50%2C75L45%2C140L20%2C140L25%2C30Q15%2C20%2010%2C10Z%27%20fill%3D%27%25236B6B3A%27/%3E%3C/svg%3E",
+      "formality_level": 1,
+      "season_tags": [
+        "summer"
+      ],
+      "source": "mock",
+      "brand": "Ralph Lauren"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 67,
+    "fields": {
+      "external_id": "bottom-027",
+      "gender": "male",
+      "name": "Джинсы straight светлые",
+      "category": "bottom",
+      "color_hex": "#A8BFD4",
+      "style_tags": [
+        "casual",
+        "vintage"
+      ],
+      "price": "4290.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20120%20150%27%3E%3Cpath%20d%3D%27M10%2C0L110%2C0L110%2C10Q85%2C20%2075%2C30L80%2C140L55%2C140L50%2C75L45%2C140L20%2C140L25%2C30Q15%2C20%2010%2C10Z%27%20fill%3D%27%2523A8BFD4%27/%3E%3C/svg%3E",
+      "formality_level": 1,
+      "season_tags": [
+        "spring",
+        "summer"
+      ],
+      "source": "mock",
+      "brand": "Levi's"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 68,
+    "fields": {
+      "external_id": "bottom-028",
+      "gender": "male",
+      "name": "Шерстяные брюки тёмно-серые",
+      "category": "bottom",
+      "color_hex": "#3D3D3D",
+      "style_tags": [
+        "classic",
+        "minimalist"
+      ],
+      "price": "7490.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20120%20150%27%3E%3Cpath%20d%3D%27M10%2C0L110%2C0L110%2C10Q85%2C20%2075%2C30L80%2C140L55%2C140L50%2C75L45%2C140L20%2C140L25%2C30Q15%2C20%2010%2C10Z%27%20fill%3D%27%25233D3D3D%27/%3E%3C/svg%3E",
+      "formality_level": 5,
+      "season_tags": [
+        "autumn",
+        "winter"
+      ],
+      "source": "mock",
+      "brand": "Hugo Boss"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 69,
+    "fields": {
+      "external_id": "bottom-029",
+      "gender": "male",
+      "name": "Тренировочные штаны терракот",
+      "category": "bottom",
+      "color_hex": "#C0533A",
+      "style_tags": [
+        "sporty",
+        "streetwear"
+      ],
+      "price": "2990.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20120%20150%27%3E%3Cpath%20d%3D%27M10%2C0L110%2C0L110%2C10Q85%2C20%2075%2C30L80%2C140L55%2C140L50%2C75L45%2C140L20%2C140L25%2C30Q15%2C20%2010%2C10Z%27%20fill%3D%27%2523C0533A%27/%3E%3C/svg%3E",
+      "formality_level": 1,
+      "season_tags": [
+        "spring",
+        "autumn"
+      ],
+      "source": "mock",
+      "brand": "Adidas"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 70,
+    "fields": {
+      "external_id": "bottom-030",
+      "gender": "male",
+      "name": "Брюки-галифе бохо коричневые",
+      "category": "bottom",
+      "color_hex": "#8B6914",
+      "style_tags": [
+        "boho",
+        "vintage"
+      ],
+      "price": "3990.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20120%20150%27%3E%3Cpath%20d%3D%27M10%2C0L110%2C0L110%2C10Q85%2C20%2075%2C30L80%2C140L55%2C140L50%2C75L45%2C140L20%2C140L25%2C30Q15%2C20%2010%2C10Z%27%20fill%3D%27%25238B6914%27/%3E%3C/svg%3E",
+      "formality_level": 2,
+      "season_tags": [
+        "spring",
+        "autumn"
+      ],
+      "source": "mock",
+      "brand": "Desigual"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 71,
+    "fields": {
+      "external_id": "bottom-031",
+      "gender": "female",
+      "name": "Кожаные брюки чёрные",
+      "category": "bottom",
+      "color_hex": "#000000",
+      "style_tags": [
+        "streetwear",
+        "vintage"
+      ],
+      "price": "6490.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20120%20150%27%3E%3Cpath%20d%3D%27M10%2C0L110%2C0L110%2C10Q85%2C20%2075%2C30L80%2C140L55%2C140L50%2C75L45%2C140L20%2C140L25%2C30Q15%2C20%2010%2C10Z%27%20fill%3D%27%2523000000%27/%3E%3C/svg%3E",
+      "formality_level": 3,
+      "season_tags": [
+        "autumn",
+        "winter"
+      ],
+      "source": "mock",
+      "brand": "Zara"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 72,
+    "fields": {
+      "external_id": "bottom-032",
+      "gender": "female",
+      "name": "Льняные широкие брюки кремовые",
+      "category": "bottom",
+      "color_hex": "#F5F5DC",
+      "style_tags": [
+        "boho",
+        "minimalist"
+      ],
+      "price": "3490.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20120%20150%27%3E%3Cpath%20d%3D%27M10%2C0L110%2C0L110%2C10Q85%2C20%2075%2C30L80%2C140L55%2C140L50%2C75L45%2C140L20%2C140L25%2C30Q15%2C20%2010%2C10Z%27%20fill%3D%27%2523F5F5DC%27/%3E%3C/svg%3E",
+      "formality_level": 2,
+      "season_tags": [
+        "spring",
+        "summer"
+      ],
+      "source": "mock",
+      "brand": "Massimo Dutti"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 73,
+    "fields": {
+      "external_id": "bottom-033",
+      "gender": "female",
+      "name": "Мини-юбка в клетку preppy",
+      "category": "bottom",
+      "color_hex": "#8B3A3A",
+      "style_tags": [
+        "preppy",
+        "vintage"
+      ],
+      "price": "2990.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20120%20150%27%3E%3Cpath%20d%3D%27M10%2C0L110%2C0L110%2C10Q85%2C20%2075%2C30L80%2C140L55%2C140L50%2C75L45%2C140L20%2C140L25%2C30Q15%2C20%2010%2C10Z%27%20fill%3D%27%25238B3A3A%27/%3E%3C/svg%3E",
+      "formality_level": 2,
+      "season_tags": [
+        "autumn",
+        "spring"
+      ],
+      "source": "mock",
+      "brand": "Mango"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 74,
+    "fields": {
+      "external_id": "bottom-034",
+      "gender": "female",
+      "name": "Спортивные шорты лайкра фиолетовые",
+      "category": "bottom",
+      "color_hex": "#7B5EA7",
+      "style_tags": [
+        "sporty"
+      ],
+      "price": "1790.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20120%20150%27%3E%3Cpath%20d%3D%27M10%2C0L110%2C0L110%2C10Q85%2C20%2075%2C30L80%2C140L55%2C140L50%2C75L45%2C140L20%2C140L25%2C30Q15%2C20%2010%2C10Z%27%20fill%3D%27%25237B5EA7%27/%3E%3C/svg%3E",
+      "formality_level": 1,
+      "season_tags": [
+        "spring",
+        "summer"
+      ],
+      "source": "mock",
+      "brand": "Nike"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 75,
+    "fields": {
+      "external_id": "bottom-035",
+      "gender": "female",
+      "name": "Джинсы bootcut тёмные",
+      "category": "bottom",
+      "color_hex": "#1C3F6E",
+      "style_tags": [
+        "vintage",
+        "casual"
+      ],
+      "price": "3990.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20120%20150%27%3E%3Cpath%20d%3D%27M10%2C0L110%2C0L110%2C10Q85%2C20%2075%2C30L80%2C140L55%2C140L50%2C75L45%2C140L20%2C140L25%2C30Q15%2C20%2010%2C10Z%27%20fill%3D%27%25231C3F6E%27/%3E%3C/svg%3E",
+      "formality_level": 2,
+      "season_tags": [
+        "all-season"
+      ],
+      "source": "mock",
+      "brand": "Levi's"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 76,
+    "fields": {
+      "external_id": "bottom-036",
+      "gender": "unisex",
+      "name": "Флисовые штаны тёмно-синие",
+      "category": "bottom",
+      "color_hex": "#1C3F6E",
+      "style_tags": [
+        "sporty",
+        "casual"
+      ],
+      "price": "2490.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20120%20150%27%3E%3Cpath%20d%3D%27M10%2C0L110%2C0L110%2C10Q85%2C20%2075%2C30L80%2C140L55%2C140L50%2C75L45%2C140L20%2C140L25%2C30Q15%2C20%2010%2C10Z%27%20fill%3D%27%25231C3F6E%27/%3E%3C/svg%3E",
+      "formality_level": 1,
+      "season_tags": [
+        "autumn",
+        "winter"
+      ],
+      "source": "mock",
+      "brand": "Columbia"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 77,
+    "fields": {
+      "external_id": "bottom-037",
+      "gender": "unisex",
+      "name": "Хлопковые брюки прямые белые",
+      "category": "bottom",
+      "color_hex": "#FFFFFF",
+      "style_tags": [
+        "minimalist",
+        "casual"
+      ],
+      "price": "2990.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20120%20150%27%3E%3Cpath%20d%3D%27M10%2C0L110%2C0L110%2C10Q85%2C20%2075%2C30L80%2C140L55%2C140L50%2C75L45%2C140L20%2C140L25%2C30Q15%2C20%2010%2C10Z%27%20fill%3D%27%2523FFFFFF%27/%3E%3C/svg%3E",
+      "formality_level": 2,
+      "season_tags": [
+        "spring",
+        "summer"
+      ],
+      "source": "mock",
+      "brand": "Uniqlo"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 78,
+    "fields": {
+      "external_id": "bottom-038",
+      "gender": "unisex",
+      "name": "Широкие джинсы оверсайз серые",
+      "category": "bottom",
+      "color_hex": "#808080",
+      "style_tags": [
+        "streetwear",
+        "casual"
+      ],
+      "price": "4490.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20120%20150%27%3E%3Cpath%20d%3D%27M10%2C0L110%2C0L110%2C10Q85%2C20%2075%2C30L80%2C140L55%2C140L50%2C75L45%2C140L20%2C140L25%2C30Q15%2C20%2010%2C10Z%27%20fill%3D%27%2523808080%27/%3E%3C/svg%3E",
+      "formality_level": 1,
+      "season_tags": [
+        "spring",
+        "autumn"
+      ],
+      "source": "mock",
+      "brand": "Weekday"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 79,
+    "fields": {
+      "external_id": "bottom-039",
+      "gender": "unisex",
+      "name": "Термобельё низ чёрное",
+      "category": "bottom",
+      "color_hex": "#000000",
+      "style_tags": [
+        "sporty",
+        "minimalist"
+      ],
+      "price": "1290.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20120%20150%27%3E%3Cpath%20d%3D%27M10%2C0L110%2C0L110%2C10Q85%2C20%2075%2C30L80%2C140L55%2C140L50%2C75L45%2C140L20%2C140L25%2C30Q15%2C20%2010%2C10Z%27%20fill%3D%27%2523000000%27/%3E%3C/svg%3E",
+      "formality_level": 1,
+      "season_tags": [
+        "winter"
+      ],
+      "source": "mock",
+      "brand": "Columbia"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 80,
+    "fields": {
+      "external_id": "bottom-040",
+      "gender": "unisex",
+      "name": "Карго-брюки бежевые широкие",
+      "category": "bottom",
+      "color_hex": "#C8B89A",
+      "style_tags": [
+        "streetwear",
+        "casual"
+      ],
+      "price": "3990.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20120%20150%27%3E%3Cpath%20d%3D%27M10%2C0L110%2C0L110%2C10Q85%2C20%2075%2C30L80%2C140L55%2C140L50%2C75L45%2C140L20%2C140L25%2C30Q15%2C20%2010%2C10Z%27%20fill%3D%27%2523C8B89A%27/%3E%3C/svg%3E",
+      "formality_level": 1,
+      "season_tags": [
+        "spring",
+        "autumn"
+      ],
+      "source": "mock",
+      "brand": "H&M"
+    }
+  }
+]

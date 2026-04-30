@@ -367,7 +367,7 @@ class OutfitEngine:
         elif all(105 <= diff <= 135 for diff in normalized_diffs):
             score = 0.70
         else:
-            score = 0.40
+            score = 0.55
 
         if len(saturated_colors) > 2:
             score *= 0.7
@@ -387,7 +387,7 @@ class OutfitEngine:
         if not pair_scores:
             return 1.0
 
-        return min(pair_scores)
+        return round(0.7 * mean(pair_scores) + 0.3 * min(pair_scores), 4)
 
     def formality_score(self, items: list[CatalogItem], occasion: str) -> float:
         formality_levels = [float(item.formality_level) for item in items]
@@ -414,18 +414,10 @@ class OutfitEngine:
         else:
             target_score = 0.2
 
-        return round((spread_score + target_score) / 2, 4)
+        return round(0.4 * spread_score + 0.6 * target_score, 4)
 
     def trend_score(self, items: list[CatalogItem]) -> float:
-        source_scores = {
-            "asos": 0.75,
-            "wildberries": 0.65,
-            "mock": 0.50,
-        }
-        return round(
-            mean(source_scores.get(item.source.lower(), 0.50) for item in items),
-            4,
-        )
+        return 0.65
 
     def occasion_score(self, items: list[CatalogItem], occasion: str) -> float:
         allowed_styles = set(OCCASION_ALLOWED_STYLES[self._normalize_occasion(occasion)])
@@ -433,7 +425,8 @@ class OutfitEngine:
 
         for item in items:
             style_tags = [style.lower() for style in (item.style_tags or [DEFAULT_STYLE])]
-            item_scores.append(1.0 if any(style in allowed_styles for style in style_tags) else 0.3)
+            match_ratio = len(set(style_tags) & allowed_styles) / max(len(style_tags), 1)
+            item_scores.append(0.3 + 0.7 * match_ratio)
 
         return round(mean(item_scores), 4)
 

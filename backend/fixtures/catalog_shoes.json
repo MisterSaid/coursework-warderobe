@@ -1,0 +1,958 @@
+[
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 81,
+    "fields": {
+      "external_id": "shoes-001",
+      "gender": "male",
+      "name": "Чёрные кожаные дерби",
+      "category": "shoes",
+      "color_hex": "#000000",
+      "style_tags": [
+        "classic",
+        "preppy"
+      ],
+      "price": "5990.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20130%2070%27%3E%3Cpath%20d%3D%27M5%2C40Q5%2C15%2025%2C10L75%2C10Q100%2C10%20115%2C25L120%2C40Q120%2C55%20110%2C58L10%2C58Q0%2C55%205%2C40Z%27%20fill%3D%27%2523000000%27/%3E%3Crect%20x%3D%2720%27%20y%3D%2710%27%20width%3D%2760%27%20height%3D%2720%27%20rx%3D%274%27%20fill%3D%27%2523000000%27/%3E%3C/svg%3E",
+      "formality_level": 5,
+      "season_tags": [
+        "all-season"
+      ],
+      "source": "mock",
+      "brand": "Ecco"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 82,
+    "fields": {
+      "external_id": "shoes-002",
+      "gender": "male",
+      "name": "Белые кроссовки минималист",
+      "category": "shoes",
+      "color_hex": "#FFFFFF",
+      "style_tags": [
+        "minimalist",
+        "casual"
+      ],
+      "price": "4490.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20130%2070%27%3E%3Cpath%20d%3D%27M5%2C40Q5%2C15%2025%2C10L75%2C10Q100%2C10%20115%2C25L120%2C40Q120%2C55%20110%2C58L10%2C58Q0%2C55%205%2C40Z%27%20fill%3D%27%2523FFFFFF%27/%3E%3Crect%20x%3D%2720%27%20y%3D%2710%27%20width%3D%2760%27%20height%3D%2720%27%20rx%3D%274%27%20fill%3D%27%2523FFFFFF%27/%3E%3C/svg%3E",
+      "formality_level": 1,
+      "season_tags": [
+        "spring",
+        "summer",
+        "autumn"
+      ],
+      "source": "mock",
+      "brand": "Adidas"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 83,
+    "fields": {
+      "external_id": "shoes-003",
+      "gender": "male",
+      "name": "Серые кроссовки streetwear",
+      "category": "shoes",
+      "color_hex": "#808080",
+      "style_tags": [
+        "streetwear",
+        "casual"
+      ],
+      "price": "5990.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20130%2070%27%3E%3Cpath%20d%3D%27M5%2C40Q5%2C15%2025%2C10L75%2C10Q100%2C10%20115%2C25L120%2C40Q120%2C55%20110%2C58L10%2C58Q0%2C55%205%2C40Z%27%20fill%3D%27%2523808080%27/%3E%3Crect%20x%3D%2720%27%20y%3D%2710%27%20width%3D%2760%27%20height%3D%2720%27%20rx%3D%274%27%20fill%3D%27%2523808080%27/%3E%3C/svg%3E",
+      "formality_level": 1,
+      "season_tags": [
+        "spring",
+        "summer",
+        "autumn"
+      ],
+      "source": "mock",
+      "brand": "New Balance"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 84,
+    "fields": {
+      "external_id": "shoes-004",
+      "gender": "male",
+      "name": "Коричневые броги винтаж",
+      "category": "shoes",
+      "color_hex": "#8B6914",
+      "style_tags": [
+        "vintage",
+        "classic"
+      ],
+      "price": "7490.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20130%2070%27%3E%3Cpath%20d%3D%27M5%2C40Q5%2C15%2025%2C10L75%2C10Q100%2C10%20115%2C25L120%2C40Q120%2C55%20110%2C58L10%2C58Q0%2C55%205%2C40Z%27%20fill%3D%27%25238B6914%27/%3E%3Crect%20x%3D%2720%27%20y%3D%2710%27%20width%3D%2760%27%20height%3D%2720%27%20rx%3D%274%27%20fill%3D%27%25238B6914%27/%3E%3C/svg%3E",
+      "formality_level": 4,
+      "season_tags": [
+        "spring",
+        "autumn"
+      ],
+      "source": "mock",
+      "brand": "Clarks"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 85,
+    "fields": {
+      "external_id": "shoes-005",
+      "gender": "male",
+      "name": "Синие кеды классика",
+      "category": "shoes",
+      "color_hex": "#1C3F6E",
+      "style_tags": [
+        "casual",
+        "preppy"
+      ],
+      "price": "2990.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20130%2070%27%3E%3Cpath%20d%3D%27M5%2C40Q5%2C15%2025%2C10L75%2C10Q100%2C10%20115%2C25L120%2C40Q120%2C55%20110%2C58L10%2C58Q0%2C55%205%2C40Z%27%20fill%3D%27%25231C3F6E%27/%3E%3Crect%20x%3D%2720%27%20y%3D%2710%27%20width%3D%2760%27%20height%3D%2720%27%20rx%3D%274%27%20fill%3D%27%25231C3F6E%27/%3E%3C/svg%3E",
+      "formality_level": 2,
+      "season_tags": [
+        "spring",
+        "summer"
+      ],
+      "source": "mock",
+      "brand": "Converse"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 86,
+    "fields": {
+      "external_id": "shoes-006",
+      "gender": "male",
+      "name": "Чёрные челси ботинки",
+      "category": "shoes",
+      "color_hex": "#000000",
+      "style_tags": [
+        "classic",
+        "minimalist"
+      ],
+      "price": "8990.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20130%2070%27%3E%3Cpath%20d%3D%27M5%2C40Q5%2C15%2025%2C10L75%2C10Q100%2C10%20115%2C25L120%2C40Q120%2C55%20110%2C58L10%2C58Q0%2C55%205%2C40Z%27%20fill%3D%27%2523000000%27/%3E%3Crect%20x%3D%2720%27%20y%3D%2710%27%20width%3D%2760%27%20height%3D%2720%27%20rx%3D%274%27%20fill%3D%27%2523000000%27/%3E%3C/svg%3E",
+      "formality_level": 4,
+      "season_tags": [
+        "autumn",
+        "winter"
+      ],
+      "source": "mock",
+      "brand": "Dr. Martens"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 87,
+    "fields": {
+      "external_id": "shoes-007",
+      "gender": "male",
+      "name": "Бежевые лоферы preppy",
+      "category": "shoes",
+      "color_hex": "#C8B89A",
+      "style_tags": [
+        "preppy",
+        "classic"
+      ],
+      "price": "6490.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20130%2070%27%3E%3Cpath%20d%3D%27M5%2C40Q5%2C15%2025%2C10L75%2C10Q100%2C10%20115%2C25L120%2C40Q120%2C55%20110%2C58L10%2C58Q0%2C55%205%2C40Z%27%20fill%3D%27%2523C8B89A%27/%3E%3Crect%20x%3D%2720%27%20y%3D%2710%27%20width%3D%2760%27%20height%3D%2720%27%20rx%3D%274%27%20fill%3D%27%2523C8B89A%27/%3E%3C/svg%3E",
+      "formality_level": 3,
+      "season_tags": [
+        "spring",
+        "summer",
+        "autumn"
+      ],
+      "source": "mock",
+      "brand": "Gucci"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 88,
+    "fields": {
+      "external_id": "shoes-008",
+      "gender": "male",
+      "name": "Оливковые ботинки карго",
+      "category": "shoes",
+      "color_hex": "#4A5240",
+      "style_tags": [
+        "streetwear",
+        "vintage"
+      ],
+      "price": "5490.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20130%2070%27%3E%3Cpath%20d%3D%27M5%2C40Q5%2C15%2025%2C10L75%2C10Q100%2C10%20115%2C25L120%2C40Q120%2C55%20110%2C58L10%2C58Q0%2C55%205%2C40Z%27%20fill%3D%27%25234A5240%27/%3E%3Crect%20x%3D%2720%27%20y%3D%2710%27%20width%3D%2760%27%20height%3D%2720%27%20rx%3D%274%27%20fill%3D%27%25234A5240%27/%3E%3C/svg%3E",
+      "formality_level": 2,
+      "season_tags": [
+        "autumn",
+        "winter"
+      ],
+      "source": "mock",
+      "brand": "Timberland"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 89,
+    "fields": {
+      "external_id": "shoes-009",
+      "gender": "male",
+      "name": "Белые слипоны минималист",
+      "category": "shoes",
+      "color_hex": "#FFFFFF",
+      "style_tags": [
+        "minimalist",
+        "casual"
+      ],
+      "price": "3490.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20130%2070%27%3E%3Cpath%20d%3D%27M5%2C40Q5%2C15%2025%2C10L75%2C10Q100%2C10%20115%2C25L120%2C40Q120%2C55%20110%2C58L10%2C58Q0%2C55%205%2C40Z%27%20fill%3D%27%2523FFFFFF%27/%3E%3Crect%20x%3D%2720%27%20y%3D%2710%27%20width%3D%2760%27%20height%3D%2720%27%20rx%3D%274%27%20fill%3D%27%2523FFFFFF%27/%3E%3C/svg%3E",
+      "formality_level": 1,
+      "season_tags": [
+        "spring",
+        "summer"
+      ],
+      "source": "mock",
+      "brand": "Vans"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 90,
+    "fields": {
+      "external_id": "shoes-010",
+      "gender": "male",
+      "name": "Чёрные кроссовки беговые",
+      "category": "shoes",
+      "color_hex": "#000000",
+      "style_tags": [
+        "sporty"
+      ],
+      "price": "7990.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20130%2070%27%3E%3Cpath%20d%3D%27M5%2C40Q5%2C15%2025%2C10L75%2C10Q100%2C10%20115%2C25L120%2C40Q120%2C55%20110%2C58L10%2C58Q0%2C55%205%2C40Z%27%20fill%3D%27%2523000000%27/%3E%3Crect%20x%3D%2720%27%20y%3D%2710%27%20width%3D%2760%27%20height%3D%2720%27%20rx%3D%274%27%20fill%3D%27%2523000000%27/%3E%3C/svg%3E",
+      "formality_level": 1,
+      "season_tags": [
+        "all-season"
+      ],
+      "source": "mock",
+      "brand": "Nike"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 91,
+    "fields": {
+      "external_id": "shoes-011",
+      "gender": "male",
+      "name": "Тёмно-синие оксфорды формальные",
+      "category": "shoes",
+      "color_hex": "#1C3F6E",
+      "style_tags": [
+        "classic",
+        "preppy"
+      ],
+      "price": "9490.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20130%2070%27%3E%3Cpath%20d%3D%27M5%2C40Q5%2C15%2025%2C10L75%2C10Q100%2C10%20115%2C25L120%2C40Q120%2C55%20110%2C58L10%2C58Q0%2C55%205%2C40Z%27%20fill%3D%27%25231C3F6E%27/%3E%3Crect%20x%3D%2720%27%20y%3D%2710%27%20width%3D%2760%27%20height%3D%2720%27%20rx%3D%274%27%20fill%3D%27%25231C3F6E%27/%3E%3C/svg%3E",
+      "formality_level": 5,
+      "season_tags": [
+        "all-season"
+      ],
+      "source": "mock",
+      "brand": "Hugo Boss"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 92,
+    "fields": {
+      "external_id": "shoes-012",
+      "gender": "male",
+      "name": "Серо-белые кроссовки sporty",
+      "category": "shoes",
+      "color_hex": "#D3D3D3",
+      "style_tags": [
+        "sporty",
+        "casual"
+      ],
+      "price": "4990.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20130%2070%27%3E%3Cpath%20d%3D%27M5%2C40Q5%2C15%2025%2C10L75%2C10Q100%2C10%20115%2C25L120%2C40Q120%2C55%20110%2C58L10%2C58Q0%2C55%205%2C40Z%27%20fill%3D%27%2523D3D3D3%27/%3E%3Crect%20x%3D%2720%27%20y%3D%2710%27%20width%3D%2760%27%20height%3D%2720%27%20rx%3D%274%27%20fill%3D%27%2523D3D3D3%27/%3E%3C/svg%3E",
+      "formality_level": 1,
+      "season_tags": [
+        "spring",
+        "summer",
+        "autumn"
+      ],
+      "source": "mock",
+      "brand": "Adidas"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 93,
+    "fields": {
+      "external_id": "shoes-013",
+      "gender": "male",
+      "name": "Замшевые дезерты горчичные",
+      "category": "shoes",
+      "color_hex": "#D4A853",
+      "style_tags": [
+        "casual",
+        "vintage"
+      ],
+      "price": "5990.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20130%2070%27%3E%3Cpath%20d%3D%27M5%2C40Q5%2C15%2025%2C10L75%2C10Q100%2C10%20115%2C25L120%2C40Q120%2C55%20110%2C58L10%2C58Q0%2C55%205%2C40Z%27%20fill%3D%27%2523D4A853%27/%3E%3Crect%20x%3D%2720%27%20y%3D%2710%27%20width%3D%2760%27%20height%3D%2720%27%20rx%3D%274%27%20fill%3D%27%2523D4A853%27/%3E%3C/svg%3E",
+      "formality_level": 2,
+      "season_tags": [
+        "spring",
+        "autumn"
+      ],
+      "source": "mock",
+      "brand": "Clarks"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 94,
+    "fields": {
+      "external_id": "shoes-014",
+      "gender": "male",
+      "name": "Чёрные сникеры бохо-стрит",
+      "category": "shoes",
+      "color_hex": "#2C2C54",
+      "style_tags": [
+        "streetwear",
+        "boho"
+      ],
+      "price": "3990.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20130%2070%27%3E%3Cpath%20d%3D%27M5%2C40Q5%2C15%2025%2C10L75%2C10Q100%2C10%20115%2C25L120%2C40Q120%2C55%20110%2C58L10%2C58Q0%2C55%205%2C40Z%27%20fill%3D%27%25232C2C54%27/%3E%3Crect%20x%3D%2720%27%20y%3D%2710%27%20width%3D%2760%27%20height%3D%2720%27%20rx%3D%274%27%20fill%3D%27%25232C2C54%27/%3E%3C/svg%3E",
+      "formality_level": 1,
+      "season_tags": [
+        "spring",
+        "autumn"
+      ],
+      "source": "mock",
+      "brand": "Vans"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 95,
+    "fields": {
+      "external_id": "shoes-015",
+      "gender": "male",
+      "name": "Тёмно-серые зимние ботинки",
+      "category": "shoes",
+      "color_hex": "#3D3D3D",
+      "style_tags": [
+        "casual",
+        "minimalist"
+      ],
+      "price": "6990.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20130%2070%27%3E%3Cpath%20d%3D%27M5%2C40Q5%2C15%2025%2C10L75%2C10Q100%2C10%20115%2C25L120%2C40Q120%2C55%20110%2C58L10%2C58Q0%2C55%205%2C40Z%27%20fill%3D%27%25233D3D3D%27/%3E%3Crect%20x%3D%2720%27%20y%3D%2710%27%20width%3D%2760%27%20height%3D%2720%27%20rx%3D%274%27%20fill%3D%27%25233D3D3D%27/%3E%3C/svg%3E",
+      "formality_level": 2,
+      "season_tags": [
+        "winter",
+        "autumn"
+      ],
+      "source": "mock",
+      "brand": "Ecco"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 96,
+    "fields": {
+      "external_id": "shoes-016",
+      "gender": "female",
+      "name": "Белые кроссовки платформа",
+      "category": "shoes",
+      "color_hex": "#FFFFFF",
+      "style_tags": [
+        "streetwear",
+        "casual"
+      ],
+      "price": "4990.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20130%2070%27%3E%3Cpath%20d%3D%27M5%2C40Q5%2C15%2025%2C10L75%2C10Q100%2C10%20115%2C25L120%2C40Q120%2C55%20110%2C58L10%2C58Q0%2C55%205%2C40Z%27%20fill%3D%27%2523FFFFFF%27/%3E%3Crect%20x%3D%2720%27%20y%3D%2710%27%20width%3D%2760%27%20height%3D%2720%27%20rx%3D%274%27%20fill%3D%27%2523FFFFFF%27/%3E%3C/svg%3E",
+      "formality_level": 2,
+      "season_tags": [
+        "spring",
+        "summer"
+      ],
+      "source": "mock",
+      "brand": "Puma"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 97,
+    "fields": {
+      "external_id": "shoes-017",
+      "gender": "female",
+      "name": "Чёрные лодочки классика",
+      "category": "shoes",
+      "color_hex": "#000000",
+      "style_tags": [
+        "classic",
+        "preppy"
+      ],
+      "price": "5490.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20130%2070%27%3E%3Cpath%20d%3D%27M5%2C40Q5%2C15%2025%2C10L75%2C10Q100%2C10%20115%2C25L120%2C40Q120%2C55%20110%2C58L10%2C58Q0%2C55%205%2C40Z%27%20fill%3D%27%2523000000%27/%3E%3Crect%20x%3D%2720%27%20y%3D%2710%27%20width%3D%2760%27%20height%3D%2720%27%20rx%3D%274%27%20fill%3D%27%2523000000%27/%3E%3C/svg%3E",
+      "formality_level": 5,
+      "season_tags": [
+        "spring",
+        "autumn"
+      ],
+      "source": "mock",
+      "brand": "Massimo Dutti"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 98,
+    "fields": {
+      "external_id": "shoes-018",
+      "gender": "female",
+      "name": "Бежевые мюли минималист",
+      "category": "shoes",
+      "color_hex": "#C8B89A",
+      "style_tags": [
+        "minimalist",
+        "classic"
+      ],
+      "price": "4290.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20130%2070%27%3E%3Cpath%20d%3D%27M5%2C40Q5%2C15%2025%2C10L75%2C10Q100%2C10%20115%2C25L120%2C40Q120%2C55%20110%2C58L10%2C58Q0%2C55%205%2C40Z%27%20fill%3D%27%2523C8B89A%27/%3E%3Crect%20x%3D%2720%27%20y%3D%2710%27%20width%3D%2760%27%20height%3D%2720%27%20rx%3D%274%27%20fill%3D%27%2523C8B89A%27/%3E%3C/svg%3E",
+      "formality_level": 3,
+      "season_tags": [
+        "spring",
+        "summer"
+      ],
+      "source": "mock",
+      "brand": "& Other Stories"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 99,
+    "fields": {
+      "external_id": "shoes-019",
+      "gender": "female",
+      "name": "Терракотовые сандалии бохо",
+      "category": "shoes",
+      "color_hex": "#C0533A",
+      "style_tags": [
+        "boho",
+        "casual"
+      ],
+      "price": "2990.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20130%2070%27%3E%3Cpath%20d%3D%27M5%2C40Q5%2C15%2025%2C10L75%2C10Q100%2C10%20115%2C25L120%2C40Q120%2C55%20110%2C58L10%2C58Q0%2C55%205%2C40Z%27%20fill%3D%27%2523C0533A%27/%3E%3Crect%20x%3D%2720%27%20y%3D%2710%27%20width%3D%2760%27%20height%3D%2720%27%20rx%3D%274%27%20fill%3D%27%2523C0533A%27/%3E%3C/svg%3E",
+      "formality_level": 1,
+      "season_tags": [
+        "summer"
+      ],
+      "source": "mock",
+      "brand": "Free People"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 100,
+    "fields": {
+      "external_id": "shoes-020",
+      "gender": "female",
+      "name": "Тёмно-зелёные ботильоны",
+      "category": "shoes",
+      "color_hex": "#2D5A27",
+      "style_tags": [
+        "classic",
+        "vintage"
+      ],
+      "price": "7490.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20130%2070%27%3E%3Cpath%20d%3D%27M5%2C40Q5%2C15%2025%2C10L75%2C10Q100%2C10%20115%2C25L120%2C40Q120%2C55%20110%2C58L10%2C58Q0%2C55%205%2C40Z%27%20fill%3D%27%25232D5A27%27/%3E%3Crect%20x%3D%2720%27%20y%3D%2710%27%20width%3D%2760%27%20height%3D%2720%27%20rx%3D%274%27%20fill%3D%27%25232D5A27%27/%3E%3C/svg%3E",
+      "formality_level": 3,
+      "season_tags": [
+        "autumn",
+        "winter"
+      ],
+      "source": "mock",
+      "brand": "Zara"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 101,
+    "fields": {
+      "external_id": "shoes-021",
+      "gender": "female",
+      "name": "Розовые кроссовки sporty",
+      "category": "shoes",
+      "color_hex": "#F4A7B9",
+      "style_tags": [
+        "sporty",
+        "casual"
+      ],
+      "price": "3990.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20130%2070%27%3E%3Cpath%20d%3D%27M5%2C40Q5%2C15%2025%2C10L75%2C10Q100%2C10%20115%2C25L120%2C40Q120%2C55%20110%2C58L10%2C58Q0%2C55%205%2C40Z%27%20fill%3D%27%2523F4A7B9%27/%3E%3Crect%20x%3D%2720%27%20y%3D%2710%27%20width%3D%2760%27%20height%3D%2720%27%20rx%3D%274%27%20fill%3D%27%2523F4A7B9%27/%3E%3C/svg%3E",
+      "formality_level": 1,
+      "season_tags": [
+        "spring",
+        "summer"
+      ],
+      "source": "mock",
+      "brand": "Nike"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 102,
+    "fields": {
+      "external_id": "shoes-022",
+      "gender": "female",
+      "name": "Белые кеды preppy",
+      "category": "shoes",
+      "color_hex": "#FFFFFF",
+      "style_tags": [
+        "preppy",
+        "casual"
+      ],
+      "price": "2790.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20130%2070%27%3E%3Cpath%20d%3D%27M5%2C40Q5%2C15%2025%2C10L75%2C10Q100%2C10%20115%2C25L120%2C40Q120%2C55%20110%2C58L10%2C58Q0%2C55%205%2C40Z%27%20fill%3D%27%2523FFFFFF%27/%3E%3Crect%20x%3D%2720%27%20y%3D%2710%27%20width%3D%2760%27%20height%3D%2720%27%20rx%3D%274%27%20fill%3D%27%2523FFFFFF%27/%3E%3C/svg%3E",
+      "formality_level": 2,
+      "season_tags": [
+        "spring",
+        "summer"
+      ],
+      "source": "mock",
+      "brand": "Converse"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 103,
+    "fields": {
+      "external_id": "shoes-023",
+      "gender": "female",
+      "name": "Чёрные ботинки dr martens",
+      "category": "shoes",
+      "color_hex": "#000000",
+      "style_tags": [
+        "streetwear",
+        "vintage"
+      ],
+      "price": "9990.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20130%2070%27%3E%3Cpath%20d%3D%27M5%2C40Q5%2C15%2025%2C10L75%2C10Q100%2C10%20115%2C25L120%2C40Q120%2C55%20110%2C58L10%2C58Q0%2C55%205%2C40Z%27%20fill%3D%27%2523000000%27/%3E%3Crect%20x%3D%2720%27%20y%3D%2710%27%20width%3D%2760%27%20height%3D%2720%27%20rx%3D%274%27%20fill%3D%27%2523000000%27/%3E%3C/svg%3E",
+      "formality_level": 2,
+      "season_tags": [
+        "autumn",
+        "winter"
+      ],
+      "source": "mock",
+      "brand": "Dr. Martens"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 104,
+    "fields": {
+      "external_id": "shoes-024",
+      "gender": "female",
+      "name": "Фиолетовые лоферы винтаж",
+      "category": "shoes",
+      "color_hex": "#7B5EA7",
+      "style_tags": [
+        "vintage",
+        "preppy"
+      ],
+      "price": "5990.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20130%2070%27%3E%3Cpath%20d%3D%27M5%2C40Q5%2C15%2025%2C10L75%2C10Q100%2C10%20115%2C25L120%2C40Q120%2C55%20110%2C58L10%2C58Q0%2C55%205%2C40Z%27%20fill%3D%27%25237B5EA7%27/%3E%3Crect%20x%3D%2720%27%20y%3D%2710%27%20width%3D%2760%27%20height%3D%2720%27%20rx%3D%274%27%20fill%3D%27%25237B5EA7%27/%3E%3C/svg%3E",
+      "formality_level": 3,
+      "season_tags": [
+        "spring",
+        "autumn"
+      ],
+      "source": "mock",
+      "brand": "Rouje"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 105,
+    "fields": {
+      "external_id": "shoes-025",
+      "gender": "female",
+      "name": "Мятные сандалии минималист",
+      "category": "shoes",
+      "color_hex": "#98D8C8",
+      "style_tags": [
+        "minimalist",
+        "boho"
+      ],
+      "price": "2490.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20130%2070%27%3E%3Cpath%20d%3D%27M5%2C40Q5%2C15%2025%2C10L75%2C10Q100%2C10%20115%2C25L120%2C40Q120%2C55%20110%2C58L10%2C58Q0%2C55%205%2C40Z%27%20fill%3D%27%252398D8C8%27/%3E%3Crect%20x%3D%2720%27%20y%3D%2710%27%20width%3D%2760%27%20height%3D%2720%27%20rx%3D%274%27%20fill%3D%27%252398D8C8%27/%3E%3C/svg%3E",
+      "formality_level": 1,
+      "season_tags": [
+        "summer"
+      ],
+      "source": "mock",
+      "brand": "COS"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 106,
+    "fields": {
+      "external_id": "shoes-026",
+      "gender": "female",
+      "name": "Чёрные туфли с ремешком",
+      "category": "shoes",
+      "color_hex": "#000000",
+      "style_tags": [
+        "classic",
+        "preppy"
+      ],
+      "price": "6490.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20130%2070%27%3E%3Cpath%20d%3D%27M5%2C40Q5%2C15%2025%2C10L75%2C10Q100%2C10%20115%2C25L120%2C40Q120%2C55%20110%2C58L10%2C58Q0%2C55%205%2C40Z%27%20fill%3D%27%2523000000%27/%3E%3Crect%20x%3D%2720%27%20y%3D%2710%27%20width%3D%2760%27%20height%3D%2720%27%20rx%3D%274%27%20fill%3D%27%2523000000%27/%3E%3C/svg%3E",
+      "formality_level": 4,
+      "season_tags": [
+        "spring",
+        "summer",
+        "autumn"
+      ],
+      "source": "mock",
+      "brand": "Mango"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 107,
+    "fields": {
+      "external_id": "shoes-027",
+      "gender": "female",
+      "name": "Молочные балетки классика",
+      "category": "shoes",
+      "color_hex": "#F5F5DC",
+      "style_tags": [
+        "classic",
+        "minimalist"
+      ],
+      "price": "3490.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20130%2070%27%3E%3Cpath%20d%3D%27M5%2C40Q5%2C15%2025%2C10L75%2C10Q100%2C10%20115%2C25L120%2C40Q120%2C55%20110%2C58L10%2C58Q0%2C55%205%2C40Z%27%20fill%3D%27%2523F5F5DC%27/%3E%3Crect%20x%3D%2720%27%20y%3D%2710%27%20width%3D%2760%27%20height%3D%2720%27%20rx%3D%274%27%20fill%3D%27%2523F5F5DC%27/%3E%3C/svg%3E",
+      "formality_level": 3,
+      "season_tags": [
+        "spring",
+        "summer"
+      ],
+      "source": "mock",
+      "brand": "Repetto"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 108,
+    "fields": {
+      "external_id": "shoes-028",
+      "gender": "female",
+      "name": "Синие сникеры streetwear",
+      "category": "shoes",
+      "color_hex": "#4169E1",
+      "style_tags": [
+        "streetwear",
+        "casual"
+      ],
+      "price": "4490.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20130%2070%27%3E%3Cpath%20d%3D%27M5%2C40Q5%2C15%2025%2C10L75%2C10Q100%2C10%20115%2C25L120%2C40Q120%2C55%20110%2C58L10%2C58Q0%2C55%205%2C40Z%27%20fill%3D%27%25234169E1%27/%3E%3Crect%20x%3D%2720%27%20y%3D%2710%27%20width%3D%2760%27%20height%3D%2720%27%20rx%3D%274%27%20fill%3D%27%25234169E1%27/%3E%3C/svg%3E",
+      "formality_level": 1,
+      "season_tags": [
+        "spring",
+        "summer"
+      ],
+      "source": "mock",
+      "brand": "New Balance"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 109,
+    "fields": {
+      "external_id": "shoes-029",
+      "gender": "female",
+      "name": "Красные лодочки на каблуке",
+      "category": "shoes",
+      "color_hex": "#C0392B",
+      "style_tags": [
+        "classic",
+        "vintage"
+      ],
+      "price": "7990.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20130%2070%27%3E%3Cpath%20d%3D%27M5%2C40Q5%2C15%2025%2C10L75%2C10Q100%2C10%20115%2C25L120%2C40Q120%2C55%20110%2C58L10%2C58Q0%2C55%205%2C40Z%27%20fill%3D%27%2523C0392B%27/%3E%3Crect%20x%3D%2720%27%20y%3D%2710%27%20width%3D%2760%27%20height%3D%2720%27%20rx%3D%274%27%20fill%3D%27%2523C0392B%27/%3E%3C/svg%3E",
+      "formality_level": 5,
+      "season_tags": [
+        "spring",
+        "autumn"
+      ],
+      "source": "mock",
+      "brand": "Zara"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 110,
+    "fields": {
+      "external_id": "shoes-030",
+      "gender": "female",
+      "name": "Бежевые ботфорты осенние",
+      "category": "shoes",
+      "color_hex": "#C8B89A",
+      "style_tags": [
+        "classic",
+        "boho"
+      ],
+      "price": "8990.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20130%2070%27%3E%3Cpath%20d%3D%27M5%2C40Q5%2C15%2025%2C10L75%2C10Q100%2C10%20115%2C25L120%2C40Q120%2C55%20110%2C58L10%2C58Q0%2C55%205%2C40Z%27%20fill%3D%27%2523C8B89A%27/%3E%3Crect%20x%3D%2720%27%20y%3D%2710%27%20width%3D%2760%27%20height%3D%2720%27%20rx%3D%274%27%20fill%3D%27%2523C8B89A%27/%3E%3C/svg%3E",
+      "formality_level": 3,
+      "season_tags": [
+        "autumn",
+        "winter"
+      ],
+      "source": "mock",
+      "brand": "Massimo Dutti"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 111,
+    "fields": {
+      "external_id": "shoes-031",
+      "gender": "unisex",
+      "name": "Белые кроссовки базовые",
+      "category": "shoes",
+      "color_hex": "#FFFFFF",
+      "style_tags": [
+        "casual",
+        "minimalist"
+      ],
+      "price": "3490.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20130%2070%27%3E%3Cpath%20d%3D%27M5%2C40Q5%2C15%2025%2C10L75%2C10Q100%2C10%20115%2C25L120%2C40Q120%2C55%20110%2C58L10%2C58Q0%2C55%205%2C40Z%27%20fill%3D%27%2523FFFFFF%27/%3E%3Crect%20x%3D%2720%27%20y%3D%2710%27%20width%3D%2760%27%20height%3D%2720%27%20rx%3D%274%27%20fill%3D%27%2523FFFFFF%27/%3E%3C/svg%3E",
+      "formality_level": 1,
+      "season_tags": [
+        "spring",
+        "summer",
+        "autumn"
+      ],
+      "source": "mock",
+      "brand": "Adidas"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 112,
+    "fields": {
+      "external_id": "shoes-032",
+      "gender": "unisex",
+      "name": "Чёрные кеды классика",
+      "category": "shoes",
+      "color_hex": "#000000",
+      "style_tags": [
+        "casual",
+        "streetwear"
+      ],
+      "price": "2990.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20130%2070%27%3E%3Cpath%20d%3D%27M5%2C40Q5%2C15%2025%2C10L75%2C10Q100%2C10%20115%2C25L120%2C40Q120%2C55%20110%2C58L10%2C58Q0%2C55%205%2C40Z%27%20fill%3D%27%2523000000%27/%3E%3Crect%20x%3D%2720%27%20y%3D%2710%27%20width%3D%2760%27%20height%3D%2720%27%20rx%3D%274%27%20fill%3D%27%2523000000%27/%3E%3C/svg%3E",
+      "formality_level": 1,
+      "season_tags": [
+        "spring",
+        "summer",
+        "autumn"
+      ],
+      "source": "mock",
+      "brand": "Converse"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 113,
+    "fields": {
+      "external_id": "shoes-033",
+      "gender": "unisex",
+      "name": "Серые кроссовки беговые",
+      "category": "shoes",
+      "color_hex": "#808080",
+      "style_tags": [
+        "sporty"
+      ],
+      "price": "5490.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20130%2070%27%3E%3Cpath%20d%3D%27M5%2C40Q5%2C15%2025%2C10L75%2C10Q100%2C10%20115%2C25L120%2C40Q120%2C55%20110%2C58L10%2C58Q0%2C55%205%2C40Z%27%20fill%3D%27%2523808080%27/%3E%3Crect%20x%3D%2720%27%20y%3D%2710%27%20width%3D%2760%27%20height%3D%2720%27%20rx%3D%274%27%20fill%3D%27%2523808080%27/%3E%3C/svg%3E",
+      "formality_level": 1,
+      "season_tags": [
+        "all-season"
+      ],
+      "source": "mock",
+      "brand": "New Balance"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 114,
+    "fields": {
+      "external_id": "shoes-034",
+      "gender": "unisex",
+      "name": "Чёрные ботинки зимние",
+      "category": "shoes",
+      "color_hex": "#000000",
+      "style_tags": [
+        "casual",
+        "minimalist"
+      ],
+      "price": "5990.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20130%2070%27%3E%3Cpath%20d%3D%27M5%2C40Q5%2C15%2025%2C10L75%2C10Q100%2C10%20115%2C25L120%2C40Q120%2C55%20110%2C58L10%2C58Q0%2C55%205%2C40Z%27%20fill%3D%27%2523000000%27/%3E%3Crect%20x%3D%2720%27%20y%3D%2710%27%20width%3D%2760%27%20height%3D%2720%27%20rx%3D%274%27%20fill%3D%27%2523000000%27/%3E%3C/svg%3E",
+      "formality_level": 2,
+      "season_tags": [
+        "winter"
+      ],
+      "source": "mock",
+      "brand": "UGG"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 115,
+    "fields": {
+      "external_id": "shoes-035",
+      "gender": "unisex",
+      "name": "Бежевые угги зимние",
+      "category": "shoes",
+      "color_hex": "#C8B89A",
+      "style_tags": [
+        "casual",
+        "boho"
+      ],
+      "price": "7490.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20130%2070%27%3E%3Cpath%20d%3D%27M5%2C40Q5%2C15%2025%2C10L75%2C10Q100%2C10%20115%2C25L120%2C40Q120%2C55%20110%2C58L10%2C58Q0%2C55%205%2C40Z%27%20fill%3D%27%2523C8B89A%27/%3E%3Crect%20x%3D%2720%27%20y%3D%2710%27%20width%3D%2760%27%20height%3D%2720%27%20rx%3D%274%27%20fill%3D%27%2523C8B89A%27/%3E%3C/svg%3E",
+      "formality_level": 1,
+      "season_tags": [
+        "winter"
+      ],
+      "source": "mock",
+      "brand": "UGG"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 116,
+    "fields": {
+      "external_id": "shoes-036",
+      "gender": "unisex",
+      "name": "Белые слипоны базовые",
+      "category": "shoes",
+      "color_hex": "#FFFFFF",
+      "style_tags": [
+        "minimalist",
+        "casual"
+      ],
+      "price": "2490.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20130%2070%27%3E%3Cpath%20d%3D%27M5%2C40Q5%2C15%2025%2C10L75%2C10Q100%2C10%20115%2C25L120%2C40Q120%2C55%20110%2C58L10%2C58Q0%2C55%205%2C40Z%27%20fill%3D%27%2523FFFFFF%27/%3E%3Crect%20x%3D%2720%27%20y%3D%2710%27%20width%3D%2760%27%20height%3D%2720%27%20rx%3D%274%27%20fill%3D%27%2523FFFFFF%27/%3E%3C/svg%3E",
+      "formality_level": 1,
+      "season_tags": [
+        "spring",
+        "summer"
+      ],
+      "source": "mock",
+      "brand": "Vans"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 117,
+    "fields": {
+      "external_id": "shoes-037",
+      "gender": "unisex",
+      "name": "Синие кеды парусиновые",
+      "category": "shoes",
+      "color_hex": "#1B4F72",
+      "style_tags": [
+        "casual",
+        "preppy"
+      ],
+      "price": "2290.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20130%2070%27%3E%3Cpath%20d%3D%27M5%2C40Q5%2C15%2025%2C10L75%2C10Q100%2C10%20115%2C25L120%2C40Q120%2C55%20110%2C58L10%2C58Q0%2C55%205%2C40Z%27%20fill%3D%27%25231B4F72%27/%3E%3Crect%20x%3D%2720%27%20y%3D%2710%27%20width%3D%2760%27%20height%3D%2720%27%20rx%3D%274%27%20fill%3D%27%25231B4F72%27/%3E%3C/svg%3E",
+      "formality_level": 2,
+      "season_tags": [
+        "spring",
+        "summer"
+      ],
+      "source": "mock",
+      "brand": "Converse"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 118,
+    "fields": {
+      "external_id": "shoes-038",
+      "gender": "unisex",
+      "name": "Чёрные кроссовки sporty",
+      "category": "shoes",
+      "color_hex": "#1A1A2E",
+      "style_tags": [
+        "sporty",
+        "streetwear"
+      ],
+      "price": "6490.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20130%2070%27%3E%3Cpath%20d%3D%27M5%2C40Q5%2C15%2025%2C10L75%2C10Q100%2C10%20115%2C25L120%2C40Q120%2C55%20110%2C58L10%2C58Q0%2C55%205%2C40Z%27%20fill%3D%27%25231A1A2E%27/%3E%3Crect%20x%3D%2720%27%20y%3D%2710%27%20width%3D%2760%27%20height%3D%2720%27%20rx%3D%274%27%20fill%3D%27%25231A1A2E%27/%3E%3C/svg%3E",
+      "formality_level": 1,
+      "season_tags": [
+        "all-season"
+      ],
+      "source": "mock",
+      "brand": "Nike"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 119,
+    "fields": {
+      "external_id": "shoes-039",
+      "gender": "unisex",
+      "name": "Оливковые ботинки осенние",
+      "category": "shoes",
+      "color_hex": "#4A5240",
+      "style_tags": [
+        "vintage",
+        "casual"
+      ],
+      "price": "4990.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20130%2070%27%3E%3Cpath%20d%3D%27M5%2C40Q5%2C15%2025%2C10L75%2C10Q100%2C10%20115%2C25L120%2C40Q120%2C55%20110%2C58L10%2C58Q0%2C55%205%2C40Z%27%20fill%3D%27%25234A5240%27/%3E%3Crect%20x%3D%2720%27%20y%3D%2710%27%20width%3D%2760%27%20height%3D%2720%27%20rx%3D%274%27%20fill%3D%27%25234A5240%27/%3E%3C/svg%3E",
+      "formality_level": 2,
+      "season_tags": [
+        "autumn",
+        "winter"
+      ],
+      "source": "mock",
+      "brand": "Timberland"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 120,
+    "fields": {
+      "external_id": "shoes-040",
+      "gender": "unisex",
+      "name": "Тёмно-синие кроссовки минималист",
+      "category": "shoes",
+      "color_hex": "#2E4057",
+      "style_tags": [
+        "minimalist",
+        "sporty"
+      ],
+      "price": "4290.00",
+      "image_url": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20130%2070%27%3E%3Cpath%20d%3D%27M5%2C40Q5%2C15%2025%2C10L75%2C10Q100%2C10%20115%2C25L120%2C40Q120%2C55%20110%2C58L10%2C58Q0%2C55%205%2C40Z%27%20fill%3D%27%25232E4057%27/%3E%3Crect%20x%3D%2720%27%20y%3D%2710%27%20width%3D%2760%27%20height%3D%2720%27%20rx%3D%274%27%20fill%3D%27%25232E4057%27/%3E%3C/svg%3E",
+      "formality_level": 1,
+      "season_tags": [
+        "spring",
+        "autumn"
+      ],
+      "source": "mock",
+      "brand": "Adidas"
+    }
+  }
+]

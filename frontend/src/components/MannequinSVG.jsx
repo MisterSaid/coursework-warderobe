@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { getClothingImage } from '../utils/clothingImage.js'
 
 function MannequinSVG({ gender = 'unisex', heightCm = 170, weightKg = 70, lockedSlots, activeSlot, onSlotClick, onSlotHover, outfit }) {
   // Validate inputs and provide defaults
@@ -41,14 +41,47 @@ function MannequinSVG({ gender = 'unisex', heightCm = 170, weightKg = 70, locked
     : `M ${100 - shoulderWidth/2} 78 L ${100 - waistWidth/2} 320 L ${100 + waistWidth/2} 320 L ${100 + shoulderWidth/2} 78 Z`
 
   const zones = [
-    { name: 'accessory', x: 75, y: 20, width: 50, height: 55, top: '8%' },
-    { name: 'top', x: 20, y: 70, width: 160, height: 190, top: '30%' },
-    { name: 'bottom', x: 30, y: 255, width: 140, height: 165, top: '58%' },
-    { name: 'shoes', x: 50, y: 415, width: 100, height: 75, top: '82%' },
+    { name: 'accessory', top: '8%' },
+    { name: 'top', top: '30%' },
+    { name: 'bottom', top: '58%' },
+    { name: 'shoes', top: '82%' },
   ]
 
+  const getOverlayFrame = (slot, item) => {
+    if (!item) return { x: 0, y: 0, width: 0, height: 0 }
+    const type = (item.name || '').toLowerCase()
+
+    switch (slot) {
+      case 'accessory':
+        if (type.includes('очки') || type.includes('sunglasses') || type.includes('glasses')) {
+          return { x: 55, y: 15, width: 90, height: 28 }
+        }
+        if (type.includes('шляпа') || type.includes('hat') || type.includes('cap') || type.includes('beanie')) {
+          return { x: 42, y: -4, width: 116, height: 40 }
+        }
+        if (type.includes('ремень') || type.includes('belt')) {
+          return { x: 20, y: 188, width: 160, height: 40 }
+        }
+        if (type.includes('сумка') || type.includes('bag') || type.includes('purse') || type.includes('backpack')) {
+          return { x: 60, y: 150, width: 72, height: 90 }
+        }
+        if (type.includes('часы') || type.includes('watch')) {
+          return { x: 80, y: 252, width: 30, height: 30 }
+        }
+        return { x: 75, y: 20, width: 50, height: 55 }
+      case 'top':
+        return { x: 18, y: 70, width: 164, height: 170 }
+      case 'bottom':
+        return { x: 32, y: 238, width: 136, height: 170 }
+      case 'shoes':
+        return { x: 42, y: 430, width: 116, height: 60 }
+      default:
+        return { x: 75, y: 20, width: 50, height: 55 }
+    }
+  }
+
   return (
-    <div className="relative w-full h-auto">
+    <div className="relative w-full max-w-[260px] mx-auto h-auto">
       {/* Left-side indicator for active/hovered slot */}
       {zones.map((zone) => (
         <div
@@ -87,7 +120,6 @@ function MannequinSVG({ gender = 'unisex', heightCm = 170, weightKg = 70, locked
         <g transform={`scale(1, ${scaleY})`}>
           {/* Silhouette */}
           <circle cx="100" cy="50" r="30" fill="#E8E0D5" stroke="#C8B89A" strokeWidth="1" />
-          <rect x="88" y="78" width="24" height="20" fill="#E8E0D5" stroke="#C8B89A" strokeWidth="1" />
           <path d={torsoPath} fill="#E8E0D5" stroke="#C8B89A" strokeWidth="1" />
           <rect x="60" y="100" width="20" height="120" fill="#E8E0D5" stroke="#C8B89A" strokeWidth="1" />
           <rect x="120" y="100" width="20" height="120" fill="#E8E0D5" stroke="#C8B89A" strokeWidth="1" />
@@ -96,46 +128,58 @@ function MannequinSVG({ gender = 'unisex', heightCm = 170, weightKg = 70, locked
         </g>
 
         {/* Clothing overlays */}
-        {outfit.top && (
-          <image
-            href={outfit.top.image_url}
-            x="20"
-            y="70"
-            width="160"
-            height="190"
-            preserveAspectRatio="xMidYMid meet"
-          />
-        )}
-        {outfit.bottom && (
-          <image
-            href={outfit.bottom.image_url}
-            x="30"
-            y="255"
-            width="140"
-            height="165"
-            preserveAspectRatio="xMidYMid meet"
-          />
-        )}
-        {outfit.shoes && (
-          <image
-            href={outfit.shoes.image_url}
-            x="50"
-            y="415"
-            width="100"
-            height="75"
-            preserveAspectRatio="xMidYMid meet"
-          />
-        )}
-        {outfit.accessory && (
-          <image
-            href={outfit.accessory.image_url}
-            x="75"
-            y="20"
-            width="50"
-            height="55"
-            preserveAspectRatio="xMidYMid meet"
-          />
-        )}
+        {outfit.top && (() => {
+          const frame = getOverlayFrame('top', outfit.top)
+          return (
+            <image
+              href={getClothingImage(outfit.top.name, outfit.top.color_hex)}
+              x={frame.x}
+              y={frame.y}
+              width={frame.width}
+              height={frame.height}
+              preserveAspectRatio="xMidYMid meet"
+            />
+          )
+        })()}
+        {outfit.bottom && (() => {
+          const frame = getOverlayFrame('bottom', outfit.bottom)
+          return (
+            <image
+              href={getClothingImage(outfit.bottom.name, outfit.bottom.color_hex)}
+              x={frame.x}
+              y={frame.y}
+              width={frame.width}
+              height={frame.height}
+              preserveAspectRatio="xMidYMid meet"
+            />
+          )
+        })()}
+        {outfit.shoes && (() => {
+          const frame = getOverlayFrame('shoes', outfit.shoes)
+          return (
+            <image
+              href={getClothingImage(outfit.shoes.name, outfit.shoes.color_hex)}
+              x={frame.x}
+              y={frame.y}
+              width={frame.width}
+              height={frame.height}
+              preserveAspectRatio="xMidYMid meet"
+            />
+          )
+        })()}
+        {outfit.accessory && (() => {
+          const frame = getOverlayFrame('accessory', outfit.accessory)
+          return (
+            <image
+              href={getClothingImage(outfit.accessory.name, outfit.accessory.color_hex)}
+              x={frame.x}
+              y={frame.y}
+              width={frame.width}
+              height={frame.height}
+              preserveAspectRatio="xMidYMid meet"
+            />
+          )
+        })()}
 
         {/* Interactive zones */}
         {zones.map((zone) => {

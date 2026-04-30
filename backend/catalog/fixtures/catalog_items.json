@@ -1,0 +1,1874 @@
+[
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 1,
+    "fields": {
+      "external_id": "top_1",
+      "gender": "unisex",
+      "name": "Black casual t-shirt",
+      "category": "top",
+      "color_hex": "#000000",
+      "style_tags": [
+        "casual",
+        "sporty"
+      ],
+      "price": 1200,
+      "image_url": "https://fakestoreapi.com/img/71-3HjGNDUL._AC_SY879._SX._UX._SY._UY_.jpg?item=1",
+      "formality_level": 1,
+      "season_tags": [
+        "all"
+      ],
+      "source": "mock",
+      "brand": "Mock Brand"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 2,
+    "fields": {
+      "external_id": "top_2",
+      "gender": "unisex",
+      "name": "White minimalist shirt",
+      "category": "top",
+      "color_hex": "#FFFFFF",
+      "style_tags": [
+        "classic",
+        "minimalist"
+      ],
+      "price": 1500,
+      "image_url": "https://fakestoreapi.com/img/71li-ujtlUL._AC_UX679_.jpg?item=2",
+      "formality_level": 2,
+      "season_tags": [
+        "spring",
+        "summer"
+      ],
+      "source": "mock",
+      "brand": "Mock Brand"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 3,
+    "fields": {
+      "external_id": "top_3",
+      "gender": "unisex",
+      "name": "Navy blue blazer",
+      "category": "top",
+      "color_hex": "#000080",
+      "style_tags": [
+        "streetwear",
+        "boho"
+      ],
+      "price": 5200,
+      "image_url": "https://fakestoreapi.com/img/51Y5NI-I5jL._AC_UX679_.jpg?item=3",
+      "formality_level": 5,
+      "season_tags": [
+        "autumn",
+        "winter"
+      ],
+      "source": "mock",
+      "brand": "Mock Brand"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 4,
+    "fields": {
+      "external_id": "top_4",
+      "gender": "unisex",
+      "name": "Gray hoodie sporty",
+      "category": "top",
+      "color_hex": "#808080",
+      "style_tags": [
+        "sporty",
+        "preppy"
+      ],
+      "price": 2100,
+      "image_url": "https://fakestoreapi.com/img/81fAZal24fL._AC_SR300,300_.jpg?item=4",
+      "formality_level": 1,
+      "season_tags": [
+        "summer"
+      ],
+      "source": "mock",
+      "brand": "Mock Brand"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 5,
+    "fields": {
+      "external_id": "top_5",
+      "gender": "unisex",
+      "name": "Red polo shirt",
+      "category": "top",
+      "color_hex": "#FF0000",
+      "style_tags": [
+        "minimalist",
+        "vintage"
+      ],
+      "price": 1800,
+      "image_url": "https://fakestoreapi.com/img/71z3kpMAYsL._AC_UY879_.jpg?item=5",
+      "formality_level": 2,
+      "season_tags": [
+        "winter"
+      ],
+      "source": "mock",
+      "brand": "Mock Brand"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 6,
+    "fields": {
+      "external_id": "top_6",
+      "gender": "unisex",
+      "name": "Beige linen shirt",
+      "category": "top",
+      "color_hex": "#F5F5DC",
+      "style_tags": [
+        "casual",
+        "y2k"
+      ],
+      "price": 2300,
+      "image_url": "https://fakestoreapi.com/img/51UDEzMJVpL._AC_UL640_FMwebp_QL65_.jpg?item=6",
+      "formality_level": 3,
+      "season_tags": [
+        "all"
+      ],
+      "source": "mock",
+      "brand": "Mock Brand"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 7,
+    "fields": {
+      "external_id": "top_7",
+      "gender": "unisex",
+      "name": "Purple streetwear tee",
+      "category": "top",
+      "color_hex": "#800080",
+      "style_tags": [
+        "classic",
+        "grunge"
+      ],
+      "price": 1400,
+      "image_url": "https://fakestoreapi.com/img/71-3HjGNDUL._AC_SY879._SX._UX._SY._UY_.jpg?item=7",
+      "formality_level": 1,
+      "season_tags": [
+        "spring",
+        "summer"
+      ],
+      "source": "mock",
+      "brand": "Mock Brand"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 8,
+    "fields": {
+      "external_id": "top_8",
+      "gender": "unisex",
+      "name": "White formal dress shirt",
+      "category": "top",
+      "color_hex": "#FFFFFF",
+      "style_tags": [
+        "streetwear",
+        "romantic"
+      ],
+      "price": 3500,
+      "image_url": "https://fakestoreapi.com/img/71li-ujtlUL._AC_UX679_.jpg?item=8",
+      "formality_level": 5,
+      "season_tags": [
+        "autumn",
+        "winter"
+      ],
+      "source": "mock",
+      "brand": "Mock Brand"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 9,
+    "fields": {
+      "external_id": "top_9",
+      "gender": "unisex",
+      "name": "Orange sports jacket",
+      "category": "top",
+      "color_hex": "#FFA500",
+      "style_tags": [
+        "sporty",
+        "smart-casual"
+      ],
+      "price": 2800,
+      "image_url": "https://fakestoreapi.com/img/51Y5NI-I5jL._AC_UX679_.jpg?item=9",
+      "formality_level": 2,
+      "season_tags": [
+        "summer"
+      ],
+      "source": "mock",
+      "brand": "Mock Brand"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 10,
+    "fields": {
+      "external_id": "top_10",
+      "gender": "unisex",
+      "name": "Khaki casual blazer",
+      "category": "top",
+      "color_hex": "#BDB76B",
+      "style_tags": [
+        "minimalist",
+        "casual"
+      ],
+      "price": 4200,
+      "image_url": "https://fakestoreapi.com/img/81fAZal24fL._AC_SR300,300_.jpg?item=10",
+      "formality_level": 4,
+      "season_tags": [
+        "winter"
+      ],
+      "source": "mock",
+      "brand": "Mock Brand"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 11,
+    "fields": {
+      "external_id": "top_11",
+      "gender": "unisex",
+      "name": "Teal button-up shirt",
+      "category": "top",
+      "color_hex": "#008080",
+      "style_tags": [
+        "casual",
+        "classic"
+      ],
+      "price": 1950,
+      "image_url": "https://fakestoreapi.com/img/71z3kpMAYsL._AC_UY879_.jpg?item=11",
+      "formality_level": 3,
+      "season_tags": [
+        "all"
+      ],
+      "source": "mock",
+      "brand": "Mock Brand"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 12,
+    "fields": {
+      "external_id": "top_12",
+      "gender": "unisex",
+      "name": "Black turtleneck",
+      "category": "top",
+      "color_hex": "#000000",
+      "style_tags": [
+        "classic",
+        "streetwear"
+      ],
+      "price": 2600,
+      "image_url": "https://fakestoreapi.com/img/51UDEzMJVpL._AC_UL640_FMwebp_QL65_.jpg?item=12",
+      "formality_level": 4,
+      "season_tags": [
+        "spring",
+        "summer"
+      ],
+      "source": "mock",
+      "brand": "Mock Brand"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 13,
+    "fields": {
+      "external_id": "top_13",
+      "gender": "unisex",
+      "name": "Pink crop top",
+      "category": "top",
+      "color_hex": "#FFC0CB",
+      "style_tags": [
+        "streetwear",
+        "sporty"
+      ],
+      "price": 1100,
+      "image_url": "https://fakestoreapi.com/img/71-3HjGNDUL._AC_SY879._SX._UX._SY._UY_.jpg?item=13",
+      "formality_level": 1,
+      "season_tags": [
+        "autumn",
+        "winter"
+      ],
+      "source": "mock",
+      "brand": "Mock Brand"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 14,
+    "fields": {
+      "external_id": "top_14",
+      "gender": "unisex",
+      "name": "Maroon cardigan",
+      "category": "top",
+      "color_hex": "#800000",
+      "style_tags": [
+        "sporty",
+        "minimalist"
+      ],
+      "price": 3200,
+      "image_url": "https://fakestoreapi.com/img/71li-ujtlUL._AC_UX679_.jpg?item=14",
+      "formality_level": 3,
+      "season_tags": [
+        "summer"
+      ],
+      "source": "mock",
+      "brand": "Mock Brand"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 15,
+    "fields": {
+      "external_id": "top_15",
+      "gender": "unisex",
+      "name": "Lime green tank top",
+      "category": "top",
+      "color_hex": "#00FF00",
+      "style_tags": [
+        "minimalist",
+        "boho"
+      ],
+      "price": 800,
+      "image_url": "https://fakestoreapi.com/img/51Y5NI-I5jL._AC_UX679_.jpg?item=15",
+      "formality_level": 1,
+      "season_tags": [
+        "winter"
+      ],
+      "source": "mock",
+      "brand": "Mock Brand"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 16,
+    "fields": {
+      "external_id": "top_16",
+      "gender": "unisex",
+      "name": "Charcoal sweater",
+      "category": "top",
+      "color_hex": "#36454F",
+      "style_tags": [
+        "casual",
+        "preppy"
+      ],
+      "price": 2400,
+      "image_url": "https://fakestoreapi.com/img/81fAZal24fL._AC_SR300,300_.jpg?item=16",
+      "formality_level": 2,
+      "season_tags": [
+        "all"
+      ],
+      "source": "mock",
+      "brand": "Mock Brand"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 17,
+    "fields": {
+      "external_id": "top_17",
+      "gender": "unisex",
+      "name": "Coral casual blouse",
+      "category": "top",
+      "color_hex": "#FF7F50",
+      "style_tags": [
+        "classic",
+        "vintage"
+      ],
+      "price": 1700,
+      "image_url": "https://fakestoreapi.com/img/71z3kpMAYsL._AC_UY879_.jpg?item=17",
+      "formality_level": 2,
+      "season_tags": [
+        "spring",
+        "summer"
+      ],
+      "source": "mock",
+      "brand": "Mock Brand"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 18,
+    "fields": {
+      "external_id": "top_18",
+      "gender": "unisex",
+      "name": "Indigo denim shirt",
+      "category": "top",
+      "color_hex": "#4B0082",
+      "style_tags": [
+        "streetwear",
+        "y2k"
+      ],
+      "price": 2200,
+      "image_url": "https://fakestoreapi.com/img/51UDEzMJVpL._AC_UL640_FMwebp_QL65_.jpg?item=18",
+      "formality_level": 2,
+      "season_tags": [
+        "autumn",
+        "winter"
+      ],
+      "source": "mock",
+      "brand": "Mock Brand"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 19,
+    "fields": {
+      "external_id": "top_19",
+      "gender": "unisex",
+      "name": "Cream silk blouse",
+      "category": "top",
+      "color_hex": "#FFFDD0",
+      "style_tags": [
+        "sporty",
+        "grunge"
+      ],
+      "price": 4800,
+      "image_url": "https://fakestoreapi.com/img/71-3HjGNDUL._AC_SY879._SX._UX._SY._UY_.jpg?item=19",
+      "formality_level": 4,
+      "season_tags": [
+        "summer"
+      ],
+      "source": "mock",
+      "brand": "Mock Brand"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 20,
+    "fields": {
+      "external_id": "top_20",
+      "gender": "unisex",
+      "name": "Army green cargo shirt",
+      "category": "top",
+      "color_hex": "#556B2F",
+      "style_tags": [
+        "minimalist",
+        "romantic"
+      ],
+      "price": 2000,
+      "image_url": "https://fakestoreapi.com/img/71li-ujtlUL._AC_UX679_.jpg?item=20",
+      "formality_level": 2,
+      "season_tags": [
+        "winter"
+      ],
+      "source": "mock",
+      "brand": "Mock Brand"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 21,
+    "fields": {
+      "external_id": "bottom_1",
+      "gender": "unisex",
+      "name": "Black slim jeans",
+      "category": "bottom",
+      "color_hex": "#000000",
+      "style_tags": [
+        "casual",
+        "smart-casual"
+      ],
+      "price": 3200,
+      "image_url": "https://fakestoreapi.com/img/71YXzeOuslL._AC_UY879_.jpg?item=21",
+      "formality_level": 2,
+      "season_tags": [
+        "all"
+      ],
+      "source": "mock",
+      "brand": "Mock Brand"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 22,
+    "fields": {
+      "external_id": "bottom_2",
+      "gender": "unisex",
+      "name": "Blue denim classic",
+      "category": "bottom",
+      "color_hex": "#0000CD",
+      "style_tags": [
+        "classic",
+        "casual"
+      ],
+      "price": 2800,
+      "image_url": "https://fakestoreapi.com/img/71li-ujtlUL._AC_UX679_.jpg?item=22",
+      "formality_level": 2,
+      "season_tags": [
+        "spring",
+        "summer"
+      ],
+      "source": "mock",
+      "brand": "Mock Brand"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 23,
+    "fields": {
+      "external_id": "bottom_3",
+      "gender": "unisex",
+      "name": "Gray dress pants",
+      "category": "bottom",
+      "color_hex": "#808080",
+      "style_tags": [
+        "streetwear",
+        "classic"
+      ],
+      "price": 4500,
+      "image_url": "https://fakestoreapi.com/img/61IBBVJvSDL._AC_SY879_.jpg?item=23",
+      "formality_level": 5,
+      "season_tags": [
+        "autumn",
+        "winter"
+      ],
+      "source": "mock",
+      "brand": "Mock Brand"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 24,
+    "fields": {
+      "external_id": "bottom_4",
+      "gender": "unisex",
+      "name": "White linen shorts",
+      "category": "bottom",
+      "color_hex": "#FFFFFF",
+      "style_tags": [
+        "sporty",
+        "streetwear"
+      ],
+      "price": 1800,
+      "image_url": "https://fakestoreapi.com/img/61pHAEJ4NML._AC_UX679_.jpg?item=24",
+      "formality_level": 1,
+      "season_tags": [
+        "summer"
+      ],
+      "source": "mock",
+      "brand": "Mock Brand"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 25,
+    "fields": {
+      "external_id": "bottom_5",
+      "gender": "unisex",
+      "name": "Khaki chinos",
+      "category": "bottom",
+      "color_hex": "#BDB76B",
+      "style_tags": [
+        "vintage",
+        "sporty"
+      ],
+      "price": 2900,
+      "image_url": "https://fakestoreapi.com/img/71HblAHs1xL._AC_UY879_-2.jpg?item=25",
+      "formality_level": 3,
+      "season_tags": [
+        "winter"
+      ],
+      "source": "mock",
+      "brand": "Mock Brand"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 26,
+    "fields": {
+      "external_id": "bottom_6",
+      "gender": "unisex",
+      "name": "Black leggings",
+      "category": "bottom",
+      "color_hex": "#000000",
+      "style_tags": [
+        "casual",
+        "minimalist"
+      ],
+      "price": 1400,
+      "image_url": "https://fakestoreapi.com/img/71YXzeOuslL._AC_UY879_.jpg?item=26",
+      "formality_level": 1,
+      "season_tags": [
+        "all"
+      ],
+      "source": "mock",
+      "brand": "Mock Brand"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 27,
+    "fields": {
+      "external_id": "bottom_7",
+      "gender": "unisex",
+      "name": "Navy formal trousers",
+      "category": "bottom",
+      "color_hex": "#000080",
+      "style_tags": [
+        "classic",
+        "boho"
+      ],
+      "price": 5000,
+      "image_url": "https://fakestoreapi.com/img/71li-ujtlUL._AC_UX679_.jpg?item=27",
+      "formality_level": 5,
+      "season_tags": [
+        "spring",
+        "summer"
+      ],
+      "source": "mock",
+      "brand": "Mock Brand"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 28,
+    "fields": {
+      "external_id": "bottom_8",
+      "gender": "unisex",
+      "name": "Red sports shorts",
+      "category": "bottom",
+      "color_hex": "#FF0000",
+      "style_tags": [
+        "streetwear",
+        "preppy"
+      ],
+      "price": 1200,
+      "image_url": "https://fakestoreapi.com/img/61IBBVJvSDL._AC_SY879_.jpg?item=28",
+      "formality_level": 1,
+      "season_tags": [
+        "autumn",
+        "winter"
+      ],
+      "source": "mock",
+      "brand": "Mock Brand"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 29,
+    "fields": {
+      "external_id": "bottom_9",
+      "gender": "unisex",
+      "name": "Olive cargo pants",
+      "category": "bottom",
+      "color_hex": "#808000",
+      "style_tags": [
+        "sporty",
+        "vintage"
+      ],
+      "price": 2400,
+      "image_url": "https://fakestoreapi.com/img/61pHAEJ4NML._AC_UX679_.jpg?item=29",
+      "formality_level": 2,
+      "season_tags": [
+        "summer"
+      ],
+      "source": "mock",
+      "brand": "Mock Brand"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 30,
+    "fields": {
+      "external_id": "bottom_10",
+      "gender": "unisex",
+      "name": "Beige summer pants",
+      "category": "bottom",
+      "color_hex": "#F5F5DC",
+      "style_tags": [
+        "vintage",
+        "y2k"
+      ],
+      "price": 2600,
+      "image_url": "https://fakestoreapi.com/img/71HblAHs1xL._AC_UY879_-2.jpg?item=30",
+      "formality_level": 2,
+      "season_tags": [
+        "winter"
+      ],
+      "source": "mock",
+      "brand": "Mock Brand"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 31,
+    "fields": {
+      "external_id": "bottom_11",
+      "gender": "unisex",
+      "name": "Purple joggers",
+      "category": "bottom",
+      "color_hex": "#800080",
+      "style_tags": [
+        "casual",
+        "grunge"
+      ],
+      "price": 2000,
+      "image_url": "https://fakestoreapi.com/img/71YXzeOuslL._AC_UY879_.jpg?item=31",
+      "formality_level": 1,
+      "season_tags": [
+        "all"
+      ],
+      "source": "mock",
+      "brand": "Mock Brand"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 32,
+    "fields": {
+      "external_id": "bottom_12",
+      "gender": "unisex",
+      "name": "Charcoal dress skirt",
+      "category": "bottom",
+      "color_hex": "#36454F",
+      "style_tags": [
+        "classic",
+        "romantic"
+      ],
+      "price": 3600,
+      "image_url": "https://fakestoreapi.com/img/71li-ujtlUL._AC_UX679_.jpg?item=32",
+      "formality_level": 4,
+      "season_tags": [
+        "spring",
+        "summer"
+      ],
+      "source": "mock",
+      "brand": "Mock Brand"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 33,
+    "fields": {
+      "external_id": "bottom_13",
+      "gender": "unisex",
+      "name": "Teal casual pants",
+      "category": "bottom",
+      "color_hex": "#008080",
+      "style_tags": [
+        "streetwear",
+        "smart-casual"
+      ],
+      "price": 2300,
+      "image_url": "https://fakestoreapi.com/img/61IBBVJvSDL._AC_SY879_.jpg?item=33",
+      "formality_level": 2,
+      "season_tags": [
+        "autumn",
+        "winter"
+      ],
+      "source": "mock",
+      "brand": "Mock Brand"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 34,
+    "fields": {
+      "external_id": "bottom_14",
+      "gender": "unisex",
+      "name": "Indigo skinny jeans",
+      "category": "bottom",
+      "color_hex": "#4B0082",
+      "style_tags": [
+        "sporty",
+        "casual"
+      ],
+      "price": 3100,
+      "image_url": "https://fakestoreapi.com/img/61pHAEJ4NML._AC_UX679_.jpg?item=34",
+      "formality_level": 2,
+      "season_tags": [
+        "summer"
+      ],
+      "source": "mock",
+      "brand": "Mock Brand"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 35,
+    "fields": {
+      "external_id": "bottom_15",
+      "gender": "unisex",
+      "name": "Cream linen shorts",
+      "category": "bottom",
+      "color_hex": "#FFFDD0",
+      "style_tags": [
+        "vintage",
+        "classic"
+      ],
+      "price": 2100,
+      "image_url": "https://fakestoreapi.com/img/71HblAHs1xL._AC_UY879_-2.jpg?item=35",
+      "formality_level": 1,
+      "season_tags": [
+        "winter"
+      ],
+      "source": "mock",
+      "brand": "Mock Brand"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 36,
+    "fields": {
+      "external_id": "bottom_16",
+      "gender": "unisex",
+      "name": "Black sweatpants",
+      "category": "bottom",
+      "color_hex": "#000000",
+      "style_tags": [
+        "casual",
+        "streetwear"
+      ],
+      "price": 1900,
+      "image_url": "https://fakestoreapi.com/img/71YXzeOuslL._AC_UY879_.jpg?item=36",
+      "formality_level": 1,
+      "season_tags": [
+        "all"
+      ],
+      "source": "mock",
+      "brand": "Mock Brand"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 37,
+    "fields": {
+      "external_id": "bottom_17",
+      "gender": "unisex",
+      "name": "Maroon casual trousers",
+      "category": "bottom",
+      "color_hex": "#800000",
+      "style_tags": [
+        "classic",
+        "sporty"
+      ],
+      "price": 2700,
+      "image_url": "https://fakestoreapi.com/img/71li-ujtlUL._AC_UX679_.jpg?item=37",
+      "formality_level": 2,
+      "season_tags": [
+        "spring",
+        "summer"
+      ],
+      "source": "mock",
+      "brand": "Mock Brand"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 38,
+    "fields": {
+      "external_id": "bottom_18",
+      "gender": "unisex",
+      "name": "Army green shorts",
+      "category": "bottom",
+      "color_hex": "#556B2F",
+      "style_tags": [
+        "streetwear",
+        "minimalist"
+      ],
+      "price": 1600,
+      "image_url": "https://fakestoreapi.com/img/61IBBVJvSDL._AC_SY879_.jpg?item=38",
+      "formality_level": 1,
+      "season_tags": [
+        "autumn",
+        "winter"
+      ],
+      "source": "mock",
+      "brand": "Mock Brand"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 39,
+    "fields": {
+      "external_id": "bottom_19",
+      "gender": "unisex",
+      "name": "Gray wool trousers",
+      "category": "bottom",
+      "color_hex": "#A9A9A9",
+      "style_tags": [
+        "sporty",
+        "boho"
+      ],
+      "price": 4800,
+      "image_url": "https://fakestoreapi.com/img/61pHAEJ4NML._AC_UX679_.jpg?item=39",
+      "formality_level": 5,
+      "season_tags": [
+        "summer"
+      ],
+      "source": "mock",
+      "brand": "Mock Brand"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 40,
+    "fields": {
+      "external_id": "bottom_20",
+      "gender": "unisex",
+      "name": "Coral mini skirt",
+      "category": "bottom",
+      "color_hex": "#FF7F50",
+      "style_tags": [
+        "vintage",
+        "preppy"
+      ],
+      "price": 1500,
+      "image_url": "https://fakestoreapi.com/img/71HblAHs1xL._AC_UY879_-2.jpg?item=40",
+      "formality_level": 1,
+      "season_tags": [
+        "winter"
+      ],
+      "source": "mock",
+      "brand": "Mock Brand"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 41,
+    "fields": {
+      "external_id": "shoes_1",
+      "gender": "unisex",
+      "name": "Black leather sneakers",
+      "category": "shoes",
+      "color_hex": "#000000",
+      "style_tags": [
+        "casual",
+        "vintage"
+      ],
+      "price": 5200,
+      "image_url": "https://fakestoreapi.com/img/71pWzhdJNwL._AC_UL640_FMwebp_QL65_.jpg?item=41",
+      "formality_level": 2,
+      "season_tags": [
+        "all"
+      ],
+      "source": "mock",
+      "brand": "Mock Brand"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 42,
+    "fields": {
+      "external_id": "shoes_2",
+      "gender": "unisex",
+      "name": "White canvas shoes",
+      "category": "shoes",
+      "color_hex": "#FFFFFF",
+      "style_tags": [
+        "classic",
+        "y2k"
+      ],
+      "price": 2800,
+      "image_url": "https://fakestoreapi.com/img/61IBBVJvSDL._AC_SY879_.jpg?item=42",
+      "formality_level": 1,
+      "season_tags": [
+        "spring",
+        "summer"
+      ],
+      "source": "mock",
+      "brand": "Mock Brand"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 43,
+    "fields": {
+      "external_id": "shoes_3",
+      "gender": "unisex",
+      "name": "Brown oxford shoes",
+      "category": "shoes",
+      "color_hex": "#8B4513",
+      "style_tags": [
+        "streetwear",
+        "grunge"
+      ],
+      "price": 8500,
+      "image_url": "https://fakestoreapi.com/img/71kEqp3aZaL._AC_UL640_FMwebp_QL65_.jpg?item=43",
+      "formality_level": 5,
+      "season_tags": [
+        "autumn",
+        "winter"
+      ],
+      "source": "mock",
+      "brand": "Mock Brand"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 44,
+    "fields": {
+      "external_id": "shoes_4",
+      "gender": "unisex",
+      "name": "Gray running shoes",
+      "category": "shoes",
+      "color_hex": "#808080",
+      "style_tags": [
+        "sporty",
+        "romantic"
+      ],
+      "price": 6200,
+      "image_url": "https://fakestoreapi.com/img/71pWzhdJNwL._AC_UL640_FMwebp_QL65_.jpg?item=44",
+      "formality_level": 1,
+      "season_tags": [
+        "summer"
+      ],
+      "source": "mock",
+      "brand": "Mock Brand"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 45,
+    "fields": {
+      "external_id": "shoes_5",
+      "gender": "unisex",
+      "name": "Red casual loafers",
+      "category": "shoes",
+      "color_hex": "#FF0000",
+      "style_tags": [
+        "preppy",
+        "smart-casual"
+      ],
+      "price": 4500,
+      "image_url": "https://fakestoreapi.com/img/61IBBVJvSDL._AC_SY879_.jpg?item=45",
+      "formality_level": 3,
+      "season_tags": [
+        "winter"
+      ],
+      "source": "mock",
+      "brand": "Mock Brand"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 46,
+    "fields": {
+      "external_id": "shoes_6",
+      "gender": "unisex",
+      "name": "Black pumps heels",
+      "category": "shoes",
+      "color_hex": "#000000",
+      "style_tags": [
+        "casual",
+        "streetwear"
+      ],
+      "price": 7200,
+      "image_url": "https://fakestoreapi.com/img/71kEqp3aZaL._AC_UL640_FMwebp_QL65_.jpg?item=46",
+      "formality_level": 4,
+      "season_tags": [
+        "all"
+      ],
+      "source": "mock",
+      "brand": "Mock Brand"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 47,
+    "fields": {
+      "external_id": "shoes_7",
+      "gender": "unisex",
+      "name": "Navy slip-ons",
+      "category": "shoes",
+      "color_hex": "#000080",
+      "style_tags": [
+        "classic",
+        "sporty"
+      ],
+      "price": 3800,
+      "image_url": "https://fakestoreapi.com/img/71pWzhdJNwL._AC_UL640_FMwebp_QL65_.jpg?item=47",
+      "formality_level": 2,
+      "season_tags": [
+        "spring",
+        "summer"
+      ],
+      "source": "mock",
+      "brand": "Mock Brand"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 48,
+    "fields": {
+      "external_id": "shoes_8",
+      "gender": "unisex",
+      "name": "Pink sports sneakers",
+      "category": "shoes",
+      "color_hex": "#FFC0CB",
+      "style_tags": [
+        "streetwear",
+        "minimalist"
+      ],
+      "price": 5800,
+      "image_url": "https://fakestoreapi.com/img/61IBBVJvSDL._AC_SY879_.jpg?item=48",
+      "formality_level": 1,
+      "season_tags": [
+        "autumn",
+        "winter"
+      ],
+      "source": "mock",
+      "brand": "Mock Brand"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 49,
+    "fields": {
+      "external_id": "shoes_9",
+      "gender": "unisex",
+      "name": "Olive hiking boots",
+      "category": "shoes",
+      "color_hex": "#808000",
+      "style_tags": [
+        "sporty",
+        "boho"
+      ],
+      "price": 7500,
+      "image_url": "https://fakestoreapi.com/img/71kEqp3aZaL._AC_UL640_FMwebp_QL65_.jpg?item=49",
+      "formality_level": 2,
+      "season_tags": [
+        "summer"
+      ],
+      "source": "mock",
+      "brand": "Mock Brand"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 50,
+    "fields": {
+      "external_id": "shoes_10",
+      "gender": "unisex",
+      "name": "Beige desert boots",
+      "category": "shoes",
+      "color_hex": "#F5F5DC",
+      "style_tags": [
+        "preppy",
+        "minimalist"
+      ],
+      "price": 5500,
+      "image_url": "https://fakestoreapi.com/img/71pWzhdJNwL._AC_UL640_FMwebp_QL65_.jpg?item=50",
+      "formality_level": 2,
+      "season_tags": [
+        "winter"
+      ],
+      "source": "mock",
+      "brand": "Mock Brand"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 51,
+    "fields": {
+      "external_id": "shoes_11",
+      "gender": "unisex",
+      "name": "Purple platform shoes",
+      "category": "shoes",
+      "color_hex": "#800080",
+      "style_tags": [
+        "casual",
+        "boho"
+      ],
+      "price": 4200,
+      "image_url": "https://fakestoreapi.com/img/61IBBVJvSDL._AC_SY879_.jpg?item=51",
+      "formality_level": 2,
+      "season_tags": [
+        "all"
+      ],
+      "source": "mock",
+      "brand": "Mock Brand"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 52,
+    "fields": {
+      "external_id": "shoes_12",
+      "gender": "unisex",
+      "name": "Charcoal dress shoes",
+      "category": "shoes",
+      "color_hex": "#36454F",
+      "style_tags": [
+        "classic",
+        "preppy"
+      ],
+      "price": 8800,
+      "image_url": "https://fakestoreapi.com/img/71kEqp3aZaL._AC_UL640_FMwebp_QL65_.jpg?item=52",
+      "formality_level": 5,
+      "season_tags": [
+        "spring",
+        "summer"
+      ],
+      "source": "mock",
+      "brand": "Mock Brand"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 53,
+    "fields": {
+      "external_id": "shoes_13",
+      "gender": "unisex",
+      "name": "Teal casual sandals",
+      "category": "shoes",
+      "color_hex": "#008080",
+      "style_tags": [
+        "streetwear",
+        "vintage"
+      ],
+      "price": 2100,
+      "image_url": "https://fakestoreapi.com/img/71pWzhdJNwL._AC_UL640_FMwebp_QL65_.jpg?item=53",
+      "formality_level": 1,
+      "season_tags": [
+        "autumn",
+        "winter"
+      ],
+      "source": "mock",
+      "brand": "Mock Brand"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 54,
+    "fields": {
+      "external_id": "shoes_14",
+      "gender": "unisex",
+      "name": "Indigo leather boots",
+      "category": "shoes",
+      "color_hex": "#4B0082",
+      "style_tags": [
+        "sporty",
+        "y2k"
+      ],
+      "price": 9200,
+      "image_url": "https://fakestoreapi.com/img/61IBBVJvSDL._AC_SY879_.jpg?item=54",
+      "formality_level": 2,
+      "season_tags": [
+        "summer"
+      ],
+      "source": "mock",
+      "brand": "Mock Brand"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 55,
+    "fields": {
+      "external_id": "shoes_15",
+      "gender": "unisex",
+      "name": "Cream ballet flats",
+      "category": "shoes",
+      "color_hex": "#FFFDD0",
+      "style_tags": [
+        "preppy",
+        "grunge"
+      ],
+      "price": 3900,
+      "image_url": "https://fakestoreapi.com/img/71kEqp3aZaL._AC_UL640_FMwebp_QL65_.jpg?item=55",
+      "formality_level": 2,
+      "season_tags": [
+        "winter"
+      ],
+      "source": "mock",
+      "brand": "Mock Brand"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 56,
+    "fields": {
+      "external_id": "shoes_16",
+      "gender": "unisex",
+      "name": "Black doc martens",
+      "category": "shoes",
+      "color_hex": "#000000",
+      "style_tags": [
+        "casual",
+        "romantic"
+      ],
+      "price": 6500,
+      "image_url": "https://fakestoreapi.com/img/71pWzhdJNwL._AC_UL640_FMwebp_QL65_.jpg?item=56",
+      "formality_level": 2,
+      "season_tags": [
+        "all"
+      ],
+      "source": "mock",
+      "brand": "Mock Brand"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 57,
+    "fields": {
+      "external_id": "shoes_17",
+      "gender": "unisex",
+      "name": "Maroon dress flats",
+      "category": "shoes",
+      "color_hex": "#800000",
+      "style_tags": [
+        "classic",
+        "smart-casual"
+      ],
+      "price": 4800,
+      "image_url": "https://fakestoreapi.com/img/61IBBVJvSDL._AC_SY879_.jpg?item=57",
+      "formality_level": 3,
+      "season_tags": [
+        "spring",
+        "summer"
+      ],
+      "source": "mock",
+      "brand": "Mock Brand"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 58,
+    "fields": {
+      "external_id": "shoes_18",
+      "gender": "unisex",
+      "name": "Army green sneakers",
+      "category": "shoes",
+      "color_hex": "#556B2F",
+      "style_tags": [
+        "streetwear",
+        "casual"
+      ],
+      "price": 4900,
+      "image_url": "https://fakestoreapi.com/img/71kEqp3aZaL._AC_UL640_FMwebp_QL65_.jpg?item=58",
+      "formality_level": 1,
+      "season_tags": [
+        "autumn",
+        "winter"
+      ],
+      "source": "mock",
+      "brand": "Mock Brand"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 59,
+    "fields": {
+      "external_id": "shoes_19",
+      "gender": "unisex",
+      "name": "Gray formal loafers",
+      "category": "shoes",
+      "color_hex": "#A9A9A9",
+      "style_tags": [
+        "sporty",
+        "classic"
+      ],
+      "price": 7800,
+      "image_url": "https://fakestoreapi.com/img/71pWzhdJNwL._AC_UL640_FMwebp_QL65_.jpg?item=59",
+      "formality_level": 4,
+      "season_tags": [
+        "summer"
+      ],
+      "source": "mock",
+      "brand": "Mock Brand"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 60,
+    "fields": {
+      "external_id": "shoes_20",
+      "gender": "unisex",
+      "name": "Coral beach sandals",
+      "category": "shoes",
+      "color_hex": "#FF7F50",
+      "style_tags": [
+        "preppy",
+        "streetwear"
+      ],
+      "price": 1200,
+      "image_url": "https://fakestoreapi.com/img/61IBBVJvSDL._AC_SY879_.jpg?item=60",
+      "formality_level": 1,
+      "season_tags": [
+        "winter"
+      ],
+      "source": "mock",
+      "brand": "Mock Brand"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 61,
+    "fields": {
+      "external_id": "accessory_1",
+      "gender": "unisex",
+      "name": "Black leather belt",
+      "category": "accessory",
+      "color_hex": "#000000",
+      "style_tags": [
+        "casual",
+        "sporty"
+      ],
+      "price": 1500,
+      "image_url": "https://fakestoreapi.com/img/71HblAHs1xL._AC_UY879_-2.jpg?item=61",
+      "formality_level": 3,
+      "season_tags": [
+        "all"
+      ],
+      "source": "mock",
+      "brand": "Mock Brand"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 62,
+    "fields": {
+      "external_id": "accessory_2",
+      "gender": "unisex",
+      "name": "White baseball cap",
+      "category": "accessory",
+      "color_hex": "#FFFFFF",
+      "style_tags": [
+        "classic",
+        "minimalist"
+      ],
+      "price": 800,
+      "image_url": "https://fakestoreapi.com/img/61pHAEJ4NML._AC_UX679_.jpg?item=62",
+      "formality_level": 1,
+      "season_tags": [
+        "spring",
+        "summer"
+      ],
+      "source": "mock",
+      "brand": "Mock Brand"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 63,
+    "fields": {
+      "external_id": "accessory_3",
+      "gender": "unisex",
+      "name": "Gray wool scarf",
+      "category": "accessory",
+      "color_hex": "#808080",
+      "style_tags": [
+        "streetwear",
+        "boho"
+      ],
+      "price": 2200,
+      "image_url": "https://fakestoreapi.com/img/51UDEzMJVpL._AC_UL640_FMwebp_QL65_.jpg?item=63",
+      "formality_level": 2,
+      "season_tags": [
+        "autumn",
+        "winter"
+      ],
+      "source": "mock",
+      "brand": "Mock Brand"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 64,
+    "fields": {
+      "external_id": "accessory_4",
+      "gender": "unisex",
+      "name": "Red silk tie",
+      "category": "accessory",
+      "color_hex": "#FF0000",
+      "style_tags": [
+        "minimalist",
+        "preppy"
+      ],
+      "price": 2800,
+      "image_url": "https://fakestoreapi.com/img/71HblAHs1xL._AC_UY879_-2.jpg?item=64",
+      "formality_level": 5,
+      "season_tags": [
+        "summer"
+      ],
+      "source": "mock",
+      "brand": "Mock Brand"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 65,
+    "fields": {
+      "external_id": "accessory_5",
+      "gender": "unisex",
+      "name": "Navy beanie",
+      "category": "accessory",
+      "color_hex": "#000080",
+      "style_tags": [
+        "boho",
+        "vintage"
+      ],
+      "price": 1200,
+      "image_url": "https://fakestoreapi.com/img/61pHAEJ4NML._AC_UX679_.jpg?item=65",
+      "formality_level": 1,
+      "season_tags": [
+        "winter"
+      ],
+      "source": "mock",
+      "brand": "Mock Brand"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 66,
+    "fields": {
+      "external_id": "accessory_6",
+      "gender": "unisex",
+      "name": "Black sunglasses",
+      "category": "accessory",
+      "color_hex": "#000000",
+      "style_tags": [
+        "casual",
+        "y2k"
+      ],
+      "price": 3200,
+      "image_url": "https://fakestoreapi.com/img/51UDEzMJVpL._AC_UL640_FMwebp_QL65_.jpg?item=66",
+      "formality_level": 2,
+      "season_tags": [
+        "all"
+      ],
+      "source": "mock",
+      "brand": "Mock Brand"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 67,
+    "fields": {
+      "external_id": "accessory_7",
+      "gender": "unisex",
+      "name": "Brown leather watch",
+      "category": "accessory",
+      "color_hex": "#8B4513",
+      "style_tags": [
+        "classic",
+        "grunge"
+      ],
+      "price": 4500,
+      "image_url": "https://fakestoreapi.com/img/71HblAHs1xL._AC_UY879_-2.jpg?item=67",
+      "formality_level": 3,
+      "season_tags": [
+        "spring",
+        "summer"
+      ],
+      "source": "mock",
+      "brand": "Mock Brand"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 68,
+    "fields": {
+      "external_id": "accessory_8",
+      "gender": "unisex",
+      "name": "Pink crossbody bag",
+      "category": "accessory",
+      "color_hex": "#FFC0CB",
+      "style_tags": [
+        "streetwear",
+        "romantic"
+      ],
+      "price": 2600,
+      "image_url": "https://fakestoreapi.com/img/61pHAEJ4NML._AC_UX679_.jpg?item=68",
+      "formality_level": 2,
+      "season_tags": [
+        "autumn",
+        "winter"
+      ],
+      "source": "mock",
+      "brand": "Mock Brand"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 69,
+    "fields": {
+      "external_id": "accessory_9",
+      "gender": "unisex",
+      "name": "Olive canvas backpack",
+      "category": "accessory",
+      "color_hex": "#808000",
+      "style_tags": [
+        "minimalist",
+        "smart-casual"
+      ],
+      "price": 3100,
+      "image_url": "https://fakestoreapi.com/img/51UDEzMJVpL._AC_UL640_FMwebp_QL65_.jpg?item=69",
+      "formality_level": 1,
+      "season_tags": [
+        "summer"
+      ],
+      "source": "mock",
+      "brand": "Mock Brand"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 70,
+    "fields": {
+      "external_id": "accessory_10",
+      "gender": "unisex",
+      "name": "Beige sun hat",
+      "category": "accessory",
+      "color_hex": "#F5F5DC",
+      "style_tags": [
+        "boho",
+        "casual"
+      ],
+      "price": 1800,
+      "image_url": "https://fakestoreapi.com/img/71HblAHs1xL._AC_UY879_-2.jpg?item=70",
+      "formality_level": 1,
+      "season_tags": [
+        "winter"
+      ],
+      "source": "mock",
+      "brand": "Mock Brand"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 71,
+    "fields": {
+      "external_id": "accessory_11",
+      "gender": "unisex",
+      "name": "Purple scarf",
+      "category": "accessory",
+      "color_hex": "#800080",
+      "style_tags": [
+        "casual",
+        "classic"
+      ],
+      "price": 2000,
+      "image_url": "https://fakestoreapi.com/img/61pHAEJ4NML._AC_UX679_.jpg?item=71",
+      "formality_level": 2,
+      "season_tags": [
+        "all"
+      ],
+      "source": "mock",
+      "brand": "Mock Brand"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 72,
+    "fields": {
+      "external_id": "accessory_12",
+      "gender": "unisex",
+      "name": "Charcoal fedora hat",
+      "category": "accessory",
+      "color_hex": "#36454F",
+      "style_tags": [
+        "classic",
+        "streetwear"
+      ],
+      "price": 2400,
+      "image_url": "https://fakestoreapi.com/img/51UDEzMJVpL._AC_UL640_FMwebp_QL65_.jpg?item=72",
+      "formality_level": 3,
+      "season_tags": [
+        "spring",
+        "summer"
+      ],
+      "source": "mock",
+      "brand": "Mock Brand"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 73,
+    "fields": {
+      "external_id": "accessory_13",
+      "gender": "unisex",
+      "name": "Teal leather gloves",
+      "category": "accessory",
+      "color_hex": "#008080",
+      "style_tags": [
+        "streetwear",
+        "sporty"
+      ],
+      "price": 1900,
+      "image_url": "https://fakestoreapi.com/img/71HblAHs1xL._AC_UY879_-2.jpg?item=73",
+      "formality_level": 2,
+      "season_tags": [
+        "autumn",
+        "winter"
+      ],
+      "source": "mock",
+      "brand": "Mock Brand"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 74,
+    "fields": {
+      "external_id": "accessory_14",
+      "gender": "unisex",
+      "name": "Indigo baseball cap",
+      "category": "accessory",
+      "color_hex": "#4B0082",
+      "style_tags": [
+        "minimalist",
+        "preppy"
+      ],
+      "price": 950,
+      "image_url": "https://fakestoreapi.com/img/61pHAEJ4NML._AC_UX679_.jpg?item=74",
+      "formality_level": 1,
+      "season_tags": [
+        "summer"
+      ],
+      "source": "mock",
+      "brand": "Mock Brand"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 75,
+    "fields": {
+      "external_id": "accessory_15",
+      "gender": "unisex",
+      "name": "Cream silk scarf",
+      "category": "accessory",
+      "color_hex": "#FFFDD0",
+      "style_tags": [
+        "boho",
+        "vintage"
+      ],
+      "price": 3800,
+      "image_url": "https://fakestoreapi.com/img/51UDEzMJVpL._AC_UL640_FMwebp_QL65_.jpg?item=75",
+      "formality_level": 4,
+      "season_tags": [
+        "winter"
+      ],
+      "source": "mock",
+      "brand": "Mock Brand"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 76,
+    "fields": {
+      "external_id": "accessory_16",
+      "gender": "unisex",
+      "name": "Black leather gloves",
+      "category": "accessory",
+      "color_hex": "#000000",
+      "style_tags": [
+        "casual",
+        "preppy"
+      ],
+      "price": 2200,
+      "image_url": "https://fakestoreapi.com/img/71HblAHs1xL._AC_UY879_-2.jpg?item=76",
+      "formality_level": 3,
+      "season_tags": [
+        "all"
+      ],
+      "source": "mock",
+      "brand": "Mock Brand"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 77,
+    "fields": {
+      "external_id": "accessory_17",
+      "gender": "unisex",
+      "name": "Maroon tie",
+      "category": "accessory",
+      "color_hex": "#800000",
+      "style_tags": [
+        "classic",
+        "vintage"
+      ],
+      "price": 2600,
+      "image_url": "https://fakestoreapi.com/img/61pHAEJ4NML._AC_UX679_.jpg?item=77",
+      "formality_level": 5,
+      "season_tags": [
+        "spring",
+        "summer"
+      ],
+      "source": "mock",
+      "brand": "Mock Brand"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 78,
+    "fields": {
+      "external_id": "accessory_18",
+      "gender": "unisex",
+      "name": "Army green messenger bag",
+      "category": "accessory",
+      "color_hex": "#556B2F",
+      "style_tags": [
+        "streetwear",
+        "y2k"
+      ],
+      "price": 3500,
+      "image_url": "https://fakestoreapi.com/img/51UDEzMJVpL._AC_UL640_FMwebp_QL65_.jpg?item=78",
+      "formality_level": 1,
+      "season_tags": [
+        "autumn",
+        "winter"
+      ],
+      "source": "mock",
+      "brand": "Mock Brand"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 79,
+    "fields": {
+      "external_id": "accessory_19",
+      "gender": "unisex",
+      "name": "Gray wool hat",
+      "category": "accessory",
+      "color_hex": "#A9A9A9",
+      "style_tags": [
+        "minimalist",
+        "grunge"
+      ],
+      "price": 1400,
+      "image_url": "https://fakestoreapi.com/img/71HblAHs1xL._AC_UY879_-2.jpg?item=79",
+      "formality_level": 2,
+      "season_tags": [
+        "summer"
+      ],
+      "source": "mock",
+      "brand": "Mock Brand"
+    }
+  },
+  {
+    "model": "catalog.cachedcatalogitem",
+    "pk": 80,
+    "fields": {
+      "external_id": "accessory_20",
+      "gender": "unisex",
+      "name": "Coral beach bag",
+      "category": "accessory",
+      "color_hex": "#FF7F50",
+      "style_tags": [
+        "boho",
+        "romantic"
+      ],
+      "price": 1600,
+      "image_url": "https://fakestoreapi.com/img/61pHAEJ4NML._AC_UX679_.jpg?item=80",
+      "formality_level": 1,
+      "season_tags": [
+        "winter"
+      ],
+      "source": "mock",
+      "brand": "Mock Brand"
+    }
+  }
+]

@@ -1,16 +1,12 @@
-import hashlib
 import json
 import logging
-import time
-from concurrent.futures import ThreadPoolExecutor, as_completed
 from decimal import Decimal
 from typing import List
 from django.core.cache import cache
+from django.db import models
 
+from .models import CachedCatalogItem
 from .providers.base import CatalogItem
-from .providers.wildberries import WildberriesAdapter
-from .providers.asos import ASOSAdapter
-from .providers.mock import MockAdapter
 
 
 logger = logging.getLogger(__name__)
@@ -28,12 +24,10 @@ STYLE_COMPATIBILITY = {
 
 
 class CatalogService:
-    """Orchestrates catalog fetching from multiple providers with caching."""
+    """Fetches catalog items from CachedCatalogItem database with caching."""
     
     def __init__(self):
-        self.wb = WildberriesAdapter()
-        self.asos = ASOSAdapter()
-        self.mock = MockAdapter()
+        pass
     
     def get_items(
         self,
@@ -44,7 +38,7 @@ class CatalogService:
         styles: List[str],
         season: str,
     ) -> List[CatalogItem]:
-        """Fetch catalog items with caching and provider orchestration."""
+        """Fetch catalog items from database with ORM queries and caching."""
         
         # Generate cache key
         cache_key = self._generate_cache_key(gender, category, size, season)
@@ -52,158 +46,48 @@ class CatalogService:
         # Try to get from cache
         cached = cache.get(cache_key)
         if cached:
-            items = self._deserialize_items(cached)
-            return self._filter_items(items, max_price, styles)
+            return self._deserialize_items(cached)
         
-        # Run providers in parallel
-        raw_items = self._fetch_from_providers(gender, category, size, max_price, styles, season)
-        items = self._filter_items(raw_items, max_price, styles)
+        # Query database
+        queryset = CachedCatalogItem.objects.filter(
+            category=category,
+            gender__in=[gender, "unisex"],  # Include unisex items
+        )
+        
+        # Filter by season using JSONField contains lookup
+        if season and season != "all-season":
+            queryset = queryset.filter(
+                models.Q(season_tags__contains=[season]) 
+                | models.Q(season_tags__contains=["all-season"]) 
+                | models.Q(season_tags__contains=["all"])
+            )
+        
+        items = []
+        for db_item in queryset:
+            # Convert CachedCatalogItem ORM model to CatalogItem
+            item = CatalogItem(
+                id=db_item.external_id,
+                name=db_item.name,
+                category=db_item.category,
+                color_hex=db_item.color_hex,
+                style_tags=db_item.style_tags or [],
+                price=db_item.price,
+                image_url=db_item.image_url,
+                formality_level=db_item.formality_level,
+                season_tags=db_item.season_tags or [],
+                source=db_item.source,
+                brand=db_item.brand,
+            )
+            items.append(item)
+        
+        # Apply soft filters (price and styles)
+        items = self._filter_items(items, max_price, styles)
         
         # Cache the result (TTL = 24 hours = 86400 seconds)
         if items:
             cache.set(cache_key, self._serialize_items(items), 86400)
         
-        return items
-    
-    def _fetch_from_providers(
-        self,
-        gender: str,
-        category: str,
-        size: str,
-        max_price: Decimal,
-        styles: List[str],
-        season: str,
-    ) -> List[CatalogItem]:
-        """Fetch from multiple providers in parallel."""
-        items = []
-        provider_stats = {}
-        
-        # Try parallel fetch from WB and ASOS
-        with ThreadPoolExecutor(max_workers=2) as executor:
-            futures = {
-                executor.submit(
-                    self._provider_call,
-                    "wildberries",
-                    self.wb.get_items,
-                    gender,
-                    category,
-                    size,
-                    max_price,
-                    styles,
-                    season,
-                ): "wb",
-                executor.submit(
-                    self._provider_call,
-                    "asos",
-                    self.asos.get_items,
-                    gender,
-                    category,
-                    size,
-                    max_price,
-                    styles,
-                    season,
-                ): "asos",
-            }
-            
-            for future in as_completed(futures):
-                provider_name = futures[future]
-                try:
-                    result = future.result(timeout=12)
-                    provider_stats[result["provider"]] = result
-                    items.extend(result["items"])
-                except Exception as e:
-                    logger.warning(
-                        "catalog_provider_failed",
-                        extra={
-                            "provider": provider_name,
-                            "error": str(e),
-                            "category": category,
-                            "gender": gender,
-                            "size": size,
-                        },
-                    )
-                    continue
-        
-        # Deduplicate by name similarity
-        items = self._deduplicate(items)
-        
-        # If no items from real providers, fall back to mock
-        if not items:
-            logger.info(
-                "catalog_real_providers_empty",
-                extra={
-                    "category": category,
-                    "gender": gender,
-                    "size": size,
-                    "styles": styles,
-                    "season": season,
-                    "provider_stats": provider_stats,
-                },
-            )
-            try:
-                items = self.mock.get_items(gender, category, size, max_price, styles, season)
-            except Exception as e:
-                logger.exception(
-                    "catalog_mock_provider_failed",
-                    extra={"category": category, "gender": gender, "size": size},
-                )
-                items = []
-
         return items[:50]  # Limit to 50 items
-
-    def _provider_call(self, provider_name, provider_method, *args):
-        started = time.perf_counter()
-        try:
-            items = provider_method(*args)
-            latency_ms = round((time.perf_counter() - started) * 1000, 2)
-            logger.info(
-                "catalog_provider_result",
-                extra={
-                    "provider": provider_name,
-                    "items_count": len(items),
-                    "latency_ms": latency_ms,
-                },
-            )
-            return {
-                "provider": provider_name,
-                "items": items,
-                "items_count": len(items),
-                "latency_ms": latency_ms,
-                "status": "ok",
-            }
-        except Exception as error:
-            latency_ms = round((time.perf_counter() - started) * 1000, 2)
-            logger.warning(
-                "catalog_provider_error",
-                extra={
-                    "provider": provider_name,
-                    "latency_ms": latency_ms,
-                    "error": str(error),
-                },
-            )
-            return {
-                "provider": provider_name,
-                "items": [],
-                "items_count": 0,
-                "latency_ms": latency_ms,
-                "status": "error",
-                "error": str(error),
-            }
-    
-    def _deduplicate(self, items: List[CatalogItem]) -> List[CatalogItem]:
-        """Deduplicate items by name similarity."""
-        seen = {}
-        deduplicated = []
-        
-        for item in items:
-            # Create a normalized key (lowercase, remove spaces)
-            key = item.name.lower().replace(" ", "")[:30]
-            
-            if key not in seen:
-                seen[key] = item
-                deduplicated.append(item)
-        
-        return deduplicated
     
     def _filter_items(
         self, items: List[CatalogItem], max_price: Decimal, styles: List[str]
@@ -298,3 +182,4 @@ class CatalogService:
             pass
         
         return items
+

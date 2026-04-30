@@ -5,6 +5,7 @@ import { generateOutfits, getSavedOutfits, saveOutfit, likeOutfit } from '../api
 import { getWeather } from '../api/weather.js'
 import LoadingSpinner from '../components/LoadingSpinner.jsx'
 import MannequinSVG from '../components/MannequinSVG.jsx'
+import { getClothingImage } from '../utils/clothingImage.js'
 import { useProfile } from '../hooks/useProfile.js'
 import { useAuth } from '../hooks/useAuth.js'
 
@@ -23,6 +24,12 @@ function OutfitCard({ outfit, isActive, onSelect, onSave, onLike, size = 'small'
   const navigate = useNavigate()
   const totalPrice = (outfit.top?.price || 0) + (outfit.bottom?.price || 0) + (outfit.shoes?.price || 0) + (outfit.accessory?.price || 0)
 
+  const getPreviewUrl = (item) => {
+    if (!item) return ''
+    const color = item.color_hex || '#BDC3C7'
+    return getClothingImage(item.name || 'item', color)
+  }
+
   const handleBuy = (e) => {
     e.stopPropagation()
     navigate('/checkout', { state: { outfit, totalPrice } })
@@ -34,10 +41,10 @@ function OutfitCard({ outfit, isActive, onSelect, onSave, onLike, size = 'small'
       onClick={onSelect}
     >
       <div className={`grid grid-cols-2 gap-2 mb-4 ${size === 'large' ? 'h-48' : 'h-32'}`}>
-        <img src={outfit.top?.image_url} alt="top" className="w-full h-full object-cover rounded" />
-        <img src={outfit.bottom?.image_url} alt="bottom" className="w-full h-full object-cover rounded" />
-        <img src={outfit.shoes?.image_url} alt="shoes" className="w-full h-full object-cover rounded" />
-        <img src={outfit.accessory?.image_url} alt="accessory" className="w-full h-full object-cover rounded" />
+        <img src={getPreviewUrl(outfit.top)} alt="top" className="w-full h-full object-cover rounded bg-slate-100" />
+        <img src={getPreviewUrl(outfit.bottom)} alt="bottom" className="w-full h-full object-cover rounded bg-slate-100" />
+        <img src={getPreviewUrl(outfit.shoes)} alt="shoes" className="w-full h-full object-cover rounded bg-slate-100" />
+        <img src={getPreviewUrl(outfit.accessory)} alt="accessory" className="w-full h-full object-cover rounded bg-slate-100" />
       </div>
       <div className="flex justify-between items-center mb-2">
         <span className="text-sm font-semibold">{formatCurrency(totalPrice)}</span>
