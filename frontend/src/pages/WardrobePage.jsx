@@ -1,4 +1,4 @@
-import { useEffect, useState, useCallback } from 'react'
+import { useEffect, useState, useCallback, useRef } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 
 import { generateOutfits, getSavedOutfits, saveOutfit, likeOutfit } from '../api/outfits.js'
@@ -96,6 +96,17 @@ function WardrobePage() {
   const [isGenerating, setIsGenerating] = useState(false)
   const [weather, setWeather] = useState(null)
   const [activeSlot, setActiveSlot] = useState(null)
+
+  const lockedSlotsRef = useRef(lockedSlots)
+  const currentOutfitRef = useRef(currentOutfit)
+
+  useEffect(() => {
+    lockedSlotsRef.current = lockedSlots
+  }, [lockedSlots])
+
+  useEffect(() => {
+    currentOutfitRef.current = currentOutfit
+  }, [currentOutfit])
   const [savedOutfits, setSavedOutfits] = useState([])
   const [hoveredItem, setHoveredItem] = useState(null)
 
@@ -128,9 +139,9 @@ function WardrobePage() {
     setIsGenerating(true)
     try {
       const lockedItems = {}
-      Object.keys(lockedSlots).forEach(slot => {
-        if (lockedSlots[slot] && currentOutfit?.[slot]) {
-          lockedItems[slot] = currentOutfit[slot]
+      Object.keys(lockedSlotsRef.current).forEach(slot => {
+        if (lockedSlotsRef.current[slot] && currentOutfitRef.current?.[slot]) {
+          lockedItems[slot] = currentOutfitRef.current[slot]
         }
       })
       const data = await generateOutfits({ occasion: selectedOccasion, lockedSlots: lockedItems })
@@ -143,14 +154,13 @@ function WardrobePage() {
     } finally {
       setIsGenerating(false)
     }
-  }, [lockedSlots, currentOutfit, selectedOccasion])
+  }, [selectedOccasion])
 
   useEffect(() => {
-    if (activeTab === 'wardrobe' && !isGenerating) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (activeTab === 'wardrobe') {
       handleGenerate()
     }
-  }, [activeTab, handleGenerate, isGenerating])
+  }, [activeTab, handleGenerate])
 
   const handleSlotClick = (slotName) => {
     if (!lockedSlots[slotName]) {

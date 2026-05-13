@@ -322,6 +322,7 @@ class OutfitEngine:
             "bottom": outfit["bottom"],
             "shoes": outfit["shoes"],
             "accessory": outfit["accessory"],
+            "occasion": occasion,
             "color_score": round(color_value, 4),
             "style_score": round(style_value, 4),
             "formality_score": round(formality_value, 4),

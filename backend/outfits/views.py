@@ -100,6 +100,7 @@ def _serialize_generated_outfit(outfit: dict) -> dict:
         "bottom": _serialize_catalog_item(outfit.get("bottom")),
         "shoes": _serialize_catalog_item(outfit.get("shoes")),
         "accessory": _serialize_catalog_item(outfit.get("accessory")),
+        "occasion": outfit.get("occasion", "casual"),
         "total_score": outfit.get("total_score", 0.0),
         "color_score": outfit.get("color_score", 0.0),
         "style_score": outfit.get("style_score", 0.0),
